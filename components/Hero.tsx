@@ -14,17 +14,26 @@ export default function Hero() {
       className="mx-auto max-w-heroShell px-5 pt-9 sm:px-8 sm:pt-[37px]"
     >
       <Reveal>
-        <div className="flex flex-col items-center gap-2">
+        {/*
+          The avatar is taller than the name's line box, so the row carries slack
+          underneath it. The negative margin pulls the tagline back up against the
+          name — otherwise it reads as floating. Tuned to a ~7px visual gap.
+        */}
+        <div className="flex flex-col items-center">
           <div className="flex items-center gap-3.5">
             <Avatar size={57} />
             <span className="text-name">{profile.name}</span>
           </div>
-          <p className="text-tagline text-subtle">{profile.title}</p>
+          {/* Two values because the name is clamped small until ~1080px, which
+              leaves more avatar slack to absorb on narrow screens. */}
+          <p className="-mt-[9px] text-tagline text-subtle lg:-mt-[5px]">
+            {profile.title}
+          </p>
         </div>
       </Reveal>
 
       <Reveal delay={80}>
-        <div className="mt-8 rounded-hero bg-white px-5 py-14 text-center sm:mt-[31px] sm:px-10 sm:py-24">
+        <div className="mt-8 rounded-hero bg-white px-5 py-14 text-center sm:mt-[31px] sm:px-10 sm:py-[100px]">
           <h1 className="mx-auto text-display">
             {hero.headline.map((line) => (
               <span key={line} className="block">
@@ -42,7 +51,7 @@ export default function Hero() {
             {hero.subtext}
           </p>
 
-          <div className="mt-8 sm:mt-14">
+          <div className="mt-8 sm:mt-12">
             <PillButton href={hero.cta.href} external={hero.cta.external}>
               {hero.cta.label}
             </PillButton>

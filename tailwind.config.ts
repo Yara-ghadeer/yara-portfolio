@@ -13,7 +13,7 @@ const config: Config = {
         ink: "#171717",
         card: "#111111",
         oncard: "#F3F3F3",
-        subtle: "#787878",
+        subtle: "#8A8A8A",
         muted: "#9A9A9E",
         line: "#E3E3E5",
       },
@@ -61,8 +61,8 @@ const config: Config = {
           { lineHeight: "1.333", letterSpacing: "-0.01em", fontWeight: "400" },
         ],
         tagline: [
-          "clamp(0.9375rem,1.1806vw,1.0625rem)",
-          { lineHeight: "1.4", letterSpacing: "-0.01em", fontWeight: "400" },
+          "clamp(0.875rem,1.1111vw,1rem)",
+          { lineHeight: "1.25", letterSpacing: "-0.01em", fontWeight: "400" },
         ],
       },
       borderRadius: {
