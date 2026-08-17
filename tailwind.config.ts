@@ -13,6 +13,7 @@ const config: Config = {
         ink: "#171717",
         card: "#111111",
         oncard: "#F3F3F3",
+        subtle: "#787878",
         muted: "#9A9A9E",
         line: "#E3E3E5",
       },
@@ -20,37 +21,48 @@ const config: Config = {
         sans: ["var(--font-kumbh)", "ui-sans-serif", "system-ui", "sans-serif"],
       },
       /**
-       * Sizes are measured off the reference at a 1440px viewport; each vw term
-       * is tuned so the clamp lands on the exact reference value there and scales
-       * down below it. Weights follow HERO_UPDATE.md — headlines 700, body 400.
-       * (The reference itself renders 800 / 450; 700 / 400 is a deliberate choice.)
+       * Sizes come from measuring the reference at a 1440px viewport; each vw term
+       * is tuned so the clamp lands on that value there and scales down below it.
+       * Weights and tracking follow HERO_UPDATE.md v2 — headlines 700 / -0.03em,
+       * body 400 / -0.01em. (The reference itself renders 800 / 450 at -1px, i.e.
+       * -0.0167em on the 60px headline; the values here are a deliberate choice.)
        *
-       *   display   60px / 72px / wght 700 / -1px
-       *   title     48px / 48px / wght 700 / -2px
-       *   subtitle  32px            (case study names — reference uses logos here)
-       *   body      26px / 36px / wght 400 / -1px
-       *   micro     18px / 24px / wght 400
+       *   display   60px / 1.1  / wght 700 / -0.03em
+       *   title     48px / 1.1  / wght 700 / -0.03em
+       *   subtitle  32px        / wght 700 / -0.03em   (case study names)
+       *   name      24px        / wght 400 / -0.01em
+       *   body      26px / 36px / wght 400 / -0.01em
+       *   micro     18px / 24px / wght 400 / -0.01em
+       *   tagline   17px        / wght 400 / -0.01em   (grey line under the name)
        */
       fontSize: {
         display: [
           "clamp(1.75rem,4.1667vw,3.75rem)",
-          { lineHeight: "1.2", letterSpacing: "-0.0167em", fontWeight: "700" },
+          { lineHeight: "1.1", letterSpacing: "-0.03em", fontWeight: "700" },
         ],
         title: [
           "clamp(1.5rem,3.3333vw,3rem)",
-          { lineHeight: "1", letterSpacing: "-0.0417em", fontWeight: "700" },
+          { lineHeight: "1.1", letterSpacing: "-0.03em", fontWeight: "700" },
         ],
         subtitle: [
           "clamp(1.375rem,2.2222vw,2rem)",
           { lineHeight: "1.15", letterSpacing: "-0.03em", fontWeight: "700" },
         ],
+        name: [
+          "clamp(1.125rem,1.6667vw,1.5rem)",
+          { lineHeight: "1.35", letterSpacing: "-0.01em", fontWeight: "400" },
+        ],
         body: [
           "clamp(1rem,1.8056vw,1.625rem)",
-          { lineHeight: "1.385", letterSpacing: "-0.0385em", fontWeight: "400" },
+          { lineHeight: "1.385", letterSpacing: "-0.01em", fontWeight: "400" },
         ],
         micro: [
           "clamp(0.9375rem,1.25vw,1.125rem)",
-          { lineHeight: "1.333", fontWeight: "400" },
+          { lineHeight: "1.333", letterSpacing: "-0.01em", fontWeight: "400" },
+        ],
+        tagline: [
+          "clamp(0.9375rem,1.1806vw,1.0625rem)",
+          { lineHeight: "1.4", letterSpacing: "-0.01em", fontWeight: "400" },
         ],
       },
       borderRadius: {

@@ -22,7 +22,7 @@ export const profile = {
 export const hero = {
   headline: ["Designing products", "Owning outcomes"],
   subtext:
-    "6+ years turning complex flows into products people actually use — now owning product end to end at Msool, a property management SaaS.",
+    "6+ years in the game — designing products, then owning them. Still obsessed with turning messy problems into simple flows.",
   cta: { label: "Contact me", href: profile.linkedin, external: true },
 };
 

@@ -9,7 +9,7 @@ export default function Footer() {
         <div className="flex flex-col items-start justify-between gap-8 sm:flex-row sm:items-center">
           <div className="flex items-center gap-3">
             <Avatar size={48} />
-            <span className="text-body">{profile.name}</span>
+            <span className="text-name">{profile.name}</span>
           </div>
 
           <div className="flex flex-wrap gap-3 sm:gap-4">
