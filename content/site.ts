@@ -22,7 +22,7 @@ export const profile = {
 export const hero = {
   headline: ["Designing products", "Owning outcomes"],
   subtext:
-    "6+ years shipping fintech and SaaS products across the Middle East. Currently owning product at Msool — a property management platform in Saudi Arabia — from requirements to release.",
+    "6+ years turning complex flows into products people actually use — now owning product end to end at Msool, a property management SaaS.",
   cta: { label: "Contact me", href: profile.linkedin, external: true },
 };
 

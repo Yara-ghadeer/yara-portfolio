@@ -20,36 +20,37 @@ const config: Config = {
         sans: ["var(--font-kumbh)", "ui-sans-serif", "system-ui", "sans-serif"],
       },
       /**
-       * The reference site's type scale, measured at a 1440px viewport. Each vw
-       * term is tuned so the clamp lands on the exact reference value there, and
-       * scales down sensibly below it.
+       * Sizes are measured off the reference at a 1440px viewport; each vw term
+       * is tuned so the clamp lands on the exact reference value there and scales
+       * down below it. Weights follow HERO_UPDATE.md — headlines 700, body 400.
+       * (The reference itself renders 800 / 450; 700 / 400 is a deliberate choice.)
        *
-       *   display   60px / 72px / wght 800 / -1px
-       *   title     48px / 48px / wght 600 / -2px
+       *   display   60px / 72px / wght 700 / -1px
+       *   title     48px / 48px / wght 700 / -2px
        *   subtitle  32px            (case study names — reference uses logos here)
-       *   body      26px / 36px / wght 450 / -1px
-       *   micro     18px / 24px / wght 500
+       *   body      26px / 36px / wght 400 / -1px
+       *   micro     18px / 24px / wght 400
        */
       fontSize: {
         display: [
           "clamp(1.75rem,4.1667vw,3.75rem)",
-          { lineHeight: "1.2", letterSpacing: "-0.0167em", fontWeight: "800" },
+          { lineHeight: "1.2", letterSpacing: "-0.0167em", fontWeight: "700" },
         ],
         title: [
           "clamp(1.5rem,3.3333vw,3rem)",
-          { lineHeight: "1", letterSpacing: "-0.0417em", fontWeight: "600" },
+          { lineHeight: "1", letterSpacing: "-0.0417em", fontWeight: "700" },
         ],
         subtitle: [
           "clamp(1.375rem,2.2222vw,2rem)",
-          { lineHeight: "1.15", letterSpacing: "-0.03em", fontWeight: "600" },
+          { lineHeight: "1.15", letterSpacing: "-0.03em", fontWeight: "700" },
         ],
         body: [
           "clamp(1rem,1.8056vw,1.625rem)",
-          { lineHeight: "1.385", letterSpacing: "-0.0385em", fontWeight: "450" },
+          { lineHeight: "1.385", letterSpacing: "-0.0385em", fontWeight: "400" },
         ],
         micro: [
           "clamp(0.9375rem,1.25vw,1.125rem)",
-          { lineHeight: "1.333", fontWeight: "500" },
+          { lineHeight: "1.333", fontWeight: "400" },
         ],
       },
       borderRadius: {

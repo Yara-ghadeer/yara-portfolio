@@ -6,6 +6,7 @@ import { profile } from "@/content/site";
 // Same face as the reference site. Variable, so every weight comes from one file.
 const kumbhSans = Kumbh_Sans({
   subsets: ["latin"],
+  weight: ["400", "700"],
   variable: "--font-kumbh",
   display: "swap",
 });

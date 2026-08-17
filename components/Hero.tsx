@@ -31,11 +31,16 @@ export default function Hero() {
             ))}
           </h1>
 
-          <p className="mx-auto mt-4 max-w-[560px] text-body sm:mt-6">
+          {/*
+            Two lines at 1440px, as HERO_UPDATE.md requires. 820px is the exact
+            threshold — below it the copy wraps to three — so 860px leaves margin
+            for font-rendering differences across browsers. Card inner is 947px.
+          */}
+          <p className="mx-auto mt-5 max-w-[860px] text-body sm:mt-10">
             {hero.subtext}
           </p>
 
-          <div className="mt-8 sm:mt-[45px]">
+          <div className="mt-8 sm:mt-14">
             <PillButton href={hero.cta.href} external={hero.cta.external}>
               {hero.cta.label}
             </PillButton>
