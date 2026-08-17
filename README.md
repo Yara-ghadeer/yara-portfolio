@@ -51,11 +51,15 @@ To re-crop, change the face centre and side length and re-run:
 ```python
 from PIL import Image
 im = Image.open("design-assets/Yarrousha B&W (1 of 1).jpg")
-fx, fy, side = 4208, 4496, 2020          # face centre, crop size
-left, top = int(fx - 0.50*side), int(fy - 0.46*side)
+fx, side = 4208, 1450       # face centre x; smaller side = tighter on the face
+top  = 5250 - side          # 5250 is the cup/hands line — keep the bottom above it
+left = int(fx - side/2)
 im.crop((left, top, left+side, top+side)).resize((512,512), Image.LANCZOS)\
   .convert("RGB").save("public/avatar.jpg", quality=90, optimize=True)
 ```
+
+The `5250` matters: below it the original shows the coffee cup and hands, which
+shouldn't appear in the avatar. Anchor the bottom there and grow the crop upward.
 
 To swap in a Memoji instead: on iPhone, Messages → Memoji sticker → long-press →
 Save, drop the PNG in `/public`, and point `avatarImage` at it.
