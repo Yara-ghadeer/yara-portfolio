@@ -35,16 +35,18 @@ export default function CardStack({ cards }: { cards: Card[] }) {
       frame = 0;
       if (!stacks.matches || reduced.matches) return;
 
+      // Measure everything before writing anything, so style writes don't
+      // invalidate the layout the next measurement depends on.
+      const tops = items.map((card) => card.getBoundingClientRect().top);
+      const heights = items.map((card) => card.offsetHeight);
+
       items.forEach((card, i) => {
-        const next = items[i + 1];
-        if (!next) {
+        if (i === items.length - 1) {
           card.style.setProperty("--covered", "0");
           return;
         }
-        const top = card.getBoundingClientRect().top;
-        const height = card.offsetHeight;
         // 0 while the next card sits below this one, 1 once it fully overlaps.
-        const covered = (top + height - next.getBoundingClientRect().top) / height;
+        const covered = (tops[i] + heights[i] - tops[i + 1]) / heights[i];
         card.style.setProperty(
           "--covered",
           Math.min(1, Math.max(0, covered)).toFixed(3)

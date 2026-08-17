@@ -24,16 +24,16 @@
 
 @layer components {
   /**
-   * The shared black-card surface: gentle light falling from the top rather than
-   * flat black. Used by the "What I Love" stack and the "Beyond Design" marquee,
-   * so the two stay identical by construction.
+   * The shared black-card surface: light falling from the top-left corner into
+   * deep black at the bottom-right. Every black card on the site uses this, so
+   * they cannot drift apart — there is no flat-black card variant.
    */
   .gradient-card {
     background-image: linear-gradient(
-      160deg,
-      #2e2e2e 0%,
-      #1a1a1a 45%,
-      #141414 100%
+      135deg,
+      #333333 0%,
+      #1f1f1f 40%,
+      #121212 100%
     );
   }
 
@@ -52,14 +52,31 @@
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    background: #c9c9c9;
+    background: #c6c6c6;
     opacity: var(--covered, 0);
   }
 
   /* position:relative lifts the content above the wash in paint order. */
   .stack-card > * {
     position: relative;
-    opacity: calc(1 - var(--covered, 0) * 0.88);
+    opacity: calc(1 - var(--covered, 0) * 0.5);
+  }
+
+  /**
+   * Section reveal. `--reveal` is written by reveal-engine.ts from the element's
+   * position in the viewport: 0 below the fold, 1 once it has risen into view.
+   * Because it tracks scroll offset rather than firing once, scrolling back up
+   * runs it in reverse and a heading can be caught mid-transition.
+   *
+   * The 0.4 floor is what reads as grey — near-black ink at 40% over the light
+   * canvas — so no colour interpolation is needed.
+   *
+   * Defaults to 1 so server-rendered HTML, and anyone without JS, sees full
+   * opacity. Under reduced motion the engine writes nothing and this default holds.
+   */
+  .reveal {
+    opacity: calc(0.4 + 0.6 * var(--reveal, 1));
+    transform: translateY(calc((1 - var(--reveal, 1)) * 24px));
   }
 }
 

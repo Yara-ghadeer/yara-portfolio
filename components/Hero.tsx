@@ -20,7 +20,7 @@ export default function Hero() {
         </div>
       </Reveal>
 
-      <Reveal delay={80}>
+      <Reveal>
         <div className="mt-8 rounded-hero bg-white px-5 py-14 text-center sm:mt-[31px] sm:px-10 sm:py-[100px]">
           <h1 className="mx-auto text-display">
             {hero.headline.map((line) => (

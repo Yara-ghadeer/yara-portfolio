@@ -11,7 +11,7 @@ const config: Config = {
       colors: {
         canvas: "#F5F5F6",
         ink: "#171717",
-        card: "#111111",
+        // No flat-black card token on purpose — every black card uses .gradient-card.
         oncard: "#F3F3F3",
         subtle: "#8A8A8A",
         muted: "#9A9A9E",

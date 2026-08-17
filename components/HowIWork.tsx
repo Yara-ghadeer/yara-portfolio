@@ -18,7 +18,7 @@ export default function HowIWork() {
       </Reveal>
 
       {/* Featured case */}
-      <Reveal delay={80}>
+      <Reveal>
         <article className="mt-10 overflow-hidden rounded-card bg-white px-6 py-10 sm:mt-14 sm:px-12 sm:py-14">
           <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
             <div>
@@ -41,8 +41,8 @@ export default function HowIWork() {
 
       {/* Two smaller cases */}
       <div className="mt-5 grid gap-5 sm:mt-6 sm:gap-6 md:grid-cols-2">
-        {howIWork.cases.map((item, i) => (
-          <Reveal key={item.name} delay={i * 80}>
+        {howIWork.cases.map((item) => (
+          <Reveal key={item.name}>
             <article className="flex h-full flex-col rounded-card bg-white px-6 py-10 sm:px-10 sm:py-12">
               <h3 className="text-subtitle">{item.name}</h3>
               <p className="mt-2 text-body text-muted">{item.label}</p>
