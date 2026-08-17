@@ -11,6 +11,38 @@ npm run dev
 
 Open http://localhost:3000
 
+## Password gate — TEMPORARY, remove before launch
+
+The whole site sits behind a password (`2026`) while the case studies are being
+written. It is a deliberate hold, not a permanent feature.
+
+**While the gate is on, Google cannot index the site** — crawlers are redirected to
+`/gate`. So it has to come off before the portfolio is shared or submitted anywhere.
+
+### Removing it
+
+Fastest, no deploy needed: in Vercel → Settings → Environment Variables, set
+`SITE_PASSWORD` to an **empty string**. The gate switches off on the next request.
+
+To take the code out entirely:
+
+1. Delete `proxy.ts`, `lib/gate.ts`, and `app/gate/`
+2. Nothing else references them — no imports to clean up
+
+### How it works
+
+- [`proxy.ts`](proxy.ts) redirects to `/gate` unless a matching cookie is present
+- [`lib/gate.ts`](lib/gate.ts) reads `SITE_PASSWORD`, falling back to `2026`
+- [`app/gate/page.tsx`](app/gate/page.tsx) is the styled form; a server action sets an
+  httpOnly cookie good for 30 days
+
+The OG image and favicon are excluded from the gate on purpose, so links shared
+while it is on still show a preview.
+
+A note on strength: the check runs server-side so the password never reaches the
+browser bundle, but a four-digit password is guessable in seconds. It keeps the
+work off casual public view; it protects nothing confidential.
+
 ## Editing content
 
 All copy lives in [`content/site.ts`](content/site.ts) — headline, cards, case studies, links.
