@@ -82,7 +82,7 @@ export default function CardStack({ cards }: { cards: Card[] }) {
         <article
           key={card.title}
           style={{ zIndex: i + 1 }}
-          className="stack-card rounded-[40px] px-8 py-12 text-white sm:px-12 sm:py-14 lg:sticky lg:top-16 lg:min-h-[460px] lg:py-16"
+          className="gradient-card stack-card rounded-[40px] px-8 py-12 text-white sm:px-12 sm:py-14 lg:sticky lg:top-16 lg:min-h-[460px] lg:py-16"
         >
           <h3 className="text-title">{card.title}</h3>
           <p className="mt-7 max-w-md text-body sm:mt-9">{card.body}</p>

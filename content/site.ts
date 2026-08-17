@@ -106,7 +106,7 @@ export const beyondDesign = {
     },
     {
       title: "Bridging business and build",
-      body: "I sit between the CEO's vision and the dev team's reality, and translate both directions.",
+      body: "I sit between business vision and engineering reality — and translate both directions.",
     },
   ],
 };

@@ -24,19 +24,26 @@
 
 @layer components {
   /**
-   * "What I Love" stack. Each card sits on a subtle gradient rather than flat
-   * black, and recedes to light grey as the next card scrolls over it.
-   * `--covered` is written per-card by CardStack.tsx from scroll position:
-   * 0 = fully exposed, 1 = fully covered. It stays unset on mobile.
+   * The shared black-card surface: gentle light falling from the top rather than
+   * flat black. Used by the "What I Love" stack and the "Beyond Design" marquee,
+   * so the two stay identical by construction.
    */
-  .stack-card {
-    position: relative;
+  .gradient-card {
     background-image: linear-gradient(
       160deg,
       #2e2e2e 0%,
       #1a1a1a 45%,
       #141414 100%
     );
+  }
+
+  /**
+   * "What I Love" stack. Each card recedes to light grey as the next scrolls over
+   * it. `--covered` is written per-card by CardStack.tsx from scroll position:
+   * 0 = fully exposed, 1 = fully covered. It stays unset on mobile.
+   */
+  .stack-card {
+    position: relative;
   }
 
   /* Grey wash, painted over the gradient but under the text. */
