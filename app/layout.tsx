@@ -3,7 +3,7 @@ import { Kumbh_Sans } from "next/font/google";
 import "./globals.css";
 import { profile } from "@/content/site";
 
-// Same face as the reference site. Variable, so every weight comes from one file.
+// Same face as the reference site. Only 400 and 700 are used, so only those load.
 const kumbhSans = Kumbh_Sans({
   subsets: ["latin"],
   weight: ["400", "700"],

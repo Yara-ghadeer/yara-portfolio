@@ -14,21 +14,9 @@ export default function Hero() {
       className="mx-auto max-w-heroShell px-5 pt-9 sm:px-8 sm:pt-[37px]"
     >
       <Reveal>
-        {/*
-          The avatar is taller than the name's line box, so the row carries slack
-          underneath it. The negative margin pulls the tagline back up against the
-          name — otherwise it reads as floating. Tuned to a ~7px visual gap.
-        */}
-        <div className="flex flex-col items-center">
-          <div className="flex items-center gap-3.5">
-            <Avatar size={57} />
-            <span className="text-name">{profile.name}</span>
-          </div>
-          {/* Two values because the name is clamped small until ~1080px, which
-              leaves more avatar slack to absorb on narrow screens. */}
-          <p className="-mt-[9px] text-tagline text-subtle lg:-mt-[5px]">
-            {profile.title}
-          </p>
+        <div className="flex items-center justify-center gap-3.5">
+          <Avatar size={57} />
+          <span className="text-name">{profile.name}</span>
         </div>
       </Reveal>
 

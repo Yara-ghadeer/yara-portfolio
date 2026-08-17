@@ -60,9 +60,10 @@ const config: Config = {
           "clamp(0.9375rem,1.25vw,1.125rem)",
           { lineHeight: "1.333", letterSpacing: "-0.01em", fontWeight: "400" },
         ],
+        // Footer line under the name. Stays inside 14-15px at every width.
         tagline: [
-          "clamp(0.875rem,1.1111vw,1rem)",
-          { lineHeight: "1.25", letterSpacing: "-0.01em", fontWeight: "400" },
+          "clamp(0.875rem,1.0417vw,0.9375rem)",
+          { lineHeight: "1.35", letterSpacing: "-0.01em", fontWeight: "400" },
         ],
       },
       borderRadius: {
