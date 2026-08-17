@@ -22,6 +22,40 @@
   }
 }
 
+@layer components {
+  /**
+   * "What I Love" stack. Each card sits on a subtle gradient rather than flat
+   * black, and recedes to light grey as the next card scrolls over it.
+   * `--covered` is written per-card by CardStack.tsx from scroll position:
+   * 0 = fully exposed, 1 = fully covered. It stays unset on mobile.
+   */
+  .stack-card {
+    position: relative;
+    background-image: linear-gradient(
+      160deg,
+      #2e2e2e 0%,
+      #1a1a1a 45%,
+      #141414 100%
+    );
+  }
+
+  /* Grey wash, painted over the gradient but under the text. */
+  .stack-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: #c9c9c9;
+    opacity: var(--covered, 0);
+  }
+
+  /* position:relative lifts the content above the wash in paint order. */
+  .stack-card > * {
+    position: relative;
+    opacity: calc(1 - var(--covered, 0) * 0.88);
+  }
+}
+
 @layer utilities {
   /* Horizontal card rows scroll without a visible scrollbar. */
   .no-scrollbar {

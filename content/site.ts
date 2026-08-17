@@ -54,10 +54,6 @@ export const whatILove = {
       title: "Testing what ships",
       body: "I run UAT against the requirements I wrote, so what reaches users matches what we promised.",
     },
-    {
-      title: "Digging into what others are doing — and why",
-      body: "I study market trends and competitor flows to keep product decisions sharp and relevant.",
-    },
   ],
 };
 
