@@ -31,7 +31,9 @@ export default function Hero() {
           </p>
 
           <div className="mt-9 sm:mt-11">
-            <PillButton href={hero.cta.href}>{hero.cta.label}</PillButton>
+            <PillButton href={hero.cta.href} external={hero.cta.external}>
+              {hero.cta.label}
+            </PillButton>
           </div>
         </div>
       </Reveal>

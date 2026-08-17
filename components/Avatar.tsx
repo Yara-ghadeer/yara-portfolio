@@ -5,21 +5,20 @@ import { profile } from "@/content/site";
  * Circular avatar with a slow float, echoing the animated avatar on the
  * reference site. The float pauses for prefers-reduced-motion (see globals.css).
  *
- * Set `profile.avatar` to a file in /public to show a photo; leave it null and
- * this falls back to initials.
+ * Renders `profile.avatarImage` when set, otherwise `profile.avatarEmoji`.
  */
 export default function Avatar({ size = 44 }: { size?: number }) {
   const shell =
     "inline-flex shrink-0 animate-float items-center justify-center overflow-hidden rounded-full bg-white shadow-[0_1px_2px_rgba(0,0,0,0.06)]";
 
-  if (profile.avatar) {
+  if (profile.avatarImage) {
     return (
       <span style={{ width: size, height: size }} className={shell}>
         <Image
-          src={profile.avatar}
+          src={profile.avatarImage}
           alt={profile.name}
-          width={size * 2}
-          height={size * 2}
+          width={size * 3}
+          height={size * 3}
           priority
           className="h-full w-full object-cover"
         />
@@ -29,11 +28,12 @@ export default function Avatar({ size = 44 }: { size?: number }) {
 
   return (
     <span
-      aria-hidden="true"
-      style={{ width: size, height: size }}
-      className={`${shell} text-[13px] font-semibold tracking-tight text-ink`}
+      role="img"
+      aria-label={profile.name}
+      style={{ width: size, height: size, fontSize: size * 0.6 }}
+      className={`${shell} leading-none`}
     >
-      {profile.initials}
+      {profile.avatarEmoji}
     </span>
   );
 }

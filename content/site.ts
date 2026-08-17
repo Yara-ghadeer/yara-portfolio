@@ -8,18 +8,22 @@ export const profile = {
   title: "Product Owner & Senior Product Designer",
   email: "yaraghadeer846@gmail.com",
   linkedin: "https://www.linkedin.com/in/yara-ghadeer/",
-  // TODO: replace with the real resume link when ready.
-  resume: "#",
-  initials: "YG",
-  // Square crop of the original in /design-assets. Null falls back to initials.
-  avatar: "/avatar.jpg" as string | null,
+
+  /**
+   * Avatar, shown in the header and footer.
+   * Drop an exported Memoji PNG in /public and point `avatarImage` at it —
+   * while that's null, `avatarEmoji` renders instead.
+   * Keep app/icon.svg in step so the browser tab matches.
+   */
+  avatarEmoji: "🙂",
+  avatarImage: null as string | null,
 };
 
 export const hero = {
   headline: ["Designing products", "Owning outcomes"],
   subtext:
     "6+ years shipping fintech and SaaS products across the Middle East. Currently owning product at Msool — a property management platform in Saudi Arabia — from requirements to release.",
-  cta: { label: "Contact me", href: `mailto:${profile.email}` },
+  cta: { label: "Contact me", href: profile.linkedin, external: true },
 };
 
 /**
@@ -113,10 +117,8 @@ export const beyondDesign = {
 
 export const footer = {
   copyright: "© 2026 — Yara Ghadeer",
-  // The header carries no links, so the resume lives down here instead.
   actions: [
     { label: "Email me", href: `mailto:${profile.email}` },
     { label: "LinkedIn", href: profile.linkedin, external: true },
-    { label: "Resume", href: profile.resume, external: true },
   ],
 };

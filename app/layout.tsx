@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { Poppins } from "next/font/google";
+import { Kumbh_Sans } from "next/font/google";
 import "./globals.css";
 import { profile } from "@/content/site";
 
-const poppins = Poppins({
+// Same face as the reference site. Variable, so every weight comes from one file.
+const kumbhSans = Kumbh_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-poppins",
+  variable: "--font-kumbh",
   display: "swap",
 });
 
@@ -20,7 +20,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" dir="ltr" className={poppins.variable}>
+    <html lang="en" dir="ltr" className={kumbhSans.variable}>
       <body className="font-sans antialiased">{children}</body>
     </html>
   );

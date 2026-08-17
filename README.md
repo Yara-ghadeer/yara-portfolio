@@ -18,7 +18,7 @@ Layout lives in `components/`, one file per section. Editing text should never m
 
 Things marked as placeholders today:
 
-- **Resume link** — `profile.resume` in `content/site.ts` (currently `#`)
+- **Avatar** — a stand-in emoji until a Memoji PNG lands (see below)
 - **Case studies** — Msool / Banzeeni / WatPay all link to `#`; descriptions and mockup
   images are placeholders. Case study pages go in `app/<slug>/page.tsx`.
 - **Mockup images** — grey blocks (`MockupPlaceholder` in `components/HowIWork.tsx`)
@@ -36,17 +36,26 @@ Defined in [`tailwind.config.ts`](tailwind.config.ts):
 | `line` | `#E3E3E5` | footer divider |
 
 Radii: `rounded-card` (32px) for cards, `rounded-hero` (40px) for the hero.
-Type: Poppins, loaded via `next/font`.
+Type: **Kumbh Sans** (variable), loaded via `next/font` — same face as the reference site.
 
-## Avatar
+## Avatar and favicon
 
-`public/avatar.jpg` is a 512×512 square crop. The full-resolution original lives in
-`design-assets/` — gitignored, since it's ~10MB and anything in `/public` is served
-publicly. To re-crop, adjust the offsets and re-run the crop against the original.
+Both come from `profile` in [`content/site.ts`](content/site.ts):
 
-`profile.avatar` in `content/site.ts` points at it; set it to `null` to fall back to
-the initials circle. The avatar floats on a 4s loop, which pauses under
-`prefers-reduced-motion`.
+- `avatarEmoji` renders in the white circle while `avatarImage` is `null`
+- `avatarImage` takes over when set — point it at a file in `/public`
+
+To use a real Memoji: on iPhone, Messages → Memoji sticker → long-press → Save,
+drop the PNG in `/public`, set `avatarImage: "/memoji.png"`, and put the same
+image at `app/icon.png` (delete `app/icon.svg`) so the browser tab matches.
+
+The browser-tab icon is [`app/icon.svg`](app/icon.svg) — an emoji in an SVG `<text>`,
+picked up automatically by the App Router. Keep its emoji in step with `avatarEmoji`.
+
+The avatar floats on a 4s loop, which pauses under `prefers-reduced-motion`.
+
+The original black-and-white photo is in `design-assets/` (gitignored, ~10MB).
+Nothing references it now, but the crop recipe is in the git history if it's wanted back.
 
 ## Deploy
 

@@ -16,7 +16,7 @@ const config: Config = {
         line: "#E3E3E5",
       },
       fontFamily: {
-        sans: ["var(--font-poppins)", "ui-sans-serif", "system-ui", "sans-serif"],
+        sans: ["var(--font-kumbh)", "ui-sans-serif", "system-ui", "sans-serif"],
       },
       borderRadius: {
         card: "32px",
