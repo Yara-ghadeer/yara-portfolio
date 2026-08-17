@@ -13,9 +13,8 @@
     @apply bg-canvas text-ink;
   }
 
-  /* Anchored sections clear the sticky nav. */
   section[id] {
-    scroll-margin-top: 96px;
+    scroll-margin-top: 32px;
   }
 
   ::selection {

@@ -5,7 +5,7 @@ import { hero, profile } from "@/content/site";
 
 export default function Hero() {
   return (
-    <section id="top" className="mx-auto max-w-shell px-5 pt-6 sm:px-8 sm:pt-10">
+    <section id="top" className="mx-auto max-w-shell px-5 pt-12 sm:px-8 sm:pt-16">
       <Reveal>
         <div className="flex items-center justify-center gap-3">
           <Avatar size={48} />

@@ -11,13 +11,9 @@ export const profile = {
   // TODO: replace with the real resume link when ready.
   resume: "#",
   initials: "YG",
+  // Path to a square photo in /public. Null falls back to the initials circle.
+  avatar: null as string | null,
 };
-
-export const nav = [
-  { label: "Work", href: "#work" },
-  { label: "Resume", href: profile.resume, external: true },
-  { label: "Contact", href: `mailto:${profile.email}` },
-];
 
 export const hero = {
   headline: ["Designing products", "Owning outcomes"],
@@ -117,8 +113,10 @@ export const beyondDesign = {
 
 export const footer = {
   copyright: "© 2026 — Yara Ghadeer",
+  // The header carries no links, so the resume lives down here instead.
   actions: [
     { label: "Email me", href: `mailto:${profile.email}` },
     { label: "LinkedIn", href: profile.linkedin, external: true },
+    { label: "Resume", href: profile.resume, external: true },
   ],
 };
