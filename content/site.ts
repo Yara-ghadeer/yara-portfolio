@@ -11,8 +11,8 @@ export const profile = {
   // TODO: replace with the real resume link when ready.
   resume: "#",
   initials: "YG",
-  // Path to a square photo in /public. Null falls back to the initials circle.
-  avatar: null as string | null,
+  // Square crop of the original in /design-assets. Null falls back to initials.
+  avatar: "/avatar.jpg" as string | null,
 };
 
 export const hero = {

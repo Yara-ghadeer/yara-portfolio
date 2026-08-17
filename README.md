@@ -19,7 +19,6 @@ Layout lives in `components/`, one file per section. Editing text should never m
 Things marked as placeholders today:
 
 - **Resume link** — `profile.resume` in `content/site.ts` (currently `#`)
-- **Avatar** — initials circle in `components/Avatar.tsx`; swap for a photo in `/public`
 - **Case studies** — Msool / Banzeeni / WatPay all link to `#`; descriptions and mockup
   images are placeholders. Case study pages go in `app/<slug>/page.tsx`.
 - **Mockup images** — grey blocks (`MockupPlaceholder` in `components/HowIWork.tsx`)
@@ -38,6 +37,16 @@ Defined in [`tailwind.config.ts`](tailwind.config.ts):
 
 Radii: `rounded-card` (32px) for cards, `rounded-hero` (40px) for the hero.
 Type: Poppins, loaded via `next/font`.
+
+## Avatar
+
+`public/avatar.jpg` is a 512×512 square crop. The full-resolution original lives in
+`design-assets/` — gitignored, since it's ~10MB and anything in `/public` is served
+publicly. To re-crop, adjust the offsets and re-run the crop against the original.
+
+`profile.avatar` in `content/site.ts` points at it; set it to `null` to fall back to
+the initials circle. The avatar floats on a 4s loop, which pauses under
+`prefers-reduced-motion`.
 
 ## Deploy
 
