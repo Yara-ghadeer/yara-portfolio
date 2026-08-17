@@ -1,0 +1,34 @@
+import Avatar from "./Avatar";
+import PillButton from "./PillButton";
+import { footer, profile } from "@/content/site";
+
+export default function Footer() {
+  return (
+    <footer className="mx-auto max-w-shell px-5 pb-14 sm:px-8 sm:pb-20">
+      <div className="border-t border-line pt-10 sm:pt-12">
+        <div className="flex flex-col items-start justify-between gap-8 sm:flex-row sm:items-center">
+          <div className="flex items-center gap-3">
+            <Avatar size={44} />
+            <span className="text-[18px] tracking-tight sm:text-[20px]">
+              {profile.name}
+            </span>
+          </div>
+
+          <div className="flex flex-wrap gap-3 sm:gap-4">
+            {footer.actions.map((action) => (
+              <PillButton
+                key={action.label}
+                href={action.href}
+                external={"external" in action ? Boolean(action.external) : false}
+              >
+                {action.label}
+              </PillButton>
+            ))}
+          </div>
+        </div>
+
+        <p className="mt-10 text-[14px] text-muted sm:mt-12">{footer.copyright}</p>
+      </div>
+    </footer>
+  );
+}
