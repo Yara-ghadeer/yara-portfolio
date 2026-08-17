@@ -3,22 +3,27 @@ import PillButton from "./PillButton";
 import Reveal from "./Reveal";
 import { hero, profile } from "@/content/site";
 
+/**
+ * Type sizes and gaps here are measured off the reference site at a 1440px
+ * viewport: headline 60/72 at weight 800, subtext 26/36, both tracking -1px.
+ * The vw terms in each clamp are tuned to hit those exact values at 1440.
+ */
 export default function Hero() {
   return (
-    <section id="top" className="mx-auto max-w-shell px-5 pt-12 sm:px-8 sm:pt-16">
+    <section
+      id="top"
+      className="mx-auto max-w-heroShell px-5 pt-9 sm:px-8 sm:pt-[37px]"
+    >
       <Reveal>
-        <div className="flex items-center justify-center gap-3">
-          <Avatar size={48} />
-          <span className="text-[22px] font-normal tracking-tight sm:text-[26px]">
-            {profile.name}
-          </span>
+        <div className="flex items-center justify-center gap-3.5">
+          <Avatar size={57} />
+          <span className="text-body">{profile.name}</span>
         </div>
       </Reveal>
 
       <Reveal delay={80}>
-        <div className="mt-8 rounded-hero bg-white px-5 py-14 text-center sm:mt-10 sm:px-16 sm:py-20 lg:py-24">
-          {/* Fluid size keeps each line unbroken from 320px up to the 1180px shell. */}
-          <h1 className="mx-auto max-w-4xl text-[clamp(1.4rem,7vw,4.75rem)] font-bold leading-[1.06] tracking-[-0.03em]">
+        <div className="mt-8 rounded-hero bg-white px-5 pb-12 pt-14 text-center sm:mt-[31px] sm:px-10 sm:pb-[61px] sm:pt-[84px]">
+          <h1 className="mx-auto text-display">
             {hero.headline.map((line) => (
               <span key={line} className="block">
                 {line}
@@ -26,11 +31,11 @@ export default function Hero() {
             ))}
           </h1>
 
-          <p className="mx-auto mt-7 max-w-2xl text-[16px] leading-[1.6] text-ink/75 sm:mt-8 sm:text-[19px] sm:leading-[1.55]">
+          <p className="mx-auto mt-4 max-w-[560px] text-body sm:mt-6">
             {hero.subtext}
           </p>
 
-          <div className="mt-9 sm:mt-11">
+          <div className="mt-8 sm:mt-[45px]">
             <PillButton href={hero.cta.href} external={hero.cta.external}>
               {hero.cta.label}
             </PillButton>

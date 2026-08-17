@@ -9,7 +9,7 @@ export default function WhatILove() {
         <div className="lg:sticky lg:top-16">
           <Reveal>
             <div className="rounded-card bg-white px-8 py-12 sm:px-12 sm:py-16">
-              <p className="text-[30px] font-bold leading-[1.16] tracking-[-0.025em] text-muted sm:text-[40px] lg:text-[48px]">
+              <p className="text-title text-muted">
                 {whatILove.statement.map((part, i) => (
                   <span key={i} className={part.emphasis ? "text-ink" : undefined}>
                     {part.text}
@@ -24,13 +24,9 @@ export default function WhatILove() {
         <div className="flex flex-col gap-5 lg:gap-6">
           {whatILove.cards.map((card) => (
             <Reveal key={card.title}>
-              <article className="rounded-card bg-card px-8 py-12 text-white sm:px-12 sm:py-14 lg:min-h-[460px] lg:py-16">
-                <h3 className="text-[26px] font-bold leading-[1.15] tracking-[-0.02em] sm:text-[32px] lg:text-[36px]">
-                  {card.title}
-                </h3>
-                <p className="mt-7 max-w-md text-[15px] leading-[1.65] text-white/70 sm:mt-9 sm:text-[17px]">
-                  {card.body}
-                </p>
+              <article className="rounded-card bg-card px-8 py-12 text-oncard sm:px-12 sm:py-14 lg:min-h-[460px] lg:py-16">
+                <h3 className="text-title">{card.title}</h3>
+                <p className="mt-7 max-w-md text-body sm:mt-9">{card.body}</p>
               </article>
             </Reveal>
           ))}
