@@ -16,7 +16,7 @@ export const profile = {
    * Keep app/icon.svg in step so the browser tab matches.
    */
   avatarEmoji: "🙂",
-  avatarImage: null as string | null,
+  avatarImage: "/avatar.jpg" as string | null,
 };
 
 export const hero = {

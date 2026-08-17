@@ -18,7 +18,6 @@ Layout lives in `components/`, one file per section. Editing text should never m
 
 Things marked as placeholders today:
 
-- **Avatar** — a stand-in emoji until a Memoji PNG lands (see below)
 - **Case studies** — Msool / Banzeeni / WatPay all link to `#`; descriptions and mockup
   images are placeholders. Case study pages go in `app/<slug>/page.tsx`.
 - **Mockup images** — grey blocks (`MockupPlaceholder` in `components/HowIWork.tsx`)
@@ -42,12 +41,24 @@ Type: **Kumbh Sans** (variable), loaded via `next/font` — same face as the ref
 
 Both come from `profile` in [`content/site.ts`](content/site.ts):
 
-- `avatarEmoji` renders in the white circle while `avatarImage` is `null`
-- `avatarImage` takes over when set — point it at a file in `/public`
+- `avatarImage` is the photo — `public/avatar.jpg`, a 512×512 square crop
+- `avatarEmoji` is the fallback, used whenever `avatarImage` is `null`
 
-To use a real Memoji: on iPhone, Messages → Memoji sticker → long-press → Save,
-drop the PNG in `/public`, set `avatarImage: "/memoji.png"`, and put the same
-image at `app/icon.png` (delete `app/icon.svg`) so the browser tab matches.
+`public/avatar.jpg` was cropped from the full-resolution original in
+`design-assets/` (gitignored, ~10MB — anything in `/public` is served publicly).
+To re-crop, change the face centre and side length and re-run:
+
+```python
+from PIL import Image
+im = Image.open("design-assets/Yarrousha B&W (1 of 1).jpg")
+fx, fy, side = 4208, 4496, 2020          # face centre, crop size
+left, top = int(fx - 0.50*side), int(fy - 0.46*side)
+im.crop((left, top, left+side, top+side)).resize((512,512), Image.LANCZOS)\
+  .convert("RGB").save("public/avatar.jpg", quality=90, optimize=True)
+```
+
+To swap in a Memoji instead: on iPhone, Messages → Memoji sticker → long-press →
+Save, drop the PNG in `/public`, and point `avatarImage` at it.
 
 The browser-tab icon is [`app/icon.svg`](app/icon.svg) — an emoji in an SVG `<text>`,
 picked up automatically by the App Router. Keep its emoji in step with `avatarEmoji`.
