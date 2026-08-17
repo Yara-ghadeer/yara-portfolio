@@ -8,6 +8,8 @@ export const profile = {
   title: "Product Owner & Senior Product Designer",
   email: "yaraghadeer846@gmail.com",
   linkedin: "https://www.linkedin.com/in/yara-ghadeer/",
+  // TODO: swap in the real resume link — the nav button points here.
+  resume: "#",
 
   /**
    * Avatar, shown in the header and footer.
@@ -18,6 +20,12 @@ export const profile = {
   avatarEmoji: "🙂",
   avatarImage: "/avatar.jpg" as string | null,
 };
+
+export const nav = [
+  { label: "Work", href: "#work" },
+  { label: "Resume", href: profile.resume, external: true },
+  { label: "Contact", href: `mailto:${profile.email}` },
+];
 
 export const hero = {
   headline: ["Designing products", "Owning outcomes"],
@@ -39,8 +47,8 @@ export const whatILove = {
   ],
   cards: [
     {
-      title: "Thinking in products, not just screens",
-      body: "I zoom out before zooming in — aligning design with user goals, business needs, and long-term strategy.",
+      title: "Products first, screens second",
+      body: "I start from the business goal and the user's problem, then design backwards — so every screen exists for a reason.",
     },
     {
       title: "Writing the requirements, not just the screens",
@@ -48,7 +56,7 @@ export const whatILove = {
     },
     {
       title: "Sketching, wireframing, polishing",
-      body: "From rough concepts to high-fidelity UI — I move fast and stay pixel-aware to the very end.",
+      body: "I take flows from first sketch to dev-ready UI — and stay hands-on with the details until it ships.",
     },
     {
       title: "Testing what ships",
@@ -63,7 +71,7 @@ export const whatILove = {
  */
 export const howIWork = {
   heading: "How I Work",
-  subtext: "I believe in products that work for people",
+  subtext: "Selected work — design and product ownership in practice",
   featured: {
     name: "Msool",
     label: "Property management platform, Saudi Arabia",

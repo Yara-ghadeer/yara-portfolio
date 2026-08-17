@@ -13,12 +13,21 @@
     @apply bg-canvas text-ink;
   }
 
+  /* Clears the sticky nav when an anchor link jumps to a section. */
   section[id] {
-    scroll-margin-top: 32px;
+    scroll-margin-top: 88px;
   }
 
   ::selection {
     @apply bg-ink text-white;
+  }
+
+  /* Keyboard focus is visible on every interactive element, mouse clicks aren't ringed. */
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid theme("colors.ink");
+    outline-offset: 3px;
+    border-radius: 4px;
   }
 }
 

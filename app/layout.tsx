@@ -12,9 +12,22 @@ const kumbhSans = Kumbh_Sans({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://yaraghadeer.com"),
   title: `${profile.name} — ${profile.title}`,
   description:
-    "6+ years shipping fintech and SaaS products across the Middle East. Product ownership from requirements to release.",
+    "Product Owner and Senior Product Designer with 6+ years shipping fintech and SaaS products. Case studies in property management, fintech, and delivery platforms.",
+  // Stated explicitly: the Figma site previously on this domain set noindex.
+  robots: { index: true, follow: true },
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: "https://yaraghadeer.com",
+    siteName: profile.name,
+    title: `${profile.name} — ${profile.title}`,
+    description:
+      "Product Owner and Senior Product Designer with 6+ years shipping fintech and SaaS products.",
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({
