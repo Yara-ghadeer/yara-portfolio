@@ -5,7 +5,7 @@ import Footer from "@/components/Footer";
 import CaseHero from "@/components/case/CaseHero";
 import SectionCard from "@/components/case/SectionCard";
 import ImageSlot from "@/components/case/ImageSlot";
-import { cases, caseBySlug } from "@/content/cases";
+import { cases, caseBySlug, caseDescription } from "@/content/cases";
 import { profile } from "@/content/site";
 
 /** Only the four known slugs render; anything else 404s. */
@@ -24,12 +24,20 @@ export async function generateMetadata({
   const study = caseBySlug(slug);
   if (!study) return {};
 
+  const title = `${profile.name} — ${study.name} Case Study`;
+  const description = caseDescription(study);
+
   return {
-    title: `${profile.name} — ${study.name} Case Study`,
-    description: study.tagline,
+    title,
+    description,
+    // Each case study is canonical to its own URL, not the homepage it would
+    // otherwise inherit from the root layout.
+    alternates: { canonical: `/${slug}` },
     openGraph: {
-      title: `${profile.name} — ${study.name} Case Study`,
-      description: study.tagline,
+      type: "article",
+      url: `/${slug}`,
+      title,
+      description,
     },
   };
 }

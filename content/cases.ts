@@ -35,6 +35,8 @@ export type CaseStudy = {
   name: string;
   tagline: string;
   meta: { role: string; timeline: string; platform: string };
+  /** Meta description for this page. Falls back to a line built from the tagline. */
+  description?: string;
   hero: CaseImage;
   overview: string[];
   problem: { statement: string; support: string };
@@ -124,6 +126,8 @@ export const cases: CaseStudy[] = [
       timeline: "2021 – 2023",
       platform: "Web & Mobile",
     },
+    description:
+      "WatPay case study — designing a unified fintech platform for accounts, cards, and crypto, from research to shipped product.",
     hero: {
       src: "/cases/watpay.png",
       alt: "WatPay — payments platform shown on tablet and phone",
@@ -216,18 +220,18 @@ export const cases: CaseStudy[] = [
     },
   },
   {
-    slug: "payflex",
-    name: "PayFLEX",
-    tagline: "Multi-currency accounts and cards dashboard",
-    hero: { src: "/cases/payflex.png", alt: "PayFLEX — accounts and cards dashboard on desktop and phone", ...SCREEN },
-    ...placeholderBody("PayFLEX"),
-  },
-  {
     slug: "aesthetic-me",
     name: "Aesthetic Me",
     tagline: "Beauty commerce platform with guided product discovery",
     hero: { src: "/cases/aesthetic-me.png", alt: "Aesthetic Me — beauty storefront on tablet and phone", ...SCREEN },
     ...placeholderBody("Aesthetic Me"),
+  },
+  {
+    slug: "payflex",
+    name: "PayFLEX",
+    tagline: "Multi-currency accounts and cards dashboard",
+    hero: { src: "/cases/payflex.png", alt: "PayFLEX — accounts and cards dashboard on desktop and phone", ...SCREEN },
+    ...placeholderBody("PayFLEX"),
   },
   {
     slug: "strada",
@@ -240,4 +244,9 @@ export const cases: CaseStudy[] = [
 
 export function caseBySlug(slug: string) {
   return cases.find((item) => item.slug === slug);
+}
+
+/** What search engines and link previews show for a case study page. */
+export function caseDescription(study: CaseStudy) {
+  return study.description ?? `${study.name} case study — ${study.tagline}.`;
 }
