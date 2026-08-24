@@ -81,6 +81,30 @@ export default async function CaseStudyPage({
                 </span>
                 <h3 className="mt-3 text-subtitle">{step.title}</h3>
                 <p className="mt-3 max-w-[560px] text-body">{step.body}</p>
+                {step.personas ? (
+                  <div className="mt-8 grid gap-5 sm:grid-cols-2 sm:gap-6">
+                    {step.personas.map((persona) => (
+                      <div
+                        key={persona.name}
+                        className="rounded-[24px] bg-canvas px-6 py-8 sm:px-8"
+                      >
+                        <h4 className="text-name">{persona.name}</h4>
+                        <p className="mt-1 text-micro text-subtle">{persona.type}</p>
+                        <p className="mt-4 text-body">{persona.summary}</p>
+                        <dl className="mt-5 flex flex-col gap-3 text-micro">
+                          <div>
+                            <dt className="inline text-subtle">Wants </dt>
+                            <dd className="inline">{persona.wants}</dd>
+                          </div>
+                          <div>
+                            <dt className="inline text-subtle">Struggles with </dt>
+                            <dd className="inline">{persona.struggles}</dd>
+                          </div>
+                        </dl>
+                      </div>
+                    ))}
+                  </div>
+                ) : null}
                 {step.image ? (
                   <ImageSlot
                     image={step.image}

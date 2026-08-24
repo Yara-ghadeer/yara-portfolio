@@ -17,11 +17,21 @@ export type CaseImage = {
   height: number;
 };
 
+export type Persona = {
+  name: string;
+  type: string;
+  summary: string;
+  wants: string;
+  struggles: string;
+};
+
 export type ApproachStep = {
   title: string;
   body: string;
   /** Some steps have a diagram to show; most don't. */
   image?: CaseImage;
+  /** Rendered as side-by-side text cards. Deliberately no persona artwork. */
+  personas?: Persona[];
 };
 
 export type SolutionBlock = {
@@ -222,9 +232,142 @@ export const cases: CaseStudy[] = [
   {
     slug: "aesthetic-me",
     name: "Aesthetic Me",
-    tagline: "Beauty commerce platform with guided product discovery",
-    hero: { src: "/cases/aesthetic-me.png", alt: "Aesthetic Me — beauty storefront on tablet and phone", ...SCREEN },
-    ...placeholderBody("Aesthetic Me"),
+    tagline: "From classic to cutting-edge beauty commerce",
+    meta: {
+      role: "Product Designer",
+      timeline: "2023 · 8–10 months",
+      platform: "Web, Mobile & Dashboards",
+    },
+    description:
+      "Aesthetic Me case study — redesigning a beauty e-commerce site into an AI-powered wellness platform with AR try-on and role-based dashboards.",
+    hero: {
+      src: "/cases/aesthetic-me.png",
+      alt: "Aesthetic Me — storefront on tablet and phone",
+      ...SCREEN,
+    },
+    overview: [
+      "Aesthetic Me began as a straightforward beauty e-commerce site. I led its redesign into a full beauty and wellness platform — AI skin analysis, AR try-on, expert guidance, and role-based dashboards — working with a product manager and two engineers over roughly nine months.",
+    ],
+    problem: {
+      statement:
+        "Endless product choices, no trusted guidance, and a clunky checkout — users browsed but didn't commit.",
+      support:
+        "The original platform lacked personalization, expert support, and modern discovery tools, leaving users unsure they were buying the right product for their skin.",
+    },
+    approach: [
+      {
+        title: "Research first",
+        body: "Qualitative and quantitative insights surfaced three core issues: decision fatigue from too many choices, low trust in product information, and no access to reliable expert advice.",
+      },
+      {
+        title: "Two very different users",
+        body: "I mapped the platform around two people with almost nothing in common: the beauty enthusiast exploring products, and the clinic owner running a business on the platform.",
+        personas: [
+          {
+            name: "The beauty enthusiast",
+            type: "Shopper",
+            summary:
+              "Browses often, buys rarely — enjoys discovering products but rarely feels certain enough to commit.",
+            wants: "products that suit her skin, chosen without guesswork.",
+            struggles:
+              "too many near-identical options and no way to tell which one is right for her.",
+          },
+          {
+            name: "The clinic owner",
+            type: "Business owner",
+            summary:
+              "Runs a beauty or skincare practice and uses the platform to reach clients and sell treatments.",
+            wants: "to manage her services, listings, and clients in one place.",
+            struggles:
+              "an interface built for shoppers, with nothing for running a business.",
+          },
+        ],
+      },
+      {
+        title: "Fix the journey, not the pages",
+        body: "Each identified problem got a targeted product answer rather than a cosmetic redesign.",
+      },
+    ],
+    solution: [
+      {
+        title: "Smarter discovery",
+        body: "AI-powered search and smart filters, to cut decision fatigue and personalize what each person sees.",
+        image: {
+          src: "/cases/aesthetic-me/discovery.png",
+          alt: "Product listing narrowing to filtered results, with an AI assistant suggesting alternatives",
+          width: 2272,
+          height: 832,
+        },
+      },
+      {
+        title: "Information users can trust",
+        body: "Reviews and expert insight added directly to the product page, so a decision can be made without leaving it.",
+        image: {
+          src: "/cases/aesthetic-me/reviews.png",
+          alt: "Product detail page expanding to show full description and customer reviews",
+          width: 2272,
+          height: 694,
+        },
+      },
+      {
+        title: "Try before you buy",
+        body: "AR try-on, so users see a product on their own skin in real time — less uncertainty, fewer returns.",
+        image: {
+          src: "/cases/aesthetic-me/ar-try-on.png",
+          alt: "Virtual beauty tools — makeup and hair colour tried on live through the phone camera",
+          width: 2272,
+          height: 1003,
+        },
+      },
+      {
+        title: "Personal by analysis",
+        body: "AI skin analysis that scans for the user's concerns and recommends a routine tailored to them.",
+        image: {
+          src: "/cases/aesthetic-me/skin-analysis.png",
+          alt: "Virtual skincare analytics — selfie capture, facial scan, and a breakdown of skin concerns with recommendations",
+          width: 2251,
+          height: 757,
+        },
+      },
+      {
+        title: "Checkout without friction",
+        body: "Multi-address shipping and gift options, for faster and more flexible purchases.",
+        image: {
+          src: "/cases/aesthetic-me/checkout.png",
+          alt: "Checkout with per-item recipients, multiple delivery addresses, and payment summary",
+          width: 2272,
+          height: 802,
+        },
+      },
+      {
+        title: "Beauty at your fingertips",
+        body: "The full platform rethought as an on-the-go app experience rather than a shrunken website.",
+        image: {
+          src: "/cases/aesthetic-me/mobile-app.png",
+          alt: "Annotated mobile app screens — curated home feed, AI-powered search, order tracking and returns",
+          width: 2560,
+          height: 3320,
+        },
+      },
+      {
+        title: "One platform, every role",
+        body: "Dedicated dashboards for admins, clinics, doctors, and sellers, each built around its own workflow.",
+        image: {
+          src: "/cases/aesthetic-me/dashboards.png",
+          alt: "Role-based dashboard screens for admins, clinics, doctors and sellers",
+          width: 2560,
+          height: 800,
+        },
+      },
+    ],
+    outcome: {
+      stats: [
+        { value: "+25%", label: "increase in account creations" },
+        { value: "+15%", label: "increase in quality lead capture" },
+        { value: "MQL tracking", label: "marketing finally able to measure qualified leads" },
+      ],
+      body: "The upgrade turned Aesthetic Me from an online shop into a go-to destination for personalized beauty and wellness.",
+    },
   },
   {
     slug: "payflex",
