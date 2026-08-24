@@ -9,13 +9,36 @@
  * grey "Screen — to be added" block is replaced automatically.
  */
 
+export type ImageShape = "wide" | "medium" | "tall";
+
 export type CaseImage = {
   src: string | null;
   alt: string;
   /** Intrinsic pixel size — passed to next/image so layout is reserved up front. */
   width: number;
   height: number;
+  /** Overrides the shape derived from the proportions. See imageShape(). */
+  display?: ImageShape;
 };
+
+/**
+ * How wide an image should render, worked out from its own proportions.
+ *
+ *   wide   — flow boards and dashboards. Full content width, text above.
+ *   medium — a few screens side by side. Two columns, image gets the larger one.
+ *   tall   — a single upright screen. Two columns, capped so it isn't stretched.
+ *
+ * A portrait board of many screens is tall by ratio but still needs the width,
+ * so it carries an explicit `display` instead. The 1600px floor keeps genuinely
+ * narrow single screens out of the wider treatment.
+ */
+export function imageShape(image: CaseImage): ImageShape {
+  if (image.display) return image.display;
+  const ratio = image.width / image.height;
+  if (ratio >= 2) return "wide";
+  if (ratio < 1) return image.width >= 1600 ? "medium" : "tall";
+  return "medium";
+}
 
 export type Persona = {
   name: string;
@@ -347,6 +370,8 @@ export const cases: CaseStudy[] = [
           alt: "Annotated mobile app screens — curated home feed, AI-powered search, order tracking and returns",
           width: 2560,
           height: 3320,
+          // Portrait, but a 2560px-wide board of many screens — needs full width.
+          display: "wide",
         },
       },
       {

@@ -5,7 +5,7 @@ import Footer from "@/components/Footer";
 import CaseHero from "@/components/case/CaseHero";
 import SectionCard from "@/components/case/SectionCard";
 import ImageSlot from "@/components/case/ImageSlot";
-import { cases, caseBySlug, caseDescription } from "@/content/cases";
+import { cases, caseBySlug, caseDescription, imageShape } from "@/content/cases";
 import { profile } from "@/content/site";
 
 /** Only the four known slugs render; anything else 404s. */
@@ -108,6 +108,7 @@ export default async function CaseStudyPage({
                 {step.image ? (
                   <ImageSlot
                     image={step.image}
+                    zoomable
                     className="mt-8"
                     sizes="(max-width: 1051px) 100vw, 891px"
                   />
@@ -119,22 +120,49 @@ export default async function CaseStudyPage({
 
         <SectionCard label="The Solution">
           <div className="flex flex-col gap-14 sm:gap-20">
-            {study.solution.map((block, i) => (
-              <div
-                key={block.title}
-                className="grid items-center gap-8 lg:grid-cols-2 lg:gap-14"
-              >
-                {/* Text and image swap sides each block; on mobile text always leads. */}
-                <div className={i % 2 === 1 ? "lg:order-2" : undefined}>
-                  <h3 className="text-subtitle">{block.title}</h3>
-                  <p className="mt-4 max-w-[460px] text-body">{block.body}</p>
+            {study.solution.map((block, i) => {
+              const shape = imageShape(block.image);
+
+              // Wide boards break out of the two-column layout entirely: the
+              // text sits above and the image takes the full card width.
+              if (shape === "wide") {
+                return (
+                  <div key={block.title}>
+                    <h3 className="text-subtitle">{block.title}</h3>
+                    <p className="mt-4 max-w-[640px] text-body">{block.body}</p>
+                    <ImageSlot
+                      image={block.image}
+                      zoomable
+                      className="mt-8"
+                      sizes="(max-width: 1051px) 100vw, 891px"
+                    />
+                  </div>
+                );
+              }
+
+              // Everything else alternates. The image column is the larger of
+              // the two; a lone upright screen is capped so it isn't stretched.
+              const imageFirst = i % 2 === 1;
+              return (
+                <div
+                  key={block.title}
+                  className="flex flex-col gap-8 lg:flex-row lg:items-center lg:gap-14"
+                >
+                  <div className={`lg:basis-[40%] ${imageFirst ? "lg:order-2" : ""}`}>
+                    <h3 className="text-subtitle">{block.title}</h3>
+                    <p className="mt-4 text-body">{block.body}</p>
+                  </div>
+                  <div className={`lg:basis-[60%] ${imageFirst ? "lg:order-1" : ""}`}>
+                    <ImageSlot
+                      image={block.image}
+                      zoomable
+                      className={shape === "tall" ? "mx-auto max-w-[420px]" : ""}
+                      sizes="(max-width: 1024px) 100vw, 570px"
+                    />
+                  </div>
                 </div>
-                <ImageSlot
-                  image={block.image}
-                  className={i % 2 === 1 ? "lg:order-1" : undefined}
-                />
-              </div>
-            ))}
+              );
+            })}
           </div>
         </SectionCard>
 

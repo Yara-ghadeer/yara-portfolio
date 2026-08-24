@@ -34,6 +34,7 @@ export default function CaseHero({ study }: { study: CaseStudy }) {
 
         <ImageSlot
           image={study.hero}
+          zoomable
           priority
           sizes="(max-width: 1051px) 100vw, 987px"
           className="mt-10 sm:mt-12"

@@ -1,26 +1,29 @@
 import Image from "next/image";
 import type { CaseImage } from "@/content/cases";
+import ZoomableImage from "./ZoomableImage";
 
 type Props = {
   image: CaseImage;
   /** Hero images are above the fold and load eagerly; everything else is lazy. */
   priority?: boolean;
+  /** Case study images open full screen on click. Card thumbnails don't. */
+  zoomable?: boolean;
   className?: string;
   /** Rendered width hint for next/image's srcset. */
   sizes?: string;
 };
 
 /**
- * A project mockup, or a labelled grey block until one exists.
+ * A project image, or a labelled grey block until one exists.
  *
- * The mockups are transparent PNGs of device compositions, so a real image is
- * rendered at its own aspect ratio with no background — cropping it to a fixed
- * box would cut the phone off the edge. Width and height are always passed so
- * the space is reserved before the image loads.
+ * Real images render at their own aspect ratio with no background — the mockups
+ * are transparent PNGs and cropping them to a fixed box cuts screens off the
+ * edge. Width and height are always passed so space is reserved before load.
  */
 export default function ImageSlot({
   image,
   priority = false,
+  zoomable = false,
   className = "",
   sizes = "(max-width: 1024px) 100vw, 50vw",
 }: Props) {
@@ -36,6 +39,17 @@ export default function ImageSlot({
     );
   }
 
+  if (zoomable) {
+    return (
+      <ZoomableImage
+        image={{ ...image, src: image.src }}
+        priority={priority}
+        className={className}
+        sizes={sizes}
+      />
+    );
+  }
+
   return (
     <Image
       src={image.src}
@@ -45,7 +59,7 @@ export default function ImageSlot({
       sizes={sizes}
       priority={priority}
       loading={priority ? undefined : "lazy"}
-      className={`h-auto w-full ${className}`}
+      className={`h-auto w-full rounded-[24px] ${className}`}
     />
   );
 }
