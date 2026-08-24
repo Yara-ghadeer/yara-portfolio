@@ -68,14 +68,21 @@ export default async function CaseStudyPage({
         </SectionCard>
 
         <SectionCard label="My Approach">
-          <ol className="grid gap-8 sm:grid-cols-2 sm:gap-x-10 sm:gap-y-12">
+          <ol className="flex flex-col gap-12 sm:gap-16">
             {study.approach.map((step, i) => (
               <li key={step.title}>
                 <span className="text-[13px] font-normal uppercase tracking-[0.08em] text-subtle">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <h3 className="mt-3 text-subtitle">{step.title}</h3>
-                <p className="mt-3 max-w-[420px] text-body">{step.body}</p>
+                <p className="mt-3 max-w-[560px] text-body">{step.body}</p>
+                {step.image ? (
+                  <ImageSlot
+                    image={step.image}
+                    className="mt-8"
+                    sizes="(max-width: 1051px) 100vw, 891px"
+                  />
+                ) : null}
               </li>
             ))}
           </ol>
@@ -103,18 +110,18 @@ export default async function CaseStudyPage({
         </SectionCard>
 
         <SectionCard label="The Outcome" tone="dark">
-          <dl className="grid gap-8 sm:grid-cols-3 sm:gap-10">
-            {study.outcome.stats.map((stat, i) => (
-              <div key={`${stat.label}-${i}`}>
-                <dt className="sr-only">{stat.label}</dt>
-                <dd className="text-title">{stat.value}</dd>
-                <p className="mt-3 text-micro text-muted">{stat.label}</p>
-              </div>
-            ))}
-          </dl>
-          <p className="mt-10 max-w-[720px] text-body sm:mt-12">
-            {study.outcome.body}
-          </p>
+          {study.outcome.stats?.length ? (
+            <dl className="mb-10 grid gap-8 sm:mb-12 sm:grid-cols-3 sm:gap-10">
+              {study.outcome.stats.map((stat, i) => (
+                <div key={`${stat.label}-${i}`}>
+                  <dt className="sr-only">{stat.label}</dt>
+                  <dd className="text-title">{stat.value}</dd>
+                  <p className="mt-3 text-micro text-muted">{stat.label}</p>
+                </div>
+              ))}
+            </dl>
+          ) : null}
+          <p className="max-w-[720px] text-body">{study.outcome.body}</p>
         </SectionCard>
 
         <NextCase study={upNext} />

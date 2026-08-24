@@ -17,6 +17,19 @@ export type CaseImage = {
   height: number;
 };
 
+export type ApproachStep = {
+  title: string;
+  body: string;
+  /** Some steps have a diagram to show; most don't. */
+  image?: CaseImage;
+};
+
+export type SolutionBlock = {
+  title: string;
+  body: string;
+  image: CaseImage;
+};
+
 export type CaseStudy = {
   slug: string;
   name: string;
@@ -25,9 +38,10 @@ export type CaseStudy = {
   hero: CaseImage;
   overview: string[];
   problem: { statement: string; support: string };
-  approach: { title: string; body: string }[];
-  solution: { title: string; body: string; image: CaseImage }[];
-  outcome: { stats: { value: string; label: string }[]; body: string };
+  approach: ApproachStep[];
+  solution: SolutionBlock[];
+  /** `stats` is omitted where there are no figures worth showing. */
+  outcome: { stats?: { value: string; label: string }[]; body: string };
 };
 
 /** The mockups are all exported at this size; screens will be too. */
@@ -104,9 +118,102 @@ export const cases: CaseStudy[] = [
   {
     slug: "watpay",
     name: "WatPay",
-    tagline: "Fintech payments platform for fiat and digital assets",
-    hero: { src: "/cases/watpay.png", alt: "WatPay — payments platform shown on tablet and phone", ...SCREEN },
-    ...placeholderBody("WatPay"),
+    tagline: "From transfers to total control",
+    meta: {
+      role: "Product Designer",
+      timeline: "2021 – 2023",
+      platform: "Web & Mobile",
+    },
+    hero: {
+      src: "/cases/watpay.png",
+      alt: "WatPay — payments platform shown on tablet and phone",
+      ...SCREEN,
+    },
+    overview: [
+      "WatPay started as a money-transfer service. I joined as the product designer to help turn it into a full payment platform — accounts, cards, crypto, and multi-currency wallets in one place.",
+      "I owned the end-to-end design: research, flows, wireframes, and the final UI for both the mobile app and the web platform.",
+    ],
+    problem: {
+      statement:
+        "Managing money across transfers, cards, and crypto meant juggling separate apps — and signing up for each one meant fighting through heavy KYC.",
+      support:
+        "WatPay needed to unify these into one product without making onboarding feel like paperwork — for both individual users (KYC) and businesses (KYB).",
+    },
+    approach: [
+      {
+        title: "Research & inspiration",
+        body: "I studied how leading fintech products handle multi-asset accounts and onboarding, and where they lose people along the way.",
+      },
+      {
+        title: "Core structure",
+        body: "I mapped the platform's architecture before drawing any screens: accounts, cards, crypto, and transactions, and how each one leads into the next.",
+        image: {
+          src: "/cases/watpay/sitemap.png",
+          alt: "WatPay site map — accounts, crypto, transactions, cards and vaults, each branching into detail and creation screens",
+          width: 2560,
+          height: 1224,
+        },
+      },
+      {
+        title: "Sketching first",
+        body: "Rough flows on paper, so the structure could be tested and thrown away cheaply before anything reached high fidelity.",
+        image: {
+          src: "/cases/watpay/sketches.png",
+          alt: "Hand-drawn wireframe sketches of the home, cards, stocks and spaces screens",
+          width: 2272,
+          height: 1761,
+        },
+      },
+      {
+        title: "Design system",
+        body: "Consistent components across app and web, so the product could keep adding features without needing a redesign.",
+      },
+    ],
+    solution: [
+      {
+        title: "Home & navigation",
+        body: "One balance-first home screen, with accounts, crypto, and cards each a single tab away.",
+        image: {
+          src: "/cases/watpay/home-annotated.png",
+          alt: "Annotated WatPay home screens showing the tab bar, header icons, account card, transactions list and total wealth",
+          width: 2272,
+          height: 2911,
+        },
+      },
+      {
+        title: "KYC & KYB without the pain",
+        body: "Step-by-step verification split into small, clear stages with visible progress — for individuals and for businesses.",
+        image: {
+          src: "/cases/watpay/kyc-kyb-flow.png",
+          alt: "KYC identity verification screens above KYB business verification screens, each a short sequence of steps",
+          width: 2272,
+          height: 3068,
+        },
+      },
+      {
+        title: "Crypto that feels like banking",
+        body: "Buying, selling, and holding digital assets using the same patterns as fiat — no separate “crypto app” feeling.",
+        image: {
+          src: "/cases/watpay/crypto.png",
+          alt: "WatPay crypto screens — portfolio balance, asset detail with price history, and a buy flow",
+          width: 2272,
+          height: 2720,
+        },
+      },
+      {
+        title: "Cards, virtual and physical",
+        body: "Instant card creation, spending controls, and a clear view of where the money went.",
+        image: {
+          src: "/cases/watpay/cards.png",
+          alt: "WatPay card screens — card overview, spending limit, card settings and delivery tracking",
+          width: 2272,
+          height: 2729,
+        },
+      },
+    ],
+    outcome: {
+      body: "WatPay shipped as a unified payment platform across iOS, Android, and web. The redesigned KYC flow took onboarding from a support burden to a self-serve step, and the design system carried the product through two years of feature growth without a visual rebuild.",
+    },
   },
   {
     slug: "payflex",
