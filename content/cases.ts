@@ -19,6 +19,11 @@ export type CaseImage = {
   height: number;
   /** Overrides the shape derived from the proportions. See imageShape(). */
   display?: ImageShape;
+  /**
+   * The file already carries its own rounded corners and border, so the site
+   * must not clip it again — two radii at different sizes leave a doubled edge.
+   */
+  framed?: boolean;
 };
 
 /**
@@ -472,6 +477,7 @@ export const cases: CaseStudy[] = [
             height: 1610,
             // Dense dashboard UI — needs the full card width to be readable.
             display: "wide",
+            framed: true,
           },
           {
             src: "/cases/payflex/admin-company-management.png",
@@ -480,6 +486,7 @@ export const cases: CaseStudy[] = [
             height: 1342,
             // Dense dashboard UI — needs the full card width to be readable.
             display: "wide",
+            framed: true,
           },
         ],
       },
@@ -494,6 +501,7 @@ export const cases: CaseStudy[] = [
             height: 1654,
             // Dense dashboard UI — needs the full card width to be readable.
             display: "wide",
+            framed: true,
           },
           {
             src: "/cases/payflex/company-verification.png",
@@ -502,6 +510,7 @@ export const cases: CaseStudy[] = [
             height: 1542,
             // Dense dashboard UI — needs the full card width to be readable.
             display: "wide",
+            framed: true,
           },
         ],
       },
@@ -516,6 +525,7 @@ export const cases: CaseStudy[] = [
             height: 1358,
             // Dense dashboard UI — needs the full card width to be readable.
             display: "wide",
+            framed: true,
           },
           {
             src: "/cases/payflex/customer-trading.png",
@@ -524,6 +534,7 @@ export const cases: CaseStudy[] = [
             height: 1456,
             // Dense dashboard UI — needs the full card width to be readable.
             display: "wide",
+            framed: true,
           },
         ],
       },

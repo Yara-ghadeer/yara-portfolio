@@ -59,7 +59,7 @@ export default function ImageSlot({
       sizes={sizes}
       priority={priority}
       loading={priority ? undefined : "lazy"}
-      className={`h-auto w-full rounded-[24px] ${className}`}
+      className={`h-auto w-full ${image.framed ? "" : "rounded-[24px]"} ${className}`}
     />
   );
 }

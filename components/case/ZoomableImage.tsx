@@ -49,7 +49,9 @@ export default function ZoomableImage({
         type="button"
         onClick={() => setOpen(true)}
         aria-label={`${image.alt} — open full size`}
-        className={`group block w-full cursor-zoom-in overflow-hidden rounded-[24px] ${className}`}
+        className={`group block w-full cursor-zoom-in ${
+          image.framed ? "" : "overflow-hidden rounded-[24px]"
+        } ${className}`}
       >
         <Image
           src={image.src}
@@ -85,7 +87,9 @@ export default function ZoomableImage({
             src={image.src}
             alt={image.alt}
             onClick={(event) => event.stopPropagation()}
-            className="max-h-full max-w-full cursor-default rounded-[12px] object-contain"
+            className={`max-h-full max-w-full cursor-default object-contain ${
+              image.framed ? "" : "rounded-[12px]"
+            }`}
           />
         </div>
       ) : null}
