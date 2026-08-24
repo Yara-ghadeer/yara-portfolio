@@ -37,7 +37,7 @@ export const hero = {
   headline: ["Designing products", "Owning outcomes"],
   subtext:
     "6+ years in the game — designing products, then owning them. Still obsessed with turning messy problems into simple flows.",
-  cta: { label: "Contact me", href: profile.linkedin, external: true },
+  cta: { label: "Contact me", href: `mailto:${profile.email}` },
 };
 
 /**

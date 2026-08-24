@@ -38,7 +38,21 @@ export async function generateMetadata({
       url: `/${slug}`,
       title,
       description,
+      // The project's own mockup, so a shared link previews the work itself.
+      ...(study.hero.src
+        ? {
+            images: [
+              {
+                url: study.hero.src,
+                width: study.hero.width,
+                height: study.hero.height,
+                alt: study.hero.alt,
+              },
+            ],
+          }
+        : {}),
     },
+    twitter: { card: "summary_large_image" },
   };
 }
 
@@ -181,10 +195,11 @@ export default async function CaseStudyPage({
           {study.outcome.stats?.length ? (
             <dl className="mb-10 grid gap-8 sm:mb-12 sm:grid-cols-3 sm:gap-10">
               {study.outcome.stats.map((stat, i) => (
-                <div key={`${stat.label}-${i}`}>
-                  <dt className="sr-only">{stat.label}</dt>
+                // Reversed so the figure reads first, while the markup keeps
+                // its term-then-definition order. One label, not two.
+                <div key={`${stat.label}-${i}`} className="flex flex-col-reverse">
+                  <dt className="mt-3 text-micro text-muted">{stat.label}</dt>
                   <dd className="text-title">{stat.value}</dd>
-                  <p className="mt-3 text-micro text-muted">{stat.label}</p>
                 </div>
               ))}
             </dl>
