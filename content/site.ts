@@ -77,18 +77,9 @@ export const howIWork = {
   /**
    * Derived from content/cases.ts, so a project's name, one-liner and image are
    * defined once and cannot drift between the homepage and its case study.
-   * The first case is featured; the rest fill the grid.
+   * Rendered as an even 2x2 grid — no featured card.
    */
-  featured: {
-    name: cases[0].name,
-    label: cases[0].tagline,
-    description:
-      "Placeholder — a short intro to this project, written to pull someone into the full case study.",
-    href: `/${cases[0].slug}`,
-    image: cases[0].hero,
-    cta: "Read case",
-  },
-  cases: cases.slice(1).map((study) => ({
+  cases: cases.map((study) => ({
     name: study.name,
     label: study.tagline,
     href: `/${study.slug}`,
