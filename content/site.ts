@@ -85,7 +85,7 @@ export const howIWork = {
    */
   cases: cases.map((study) => ({
     name: study.name,
-    label: study.tagline,
+    label: study.cardLabel ?? study.tagline,
     href: `/${study.slug}`,
     image: study.hero,
     cta: "Read case",

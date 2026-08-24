@@ -37,7 +37,9 @@ export default function WorkPage() {
                 <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
                   <div>
                     <h2 className="text-subtitle">{study.name}</h2>
-                    <p className="mt-2 text-body text-muted">{study.tagline}</p>
+                    <p className="mt-2 text-body text-muted">
+                      {study.cardLabel ?? study.tagline}
+                    </p>
                     <p className="mt-6 text-micro text-subtle">
                       {study.meta.timeline} · {study.meta.platform}
                     </p>

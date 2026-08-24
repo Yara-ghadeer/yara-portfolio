@@ -72,7 +72,10 @@ export type SolutionBlock = {
 export type CaseStudy = {
   slug: string;
   name: string;
+  /** The line under the name on the case study page itself. */
   tagline: string;
+  /** Label on the homepage and /work cards. Falls back to the tagline. */
+  cardLabel?: string;
   meta: { role: string; timeline: string; platform: string };
   /** Meta description for this page. Falls back to a line built from the tagline. */
   description?: string;
@@ -550,11 +553,106 @@ export const cases: CaseStudy[] = [
     },
   },
   {
-    slug: "strada",
-    name: "Strada",
-    tagline: "Fitness platform built around lasting habits",
-    hero: { src: "/cases/strada.png", alt: "Strada — fitness platform on tablet and phone", ...SCREEN },
-    ...placeholderBody("Strada"),
+    slug: "gravii",
+    name: "Gravii",
+    tagline: "From dropout to dedication — fitness routines that stick",
+    cardLabel: "Fitness platform built around lasting habits",
+    meta: {
+      role: "Product Designer",
+      timeline: "2025 · 3 months",
+      platform: "Responsive Web & Mobile",
+    },
+    description:
+      "Gravii case study — designing a habit-driven fitness MVP with behavioral frameworks, from research to test-ready product in three months.",
+    hero: {
+      src: "/cases/gravii.png",
+      alt: "Gravii — fitness platform on tablet and phone",
+      ...SCREEN,
+    },
+    overview: [
+      "Gravii tackles a brutal industry stat: most gym-goers quit within three months. Instead of another cluttered fitness app, Gravii is a lightweight, habit-driven product built around ease, excitement, and visible progress.",
+      "I designed the MVP end to end in three months — from behavioral research to test-ready screens — with a product manager and two engineers.",
+    ],
+    problem: {
+      statement:
+        "60% of gym-goers quit within three months — not because they lack plans, but because apps guilt them instead of guiding them.",
+      support:
+        "Gravii needed to replace paper planners with digital structure, build retention through habit formation, and encourage action without guilt — as a lean, testable MVP.",
+    },
+    approach: [
+      {
+        title: "Discovery",
+        body: "I interviewed fitness beginners to uncover what actually motivates them. The insight that shaped everything: \u201cI need excitement, not guilt-trips.\u201d A competitive audit showed cluttered interfaces were a core dropout driver.",
+      },
+      {
+        title: "A behavioral framework, not just screens",
+        body: "Built on the Hook Model — trigger, action, reward, investment: location-based class reminders, one-tap workout start, streak tracking, and custom plan creation.",
+      },
+      {
+        title: "Rapid iterations",
+        body: "Stripped social features to focus on core value, simplified the flows users got stuck in, and kept the MVP lean enough to test inside the timeline.",
+      },
+    ],
+    solution: [
+      {
+        title: "Onboarding in seconds",
+        body: "Join with Apple, Google, or email, choose a name, and start moving. No forms, no friction.",
+        images: [
+          {
+            src: "/cases/gravii/onboarding.png",
+            alt: "Gravii onboarding — splash, sign-up options, email entry and username selection",
+            width: 2272,
+            height: 1154,
+            // Four screens in a row at 1.97 — a hair under the wide threshold.
+            display: "wide",
+          },
+        ],
+      },
+      {
+        title: "A home built around the habit",
+        body: "A weekly streak view, today's progress, and the next session one tap away.",
+        images: [
+          {
+            src: "/cases/gravii/home-lifestyle.png",
+            alt: "Gravii home screen beside the brand's lifestyle photography — weekly streak, upcoming events and the next session",
+            width: 2560,
+            height: 1280,
+          },
+        ],
+      },
+      {
+        title: "Classes without the clutter",
+        body: "Browse programs and book a class in a flow closer to a calendar than a gym app.",
+        images: [
+          {
+            src: "/cases/gravii/classes.png",
+            alt: "Gravii class browsing — filters by type with stretching and yoga sessions, beside the weekly home view",
+            width: 2272,
+            height: 1536,
+          },
+        ],
+      },
+      {
+        title: "Reflection that builds commitment",
+        body: "Light journaling prompts that turn workouts into a personal record rather than a chore.",
+        images: [
+          {
+            src: "/cases/gravii/journaling.png",
+            alt: "Gravii journal history with reflective prompts, beside a still-life of a journaling session",
+            width: 2272,
+            height: 1537,
+          },
+        ],
+      },
+    ],
+    outcome: {
+      stats: [
+        { value: "+88%", label: "task success in usability testing" },
+        { value: "+78%", label: "onboarding completion" },
+        { value: "3 months", label: "from research to test-ready MVP" },
+      ],
+      body: "Gravii proved that behavior-driven UX — clarity, quick wins, and emotional rewards — can turn an app people abandon into one they return to.",
+    },
   },
 ];
 
