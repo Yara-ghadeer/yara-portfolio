@@ -1,0 +1,125 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import Nav from "@/components/Nav";
+import Footer from "@/components/Footer";
+import CaseHero from "@/components/case/CaseHero";
+import SectionCard from "@/components/case/SectionCard";
+import ImageSlot from "@/components/case/ImageSlot";
+import NextCase from "@/components/case/NextCase";
+import { cases, caseBySlug, nextCase } from "@/content/cases";
+import { profile } from "@/content/site";
+
+/** Only the four known slugs render; anything else 404s. */
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return cases.map(({ slug }) => ({ slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const study = caseBySlug(slug);
+  if (!study) return {};
+
+  return {
+    title: `${profile.name} — ${study.name} Case Study`,
+    description: study.tagline,
+    openGraph: {
+      title: `${profile.name} — ${study.name} Case Study`,
+      description: study.tagline,
+    },
+  };
+}
+
+export default async function CaseStudyPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const study = caseBySlug(slug);
+  if (!study) notFound();
+
+  const upNext = nextCase(slug);
+
+  return (
+    <>
+      <Nav />
+      <main className="mx-auto flex max-w-shell flex-col gap-5 px-5 pt-8 sm:gap-6 sm:px-8 sm:pt-12">
+        <CaseHero study={study} />
+
+        <SectionCard label="Overview">
+          <div className="flex max-w-[720px] flex-col gap-5 text-body">
+            {study.overview.map((paragraph) => (
+              <p key={paragraph.slice(0, 40)}>{paragraph}</p>
+            ))}
+          </div>
+        </SectionCard>
+
+        <SectionCard label="The Problem" tone="dark">
+          <p className="max-w-[860px] text-title">{study.problem.statement}</p>
+          <p className="mt-8 max-w-[720px] text-body sm:mt-10">
+            {study.problem.support}
+          </p>
+        </SectionCard>
+
+        <SectionCard label="My Approach">
+          <ol className="grid gap-8 sm:grid-cols-2 sm:gap-x-10 sm:gap-y-12">
+            {study.approach.map((step, i) => (
+              <li key={step.title}>
+                <span className="text-[13px] font-normal uppercase tracking-[0.08em] text-subtle">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <h3 className="mt-3 text-subtitle">{step.title}</h3>
+                <p className="mt-3 max-w-[420px] text-body">{step.body}</p>
+              </li>
+            ))}
+          </ol>
+        </SectionCard>
+
+        <SectionCard label="The Solution">
+          <div className="flex flex-col gap-14 sm:gap-20">
+            {study.solution.map((block, i) => (
+              <div
+                key={block.title}
+                className="grid items-center gap-8 lg:grid-cols-2 lg:gap-14"
+              >
+                {/* Text and image swap sides each block; on mobile text always leads. */}
+                <div className={i % 2 === 1 ? "lg:order-2" : undefined}>
+                  <h3 className="text-subtitle">{block.title}</h3>
+                  <p className="mt-4 max-w-[460px] text-body">{block.body}</p>
+                </div>
+                <ImageSlot
+                  image={block.image}
+                  className={i % 2 === 1 ? "lg:order-1" : undefined}
+                />
+              </div>
+            ))}
+          </div>
+        </SectionCard>
+
+        <SectionCard label="The Outcome" tone="dark">
+          <dl className="grid gap-8 sm:grid-cols-3 sm:gap-10">
+            {study.outcome.stats.map((stat, i) => (
+              <div key={`${stat.label}-${i}`}>
+                <dt className="sr-only">{stat.label}</dt>
+                <dd className="text-title">{stat.value}</dd>
+                <p className="mt-3 text-micro text-muted">{stat.label}</p>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-10 max-w-[720px] text-body sm:mt-12">
+            {study.outcome.body}
+          </p>
+        </SectionCard>
+
+        <NextCase study={upNext} />
+      </main>
+      <Footer />
+    </>
+  );
+}

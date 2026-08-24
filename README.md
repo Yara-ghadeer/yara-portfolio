@@ -1,6 +1,7 @@
 # Yara Ghadeer — Portfolio
 
-Next.js (App Router) + Tailwind CSS. Single scrolling homepage; case study pages get added later.
+Next.js (App Router) + Tailwind CSS. A scrolling homepage plus four case study pages
+rendered from a shared template.
 
 ## Run locally
 
@@ -50,9 +51,36 @@ Layout lives in `components/`, one file per section. Editing text should never m
 
 Things marked as placeholders today:
 
-- **Case studies** — Msool / Banzeeni / WatPay all link to `#`; descriptions and mockup
-  images are placeholders. Case study pages go in `app/<slug>/page.tsx`.
-- **Mockup images** — grey blocks (`MockupPlaceholder` in `components/HowIWork.tsx`)
+- **Case study copy** — every section is placeholder prose in
+  [`content/cases.ts`](content/cases.ts). No invented metrics: the outcome stats
+  read "—" until real figures exist.
+- **Case study images** — every slot shows a grey "Screen — to be added" block.
+  Set `src` on the relevant `CaseImage` to a file in `/public` and it renders.
+
+## Case studies
+
+Four pages — `/watpay`, `/payflex`, `/aesthetic-me`, `/strada` — all render from one
+template at [`app/[slug]/page.tsx`](app/%5Bslug%5D/page.tsx), driven by
+[`content/cases.ts`](content/cases.ts). Adding a project means adding an object to
+that array; the route, the homepage card and the "Next case" loop follow from it.
+
+Section order: hero (name, one-liner, ROLE/TIMELINE/PLATFORM, main image) → Overview
+→ The Problem (dark) → My Approach → The Solution (alternating text/image) →
+The Outcome (dark) → Next case.
+
+The homepage "How I Work" cards are derived from the same array, so a project's name,
+one-liner and image are defined once and cannot drift between the two.
+
+### Adding real images
+
+Drop files in `public/cases/` and point the relevant `src` at them:
+
+```ts
+hero: { src: "/cases/watpay-hero.png", alt: "WatPay — web and mobile app screens" },
+```
+
+`ImageSlot` keeps a 16:10 box either way, so swapping an image in never shifts the
+layout. Alt text is required — it is a prop, not an afterthought.
 
 ## Design tokens
 
@@ -61,10 +89,18 @@ Defined in [`tailwind.config.ts`](tailwind.config.ts):
 | Token | Value | Use |
 | --- | --- | --- |
 | `canvas` | `#F5F5F6` | page background |
-| `ink` | `#0F0F0F` | text, pill buttons |
-| `card` | `#111111` | black cards |
+| `ink` | `#171717` | text, pill buttons |
+| `oncard` | `#F3F3F3` | text on the dark cards |
+| `subtle` | `#8A8A8A` | small grey labels |
 | `muted` | `#9A9A9E` | grey emphasis text, labels |
-| `line` | `#E3E3E5` | footer divider |
+| `line` | `#E3E3E5` | dividers |
+
+There is deliberately no flat-black colour token. Every dark card uses the
+`.gradient-card` class in `app/globals.css`, so they cannot drift apart.
+
+Type scale tokens — `display` / `title` / `subtitle` / `name` / `body` / `micro` /
+`tagline` — carry size, line height, weight and tracking together. Sizes were
+measured off the reference site at a 1440px viewport.
 
 Radii: `rounded-card` (32px) for cards, `rounded-hero` (40px) for the hero.
 Type: **Kumbh Sans** (variable), loaded via `next/font` — same face as the reference site.
@@ -101,8 +137,9 @@ tighter crop; the bottom edge stays anchored either way.
 To swap in a Memoji instead: on iPhone, Messages → Memoji sticker → long-press →
 Save, drop the PNG in `/public`, and point `avatarImage` at it.
 
-The browser-tab icon is [`app/icon.svg`](app/icon.svg) — an emoji in an SVG `<text>`,
-picked up automatically by the App Router. Keep its emoji in step with `avatarEmoji`.
+The browser-tab icon is [`app/icon.png`](app/icon.png) — a white "Y" on a black
+rounded square. The Open Graph card is [`app/opengraph-image.png`](app/opengraph-image.png).
+Both were generated in real Kumbh Sans; the App Router picks them up by filename.
 
 The avatar floats on a 4s loop, which pauses under `prefers-reduced-motion`.
 
@@ -111,4 +148,5 @@ Nothing references it now, but the crop recipe is in the git history if it's wan
 
 ## Deploy
 
-Push to GitHub, import the repo on Vercel. No env vars needed.
+Push to GitHub; Vercel deploys `main` automatically. The only environment variable
+is the optional `SITE_PASSWORD` described above.

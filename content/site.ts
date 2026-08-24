@@ -3,6 +3,8 @@
  * Edit text here — layout lives in /components.
  */
 
+import { cases } from "./cases";
+
 export const profile = {
   name: "Yara Ghadeer",
   title: "Product Owner & Senior Product Designer",
@@ -72,28 +74,27 @@ export const whatILove = {
 export const howIWork = {
   heading: "How I Work",
   subtext: "Selected work — design and product ownership in practice",
+  /**
+   * Derived from content/cases.ts, so a project's name, one-liner and image are
+   * defined once and cannot drift between the homepage and its case study.
+   * The first case is featured; the rest fill the grid.
+   */
   featured: {
-    name: "Msool",
-    label: "Property management platform, Saudi Arabia",
+    name: cases[0].name,
+    label: cases[0].tagline,
     description:
-      "Placeholder — case study content coming soon. This card will carry the short intro to the Msool product story.",
-    href: "#",
+      "Placeholder — a short intro to this project, written to pull someone into the full case study.",
+    href: `/${cases[0].slug}`,
+    image: cases[0].hero,
     cta: "Read case",
   },
-  cases: [
-    {
-      name: "Banzeeni",
-      label: "On-demand fuel delivery platform, Iraq",
-      href: "#",
-      cta: "Read case",
-    },
-    {
-      name: "WatPay",
-      label: "Fintech payment platform, UAE",
-      href: "#",
-      cta: "Read case",
-    },
-  ],
+  cases: cases.slice(1).map((study) => ({
+    name: study.name,
+    label: study.tagline,
+    href: `/${study.slug}`,
+    image: study.hero,
+    cta: "Read case",
+  })),
 };
 
 export const beyondDesign = {

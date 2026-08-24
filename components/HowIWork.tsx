@@ -1,13 +1,7 @@
+import ImageSlot from "./case/ImageSlot";
 import PillButton from "./PillButton";
 import Reveal from "./Reveal";
 import { howIWork } from "@/content/site";
-
-/** Grey block standing in for a device mockup until the real images arrive. */
-function MockupPlaceholder({ className = "" }: { className?: string }) {
-  return (
-    <div aria-hidden="true" className={`rounded-[24px] bg-[#EDEDEF] ${className}`} />
-  );
-}
 
 export default function HowIWork() {
   return (
@@ -34,20 +28,27 @@ export default function HowIWork() {
               </div>
             </div>
 
-            <MockupPlaceholder className="aspect-[4/3] w-full lg:aspect-[5/4]" />
+            <ImageSlot
+              image={howIWork.featured.image}
+              sizes="(max-width: 1024px) 100vw, 480px"
+            />
           </div>
         </article>
       </Reveal>
 
-      {/* Two smaller cases */}
-      <div className="mt-5 grid gap-5 sm:mt-6 sm:gap-6 md:grid-cols-2">
+      {/* The rest of the set */}
+      <div className="mt-5 grid gap-5 sm:mt-6 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
         {howIWork.cases.map((item) => (
           <Reveal key={item.name}>
-            <article className="flex h-full flex-col rounded-card bg-white px-6 py-10 sm:px-10 sm:py-12">
+            <article className="flex h-full flex-col rounded-card bg-white px-6 py-10 sm:px-8 sm:py-10">
               <h3 className="text-subtitle">{item.name}</h3>
               <p className="mt-2 text-body text-muted">{item.label}</p>
 
-              <MockupPlaceholder className="mt-8 aspect-[16/10] w-full" />
+              <ImageSlot
+                image={item.image}
+                className="mt-8"
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 320px"
+              />
 
               <div className="mt-8">
                 <PillButton href={item.href}>{item.cta}</PillButton>
