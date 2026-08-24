@@ -121,7 +121,9 @@ export default async function CaseStudyPage({
         <SectionCard label="The Solution">
           <div className="flex flex-col gap-14 sm:gap-20">
             {study.solution.map((block, i) => {
-              const shape = imageShape(block.image);
+              // A block's shape comes from its first screen; stacked screens
+              // in one block are always the same shape in practice.
+              const shape = imageShape(block.images[0]);
 
               // Wide boards break out of the two-column layout entirely: the
               // text sits above and the image takes the full card width.
@@ -130,12 +132,16 @@ export default async function CaseStudyPage({
                   <div key={block.title}>
                     <h3 className="text-subtitle">{block.title}</h3>
                     <p className="mt-4 max-w-[640px] text-body">{block.body}</p>
-                    <ImageSlot
-                      image={block.image}
-                      zoomable
-                      className="mt-8"
-                      sizes="(max-width: 1051px) 100vw, 891px"
-                    />
+                    <div className="mt-8 flex flex-col gap-5 sm:gap-6">
+                      {block.images.map((image) => (
+                        <ImageSlot
+                          key={image.alt}
+                          image={image}
+                          zoomable
+                          sizes="(max-width: 1051px) 100vw, 891px"
+                        />
+                      ))}
+                    </div>
                   </div>
                 );
               }
@@ -152,13 +158,18 @@ export default async function CaseStudyPage({
                     <h3 className="text-subtitle">{block.title}</h3>
                     <p className="mt-4 text-body">{block.body}</p>
                   </div>
-                  <div className={`lg:basis-[60%] ${imageFirst ? "lg:order-1" : ""}`}>
-                    <ImageSlot
-                      image={block.image}
-                      zoomable
-                      className={shape === "tall" ? "mx-auto max-w-[420px]" : ""}
-                      sizes="(max-width: 1024px) 100vw, 570px"
-                    />
+                  <div
+                    className={`flex flex-col gap-5 lg:basis-[60%] ${imageFirst ? "lg:order-1" : ""}`}
+                  >
+                    {block.images.map((image) => (
+                      <ImageSlot
+                        key={image.alt}
+                        image={image}
+                        zoomable
+                        className={shape === "tall" ? "mx-auto max-w-[420px]" : ""}
+                        sizes="(max-width: 1024px) 100vw, 570px"
+                      />
+                    ))}
                   </div>
                 </div>
               );

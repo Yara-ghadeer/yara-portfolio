@@ -60,7 +60,8 @@ export type ApproachStep = {
 export type SolutionBlock = {
   title: string;
   body: string;
-  image: CaseImage;
+  /** One or more screens. Several render stacked, sharing the block's heading. */
+  images: CaseImage[];
 };
 
 export type CaseStudy = {
@@ -124,17 +125,17 @@ function placeholderBody(project: string): Omit<CaseStudy, "slug" | "name" | "ta
       {
         title: "First key screen",
         body: "Placeholder — what this part of the product does and the decision behind it. Two lines of description sit here alongside the screen.",
-        image: { src: null, alt: `${project} — first key screen`, ...SCREEN },
+        images: [{ src: null, alt: `${project} — first key screen`, ...SCREEN }],
       },
       {
         title: "Second key screen",
         body: "Placeholder — the next significant piece of the flow, and what it solves for the user.",
-        image: { src: null, alt: `${project} — second key screen`, ...SCREEN },
+        images: [{ src: null, alt: `${project} — second key screen`, ...SCREEN }],
       },
       {
         title: "Third key screen",
         body: "Placeholder — a final area of the product, closing out the story of how the solution fits together.",
-        image: { src: null, alt: `${project} — third key screen`, ...SCREEN },
+        images: [{ src: null, alt: `${project} — third key screen`, ...SCREEN }],
       },
     ],
     outcome: {
@@ -210,42 +211,50 @@ export const cases: CaseStudy[] = [
       {
         title: "Home & navigation",
         body: "One balance-first home screen, with accounts, crypto, and cards each a single tab away.",
-        image: {
-          src: "/cases/watpay/home-annotated.png",
-          alt: "Annotated WatPay home screens showing the tab bar, header icons, account card, transactions list and total wealth",
-          width: 2272,
-          height: 2911,
-        },
+        images: [
+          {
+            src: "/cases/watpay/home-annotated.png",
+            alt: "Annotated WatPay home screens showing the tab bar, header icons, account card, transactions list and total wealth",
+            width: 2272,
+            height: 2911,
+          },
+        ],
       },
       {
         title: "KYC & KYB without the pain",
         body: "Step-by-step verification split into small, clear stages with visible progress — for individuals and for businesses.",
-        image: {
-          src: "/cases/watpay/kyc-kyb-flow.png",
-          alt: "KYC identity verification screens above KYB business verification screens, each a short sequence of steps",
-          width: 2272,
-          height: 3068,
-        },
+        images: [
+          {
+            src: "/cases/watpay/kyc-kyb-flow.png",
+            alt: "KYC identity verification screens above KYB business verification screens, each a short sequence of steps",
+            width: 2272,
+            height: 3068,
+          },
+        ],
       },
       {
         title: "Crypto that feels like banking",
         body: "Buying, selling, and holding digital assets using the same patterns as fiat — no separate “crypto app” feeling.",
-        image: {
-          src: "/cases/watpay/crypto.png",
-          alt: "WatPay crypto screens — portfolio balance, asset detail with price history, and a buy flow",
-          width: 2272,
-          height: 2720,
-        },
+        images: [
+          {
+            src: "/cases/watpay/crypto.png",
+            alt: "WatPay crypto screens — portfolio balance, asset detail with price history, and a buy flow",
+            width: 2272,
+            height: 2720,
+          },
+        ],
       },
       {
         title: "Cards, virtual and physical",
         body: "Instant card creation, spending controls, and a clear view of where the money went.",
-        image: {
-          src: "/cases/watpay/cards.png",
-          alt: "WatPay card screens — card overview, spending limit, card settings and delivery tracking",
-          width: 2272,
-          height: 2729,
-        },
+        images: [
+          {
+            src: "/cases/watpay/cards.png",
+            alt: "WatPay card screens — card overview, spending limit, card settings and delivery tracking",
+            width: 2272,
+            height: 2729,
+          },
+        ],
       },
     ],
     outcome: {
@@ -315,74 +324,88 @@ export const cases: CaseStudy[] = [
       {
         title: "Smarter discovery",
         body: "AI-powered search and smart filters, to cut decision fatigue and personalize what each person sees.",
-        image: {
-          src: "/cases/aesthetic-me/discovery.png",
-          alt: "Product listing narrowing to filtered results, with an AI assistant suggesting alternatives",
-          width: 2272,
-          height: 832,
-        },
+        images: [
+          {
+            src: "/cases/aesthetic-me/discovery.png",
+            alt: "Product listing narrowing to filtered results, with an AI assistant suggesting alternatives",
+            width: 2272,
+            height: 832,
+          },
+        ],
       },
       {
         title: "Information users can trust",
         body: "Reviews and expert insight added directly to the product page, so a decision can be made without leaving it.",
-        image: {
-          src: "/cases/aesthetic-me/reviews.png",
-          alt: "Product detail page expanding to show full description and customer reviews",
-          width: 2272,
-          height: 694,
-        },
+        images: [
+          {
+            src: "/cases/aesthetic-me/reviews.png",
+            alt: "Product detail page expanding to show full description and customer reviews",
+            width: 2272,
+            height: 694,
+          },
+        ],
       },
       {
         title: "Try before you buy",
         body: "AR try-on, so users see a product on their own skin in real time — less uncertainty, fewer returns.",
-        image: {
-          src: "/cases/aesthetic-me/ar-try-on.png",
-          alt: "Virtual beauty tools — makeup and hair colour tried on live through the phone camera",
-          width: 2272,
-          height: 1003,
-        },
+        images: [
+          {
+            src: "/cases/aesthetic-me/ar-try-on.png",
+            alt: "Virtual beauty tools — makeup and hair colour tried on live through the phone camera",
+            width: 2272,
+            height: 1003,
+          },
+        ],
       },
       {
         title: "Personal by analysis",
         body: "AI skin analysis that scans for the user's concerns and recommends a routine tailored to them.",
-        image: {
-          src: "/cases/aesthetic-me/skin-analysis.png",
-          alt: "Virtual skincare analytics — selfie capture, facial scan, and a breakdown of skin concerns with recommendations",
-          width: 2251,
-          height: 757,
-        },
+        images: [
+          {
+            src: "/cases/aesthetic-me/skin-analysis.png",
+            alt: "Virtual skincare analytics — selfie capture, facial scan, and a breakdown of skin concerns with recommendations",
+            width: 2251,
+            height: 757,
+          },
+        ],
       },
       {
         title: "Checkout without friction",
         body: "Multi-address shipping and gift options, for faster and more flexible purchases.",
-        image: {
-          src: "/cases/aesthetic-me/checkout.png",
-          alt: "Checkout with per-item recipients, multiple delivery addresses, and payment summary",
-          width: 2272,
-          height: 802,
-        },
+        images: [
+          {
+            src: "/cases/aesthetic-me/checkout.png",
+            alt: "Checkout with per-item recipients, multiple delivery addresses, and payment summary",
+            width: 2272,
+            height: 802,
+          },
+        ],
       },
       {
         title: "Beauty at your fingertips",
         body: "The full platform rethought as an on-the-go app experience rather than a shrunken website.",
-        image: {
-          src: "/cases/aesthetic-me/mobile-app.png",
-          alt: "Annotated mobile app screens — curated home feed, AI-powered search, order tracking and returns",
-          width: 2560,
-          height: 3320,
-          // Portrait, but a 2560px-wide board of many screens — needs full width.
-          display: "wide",
-        },
+        images: [
+          {
+            src: "/cases/aesthetic-me/mobile-app.png",
+            alt: "Annotated mobile app screens — curated home feed, AI-powered search, order tracking and returns",
+            width: 2560,
+            height: 3320,
+            // Portrait, but a 2560px-wide board of many screens — needs full width.
+            display: "wide",
+          },
+        ],
       },
       {
         title: "One platform, every role",
         body: "Dedicated dashboards for admins, clinics, doctors, and sellers, each built around its own workflow.",
-        image: {
-          src: "/cases/aesthetic-me/dashboards.png",
-          alt: "Role-based dashboard screens for admins, clinics, doctors and sellers",
-          width: 2560,
-          height: 800,
-        },
+        images: [
+          {
+            src: "/cases/aesthetic-me/dashboards.png",
+            alt: "Role-based dashboard screens for admins, clinics, doctors and sellers",
+            width: 2560,
+            height: 800,
+          },
+        ],
       },
     ],
     outcome: {
@@ -397,9 +420,123 @@ export const cases: CaseStudy[] = [
   {
     slug: "payflex",
     name: "PayFLEX",
-    tagline: "Multi-currency accounts and cards dashboard",
-    hero: { src: "/cases/payflex.png", alt: "PayFLEX — accounts and cards dashboard on desktop and phone", ...SCREEN },
-    ...placeholderBody("PayFLEX"),
+    tagline: "From chaos to control — finance through white-label design",
+    meta: {
+      role: "Product Designer",
+      timeline: "2024 · 3 months",
+      platform: "Web Dashboards & Mobile",
+    },
+    description:
+      "PayFLEX case study — designing a white-label fintech platform for admins, companies, and customers, from research to a shipped role-based system.",
+    hero: {
+      src: "/cases/payflex.png",
+      alt: "PayFLEX — dashboard on desktop and phone",
+      ...SCREEN,
+    },
+    overview: [
+      "PayFLEX is a scalable financial platform serving three very different users — admins, companies, and customers — in one system. I designed the white-label dashboard experience: fiat and crypto transactions, role-based access, and full branding control for companies, working with a product manager and two engineers in a three-month sprint.",
+    ],
+    problem: {
+      statement:
+        "Fintech platforms had fragmented tools and poor user experience — admins drowned in compliance, companies couldn't customize, and customers dropped off during confusing transactions.",
+      support:
+        "The platform needed to simplify financial operations for all three roles without sacrificing security or flexibility.",
+    },
+    approach: [
+      {
+        title: "Understanding user needs",
+        body: "40+ interviews and a competitive analysis revealed $2.1M in annual inefficiencies.",
+      },
+      {
+        title: "Prioritizing what matters",
+        body: "I mapped needs and risks in workshops, which led to an MVP feature set aligned with both business goals and user frustrations.",
+      },
+      {
+        title: "Iterative testing & design",
+        body: "Prototypes validated through usability tests and developer syncs, producing a scalable system that reached 87% validation before build.",
+      },
+      {
+        title: "Ready for launch",
+        body: "Three agile sprints, QA-tested designs, and a modular library — 92% adoption within 30 days.",
+      },
+    ],
+    solution: [
+      {
+        title: "Admin experience",
+        body: "A unified security console with real-time alerts, role-based access, and a custom report builder. Incident response time dropped 60%, supporting $2.8M in daily transactions.",
+        images: [
+          {
+            src: "/cases/payflex/admin-dashboard.png",
+            alt: "PayFLEX admin dashboard — pending company approvals, transaction volume, accounts and cards",
+            width: 2000,
+            height: 1610,
+            // Dense dashboard UI — needs the full card width to be readable.
+            display: "wide",
+          },
+          {
+            src: "/cases/payflex/admin-company-management.png",
+            alt: "Company management — a company record with status, registration details and contact information",
+            width: 2000,
+            height: 1342,
+            // Dense dashboard UI — needs the full card width to be readable.
+            display: "wide",
+          },
+        ],
+      },
+      {
+        title: "Company experience",
+        body: "A no-code white-label studio, theme marketplace, and templated permission controls. Companies onboard clients 40% faster, without developer support.",
+        images: [
+          {
+            src: "/cases/payflex/company-payment-links.png",
+            alt: "Payment link builder with a live preview, currency selection, limits and a QR code to pay",
+            width: 2000,
+            height: 1654,
+            // Dense dashboard UI — needs the full card width to be readable.
+            display: "wide",
+          },
+          {
+            src: "/cases/payflex/company-verification.png",
+            alt: "Entity verification — an eight-step wizard collecting significant parties and company details",
+            width: 2000,
+            height: 1542,
+            // Dense dashboard UI — needs the full card width to be readable.
+            display: "wide",
+          },
+        ],
+      },
+      {
+        title: "Customer experience",
+        body: "A frictionless three-step payment process with biometric login, real-time status updates, and a unified wallet. 92% task success, and 20% fewer drop-offs among returning users.",
+        images: [
+          {
+            src: "/cases/payflex/customer-accounts.png",
+            alt: "Customer accounts — recent recipients with an add-beneficiary flow for individuals or businesses",
+            width: 2000,
+            height: 1358,
+            // Dense dashboard UI — needs the full card width to be readable.
+            display: "wide",
+          },
+          {
+            src: "/cases/payflex/customer-trading.png",
+            alt: "Buying and selling crypto — order book, price chart and a buy panel alongside asset balances",
+            width: 2000,
+            height: 1456,
+            // Dense dashboard UI — needs the full card width to be readable.
+            display: "wide",
+          },
+        ],
+      },
+    ],
+    outcome: {
+      stats: [
+        { value: "+92%", label: "task success" },
+        { value: "+60%", label: "operational efficiency" },
+        { value: "+85%", label: "onboarding completion" },
+        { value: "$2.1M", label: "inefficiencies uncovered" },
+      ],
+      body: "PayFLEX shipped as a role-based white-label platform — proof that outcome-driven design and lightweight research can move real business numbers in a three-month window.",
+    },
   },
   {
     slug: "strada",
