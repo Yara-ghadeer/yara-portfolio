@@ -241,9 +241,3 @@ export const cases: CaseStudy[] = [
 export function caseBySlug(slug: string) {
   return cases.find((item) => item.slug === slug);
 }
-
-/** Wraps around, so the last case points back at the first. */
-export function nextCase(slug: string) {
-  const index = cases.findIndex((item) => item.slug === slug);
-  return cases[(index + 1) % cases.length];
-}

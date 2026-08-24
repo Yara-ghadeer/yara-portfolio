@@ -19,29 +19,30 @@ Layout lives in `components/`, one file per section. Editing text should never m
 
 Things marked as placeholders today:
 
-- **Case study copy** — every section is placeholder prose in
-  [`content/cases.ts`](content/cases.ts). No invented metrics: the outcome stats
-  read "—" until real figures exist.
-- **Case study screens** — the three Solution slots per project still show the grey
-  "Screen — to be added" block. The four hero mockups are in `public/cases/`.
+- **Resume link** — `profile.resume` is `#`; the nav button goes nowhere.
+- **Case studies** — WatPay is written and illustrated. PayFLEX, Aesthetic Me and
+  Strada are still placeholder prose in [`content/cases.ts`](content/cases.ts) with
+  grey "Screen — to be added" blocks in their Solution sections. No invented metrics:
+  their outcome stats read "—" until real figures exist.
 
 ## Case studies
 
 Four pages — `/watpay`, `/payflex`, `/aesthetic-me`, `/strada` — all render from one
 template at [`app/[slug]/page.tsx`](app/%5Bslug%5D/page.tsx), driven by
 [`content/cases.ts`](content/cases.ts). Adding a project means adding an object to
-that array; the route, the homepage card and the "Next case" loop follow from it.
+that array; the route and the homepage card follow from it.
 
 Section order: hero (name, one-liner, ROLE/TIMELINE/PLATFORM, main image) → Overview
 → The Problem (dark) → My Approach → The Solution (alternating text/image) →
-The Outcome (dark) → Next case.
+The Outcome (dark). The page ends on the outcome; navigation back out is the nav.
 
 The homepage "How I Work" cards are derived from the same array, so a project's name,
 one-liner and image are defined once and cannot drift between the two.
 
 ### Adding real images
 
-Drop files in `public/cases/` and point the relevant `src` at them:
+Hero mockups live in `public/cases/`; per-project screens go in a subfolder named
+after the slug, as `public/cases/watpay/` does. Point the relevant `src` at them:
 
 ```ts
 image: { src: "/cases/watpay-dashboard.png", alt: "WatPay — card controls", ...SCREEN },

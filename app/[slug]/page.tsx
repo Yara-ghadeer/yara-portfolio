@@ -5,8 +5,7 @@ import Footer from "@/components/Footer";
 import CaseHero from "@/components/case/CaseHero";
 import SectionCard from "@/components/case/SectionCard";
 import ImageSlot from "@/components/case/ImageSlot";
-import NextCase from "@/components/case/NextCase";
-import { cases, caseBySlug, nextCase } from "@/content/cases";
+import { cases, caseBySlug } from "@/content/cases";
 import { profile } from "@/content/site";
 
 /** Only the four known slugs render; anything else 404s. */
@@ -43,8 +42,6 @@ export default async function CaseStudyPage({
   const { slug } = await params;
   const study = caseBySlug(slug);
   if (!study) notFound();
-
-  const upNext = nextCase(slug);
 
   return (
     <>
@@ -123,8 +120,6 @@ export default async function CaseStudyPage({
           ) : null}
           <p className="max-w-[720px] text-body">{study.outcome.body}</p>
         </SectionCard>
-
-        <NextCase study={upNext} />
       </main>
       <Footer />
     </>
