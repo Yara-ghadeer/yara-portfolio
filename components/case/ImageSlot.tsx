@@ -11,8 +11,12 @@ type Props = {
 };
 
 /**
- * Renders the real screen once `src` is set, and a labelled grey block until
- * then. Both keep a 16:10 box so swapping an image in never shifts the layout.
+ * A project mockup, or a labelled grey block until one exists.
+ *
+ * The mockups are transparent PNGs of device compositions, so a real image is
+ * rendered at its own aspect ratio with no background — cropping it to a fixed
+ * box would cut the phone off the edge. Width and height are always passed so
+ * the space is reserved before the image loads.
  */
 export default function ImageSlot({
   image,
@@ -20,12 +24,10 @@ export default function ImageSlot({
   className = "",
   sizes = "(max-width: 1024px) 100vw, 50vw",
 }: Props) {
-  const box = `relative aspect-[16/10] w-full overflow-hidden rounded-[24px] ${className}`;
-
   if (!image.src) {
     return (
       <div
-        className={`${box} flex items-center justify-center bg-[#EDEDEF]`}
+        className={`flex aspect-[16/10] w-full items-center justify-center overflow-hidden rounded-[24px] bg-[#EDEDEF] ${className}`}
         role="img"
         aria-label={`${image.alt} — image not added yet`}
       >
@@ -35,16 +37,15 @@ export default function ImageSlot({
   }
 
   return (
-    <div className={box}>
-      <Image
-        src={image.src}
-        alt={image.alt}
-        fill
-        sizes={sizes}
-        priority={priority}
-        loading={priority ? undefined : "lazy"}
-        className="object-cover"
-      />
-    </div>
+    <Image
+      src={image.src}
+      alt={image.alt}
+      width={image.width}
+      height={image.height}
+      sizes={sizes}
+      priority={priority}
+      loading={priority ? undefined : "lazy"}
+      className={`h-auto w-full ${className}`}
+    />
   );
 }

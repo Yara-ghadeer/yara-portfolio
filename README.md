@@ -54,8 +54,8 @@ Things marked as placeholders today:
 - **Case study copy** — every section is placeholder prose in
   [`content/cases.ts`](content/cases.ts). No invented metrics: the outcome stats
   read "—" until real figures exist.
-- **Case study images** — every slot shows a grey "Screen — to be added" block.
-  Set `src` on the relevant `CaseImage` to a file in `/public` and it renders.
+- **Case study screens** — the three Solution slots per project still show the grey
+  "Screen — to be added" block. The four hero mockups are in `public/cases/`.
 
 ## Case studies
 
@@ -76,11 +76,18 @@ one-liner and image are defined once and cannot drift between the two.
 Drop files in `public/cases/` and point the relevant `src` at them:
 
 ```ts
-hero: { src: "/cases/watpay-hero.png", alt: "WatPay — web and mobile app screens" },
+image: { src: "/cases/watpay-dashboard.png", alt: "WatPay — card controls", ...SCREEN },
 ```
 
-`ImageSlot` keeps a 16:10 box either way, so swapping an image in never shifts the
-layout. Alt text is required — it is a prop, not an afterthought.
+The hero mockups are transparent PNGs at 1706x1311, so `ImageSlot` renders a real
+image at its own aspect ratio with no background — cropping it to a fixed box would
+cut the phone off the edge. Only the empty placeholder uses a 16:10 grey block.
+Width and height are always passed so space is reserved before the image loads.
+
+Alt text is a required prop, not an afterthought.
+
+Note `proxy.ts` skips any path containing a dot. `next/image` fetches the source
+file to optimise it, so gating `/cases/*.png` breaks every image on the site.
 
 ## Design tokens
 

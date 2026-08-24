@@ -18,11 +18,16 @@ export function proxy(request: NextRequest) {
 
 export const config = {
   /**
-   * Everything except the gate itself, Next's assets, and the files link
-   * previews need. The OG image and favicon must stay reachable or shared
-   * links on LinkedIn render blank even for people who have the password.
+   * Gate pages, not files.
+   *
+   * Any path containing a dot is treated as a static asset and skipped — the
+   * case study mockups, the avatar, the favicon and the OG image all live in
+   * /public. They have to stay reachable for two reasons: next/image fetches
+   * the source file to optimise it, so gating it breaks every image on the
+   * site, and link previews need the OG card even while the gate is up.
+   *
+   * The trade-off is that someone who guesses an exact asset URL can load that
+   * file. Pages, which are what the gate is actually protecting, stay closed.
    */
-  matcher: [
-    "/((?!gate|_next/|icon|apple-icon|opengraph-image|twitter-image|favicon\\.ico|robots\\.txt|sitemap\\.xml).*)",
-  ],
+  matcher: ["/((?!gate|_next/|.*\\.).*)"],
 };

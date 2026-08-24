@@ -12,6 +12,9 @@
 export type CaseImage = {
   src: string | null;
   alt: string;
+  /** Intrinsic pixel size — passed to next/image so layout is reserved up front. */
+  width: number;
+  height: number;
 };
 
 export type CaseStudy = {
@@ -26,6 +29,9 @@ export type CaseStudy = {
   solution: { title: string; body: string; image: CaseImage }[];
   outcome: { stats: { value: string; label: string }[]; body: string };
 };
+
+/** The mockups are all exported at this size; screens will be too. */
+const SCREEN = { width: 1706, height: 1311 };
 
 const PLACEHOLDER_META = {
   role: "Product Designer",
@@ -69,17 +75,17 @@ function placeholderBody(project: string): Omit<CaseStudy, "slug" | "name" | "ta
       {
         title: "First key screen",
         body: "Placeholder — what this part of the product does and the decision behind it. Two lines of description sit here alongside the screen.",
-        image: { src: null, alt: `${project} — first key screen` },
+        image: { src: null, alt: `${project} — first key screen`, ...SCREEN },
       },
       {
         title: "Second key screen",
         body: "Placeholder — the next significant piece of the flow, and what it solves for the user.",
-        image: { src: null, alt: `${project} — second key screen` },
+        image: { src: null, alt: `${project} — second key screen`, ...SCREEN },
       },
       {
         title: "Third key screen",
         body: "Placeholder — a final area of the product, closing out the story of how the solution fits together.",
-        image: { src: null, alt: `${project} — third key screen` },
+        image: { src: null, alt: `${project} — third key screen`, ...SCREEN },
       },
     ],
     outcome: {
@@ -99,28 +105,28 @@ export const cases: CaseStudy[] = [
     slug: "watpay",
     name: "WatPay",
     tagline: "Fintech payments platform for fiat and digital assets",
-    hero: { src: null, alt: "WatPay — web and mobile app screens" },
+    hero: { src: "/cases/watpay.png", alt: "WatPay — payments platform shown on tablet and phone", ...SCREEN },
     ...placeholderBody("WatPay"),
   },
   {
     slug: "payflex",
     name: "PayFLEX",
     tagline: "Multi-currency accounts and cards dashboard",
-    hero: { src: null, alt: "PayFLEX — dashboard on desktop and mobile" },
+    hero: { src: "/cases/payflex.png", alt: "PayFLEX — accounts and cards dashboard on desktop and phone", ...SCREEN },
     ...placeholderBody("PayFLEX"),
   },
   {
     slug: "aesthetic-me",
     name: "Aesthetic Me",
     tagline: "Beauty commerce platform with guided product discovery",
-    hero: { src: null, alt: "Aesthetic Me — storefront on desktop and mobile" },
+    hero: { src: "/cases/aesthetic-me.png", alt: "Aesthetic Me — beauty storefront on tablet and phone", ...SCREEN },
     ...placeholderBody("Aesthetic Me"),
   },
   {
     slug: "strada",
     name: "Strada",
     tagline: "Fitness platform built around lasting habits",
-    hero: { src: null, alt: "Strada — web and mobile app screens" },
+    hero: { src: "/cases/strada.png", alt: "Strada — fitness platform on tablet and phone", ...SCREEN },
     ...placeholderBody("Strada"),
   },
 ];
