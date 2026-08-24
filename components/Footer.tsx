@@ -6,7 +6,7 @@ import { footer, profile } from "@/content/site";
 export default function Footer() {
   return (
     <footer className="mx-auto max-w-shell px-5 pb-14 sm:px-8 sm:pb-20">
-      <Reveal className="border-t border-line pt-10 sm:pt-12">
+      <Reveal className="pt-10 sm:pt-12">
         <div className="flex flex-col items-start justify-between gap-8 sm:flex-row sm:items-center">
           <div className="flex items-center gap-3.5">
             <Avatar size={48} />
