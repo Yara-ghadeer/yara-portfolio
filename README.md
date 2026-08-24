@@ -19,13 +19,15 @@ Layout lives in `components/`, one file per section. Editing text should never m
 
 Things marked as placeholders today:
 
-- **Resume link** — `profile.resume` is `#`; the nav button goes nowhere.
 - **Case studies** — WatPay is written and illustrated. PayFLEX, Aesthetic Me and
   Strada are still placeholder prose in [`content/cases.ts`](content/cases.ts) with
   grey "Screen — to be added" blocks in their Solution sections. No invented metrics:
   their outcome stats read "—" until real figures exist.
 
 ## Case studies
+
+`/work` lists all four stacked; the homepage shows the same four as a 2x2 grid. Both
+read from the `cases` array, so its order drives both.
 
 Four pages — `/watpay`, `/payflex`, `/aesthetic-me`, `/strada` — all render from one
 template at [`app/[slug]/page.tsx`](app/%5Bslug%5D/page.tsx), driven by

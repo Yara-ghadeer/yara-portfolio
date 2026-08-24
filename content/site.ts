@@ -10,8 +10,7 @@ export const profile = {
   title: "Product Owner & Senior Product Designer",
   email: "yaraghadeer846@gmail.com",
   linkedin: "https://www.linkedin.com/in/yara-ghadeer/",
-  // TODO: swap in the real resume link — the nav button points here.
-  resume: "#",
+  resume: "/yara-ghadeer-resume.pdf",
 
   /**
    * Avatar, shown in the header and footer.
@@ -24,10 +23,15 @@ export const profile = {
 };
 
 export const nav = [
-  { label: "Work", href: "#work" },
+  { label: "Work", href: "/work" },
   { label: "Resume", href: profile.resume, external: true },
   { label: "Contact", href: `mailto:${profile.email}` },
 ];
+
+export const work = {
+  heading: "Selected work",
+  subtext: "Four projects, from research through to shipped product",
+};
 
 export const hero = {
   headline: ["Designing products", "Owning outcomes"],
