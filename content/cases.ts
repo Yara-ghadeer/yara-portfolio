@@ -516,7 +516,7 @@ export const cases: CaseStudy[] = [
     tagline: "From classic to cutting-edge beauty commerce",
     meta: {
       role: "Product Designer",
-      timeline: "2023 · 8–10 months",
+      timeline: "2023",
       platform: "Web, Mobile & Dashboards",
     },
     description:
@@ -906,7 +906,7 @@ export const cases: CaseStudy[] = [
       "Owning the bet that turned Msool from a management tool into a booking business.",
     // Card length — the full tagline wraps to three lines in a card and makes
     // that row taller than the rest of the grid.
-    cardLabel: "Turning a management tool into a booking business",
+    cardLabel: "From management tool to booking business",
     meta: {
       role: "Product Owner",
       timeline: "May – Sep 2026",
@@ -1111,7 +1111,7 @@ export const cases: CaseStudy[] = [
       "Two apps and a website for on-demand fuel delivery in Iraq — both sides redesigned end to end, from research to a new design system to handoff.",
     // The full tagline runs to four lines on a card and pushes the row taller
     // than the others; this is the first clause of it, at card length.
-    cardLabel: "Two apps and a website for on-demand fuel delivery in Iraq",
+    cardLabel: "From two apps to one system in the field",
     meta: {
       role: "Senior Product Designer",
       timeline: "Feb 2023 – Feb 2025",

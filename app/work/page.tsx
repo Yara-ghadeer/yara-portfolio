@@ -35,10 +35,8 @@ export default function WorkPage() {
           {listedCases.map((study) => (
             <Reveal key={study.slug}>
               <article className="rounded-card bg-white px-6 py-10 sm:px-12 sm:py-14">
-                {/* items-stretch, so both columns run the card's full height and
-                    the button can sit on the same baseline in every card. */}
-                <div className="grid items-stretch gap-10 lg:grid-cols-2 lg:gap-14">
-                  <div className="flex flex-col">
+                <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-14">
+                  <div>
                     <h2 className="text-subtitle">{study.name}</h2>
                     <p className="mt-2 min-h-[2lh] text-body text-muted">
                       {study.cardLabel ?? study.tagline}
@@ -46,14 +44,17 @@ export default function WorkPage() {
                     <p className="mt-6 text-micro text-subtle">
                       {study.meta.timeline} · {study.meta.platform}
                     </p>
-                    <div className="mt-auto pt-8 sm:pt-10">
-                      <PillButton href={`/${study.slug}`}>Read case</PillButton>
-                    </div>
                   </div>
                   <CardImage
                     image={study.hero}
                     sizes="(max-width: 1024px) 100vw, 420px"
                   />
+                </div>
+
+                {/* Below the image rather than beside the copy, so it sits in
+                    the same place here as it does on the homepage grid. */}
+                <div className="mt-8 sm:mt-10">
+                  <PillButton href={`/${study.slug}`}>Read case</PillButton>
                 </div>
               </article>
             </Reveal>
