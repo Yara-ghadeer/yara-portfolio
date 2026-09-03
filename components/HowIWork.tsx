@@ -6,7 +6,11 @@ import { howIWork } from "@/content/site";
 
 /**
  * Bleeding the artwork out of the card's bottom-right corner, rather than
- * boxing it. `wide` sizes a landscape composite by width — 120% of the card on
+ * boxing it.
+ *
+ * The card carries a minimum height at every width, not just from md: without
+ * one, a mobile card collapses to about 256px and a 120%-wide composite rides
+ * straight over the title and the description. `wide` sizes a landscape composite by width — 120% of the card on
  * mobile, 110% from md — and `phone` sizes an upright screen to 55% of the
  * card's height. Both hang 8% past the right edge and 6% past the bottom, and
  * the card's overflow-hidden does the cropping.
@@ -32,7 +36,7 @@ export default function HowIWork() {
       <div className="mt-10 grid gap-5 sm:mt-14 sm:gap-6 md:grid-cols-2">
         {howIWork.cases.map((item) => (
           <Reveal key={item.name} className="h-full">
-            <article className="relative flex h-full flex-col overflow-hidden rounded-card bg-white px-6 py-10 sm:px-10 sm:py-12 md:min-h-[560px]">
+            <article className="relative flex h-full min-h-[420px] flex-col overflow-hidden rounded-card bg-white px-6 py-10 sm:px-10 sm:py-12 md:min-h-[560px]">
               {/* z-10 keeps the copy and the button clear of the bleeding
                   artwork, which is painted behind them. */}
               <h3 className="relative z-10 text-subtitle">{item.name}</h3>
