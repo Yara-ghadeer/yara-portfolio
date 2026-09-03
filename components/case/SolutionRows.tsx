@@ -1,7 +1,17 @@
 import ImageSlot from "./ImageSlot";
+import ZoomableImage from "./ZoomableImage";
 import StaggerReveal from "./StaggerReveal";
 import Highlight from "./Highlight";
 import type { SolutionBlock } from "@/content/cases";
+
+/** The grey 4:3 card. Used as the lightbox trigger, or as a plain box when a
+ *  block is still on the placeholder slot. */
+const CARD =
+  "flex aspect-[4/3] w-full flex-col rounded-[12px] bg-[#F4F4F6] p-4 text-left sm:p-5";
+
+/** The screen's area inside the card, above the hint. */
+const IMAGE_AREA =
+  "flex min-h-0 flex-1 items-center justify-center [&_img]:h-auto [&_img]:max-h-full [&_img]:w-auto [&_img]:max-w-full [&_img]:rounded-[12px] [&_img]:object-contain";
 
 /** Arrows-out, drawn to match the 13px label beside it. */
 function ExpandIcon() {
@@ -62,40 +72,47 @@ export default function SolutionRows({ blocks }: { blocks: SolutionBlock[] }) {
 
             <div className={imageFirst ? "lg:order-1" : undefined}>
               {/*
+                The whole card is the trigger, so the grey padding and the hint
+                below the screen open the overlay too — not just the picture.
+
                 The `[&_img]` rules cap the screen on both axes instead of
                 letting it fill the width, so the element box hugs the artwork
                 — which is what makes the radius sit on the screen itself
                 rather than on empty letterboxed space.
               */}
-              <div className="flex aspect-[4/3] flex-col rounded-[12px] bg-[#F4F4F6] p-4 sm:p-5">
-                {/* The screen takes the remaining height, so the label below it
-                    always has its own room and can never sit on the artwork.
-                    min-h-0 lets this shrink inside the flex column. */}
-                <div className="flex min-h-0 flex-1 items-center justify-center [&_img]:h-auto [&_img]:max-h-full [&_img]:w-auto [&_img]:max-w-full [&_img]:rounded-[12px] [&_img]:object-contain">
-                  {block.images.map((image) => (
-                    <ImageSlot
-                      key={image.alt}
-                      image={image}
-                      zoomable
-                      sizes="(max-width: 1024px) 100vw, 360px"
-                      overlayClassName="bg-ink/80"
-                      className="flex h-full w-full items-center justify-center"
-                    />
-                  ))}
+              {expandable ? (
+                <ZoomableImage
+                  image={{ ...block.images[0], src: block.images[0].src! }}
+                  sizes="(max-width: 1024px) 100vw, 360px"
+                  overlayClassName="bg-ink/80"
+                  className={CARD}
+                  imageWrapperClassName={IMAGE_AREA}
+                  after={
+                    // The trigger already announces "open full size" to screen
+                    // readers, so this is decoration for sighted users.
+                    <span
+                      aria-hidden="true"
+                      className="mt-2 flex items-center justify-end gap-1.5 text-[13px] leading-none text-subtle"
+                    >
+                      <ExpandIcon />
+                      Click to expand
+                    </span>
+                  }
+                />
+              ) : (
+                <div className={CARD}>
+                  <div className={IMAGE_AREA}>
+                    {block.images.map((image) => (
+                      <ImageSlot
+                        key={image.alt}
+                        image={image}
+                        sizes="(max-width: 1024px) 100vw, 360px"
+                        className="flex h-full w-full items-center justify-center"
+                      />
+                    ))}
+                  </div>
                 </div>
-
-                {/* The button already announces "open full size" to screen
-                    readers, so this is decoration for sighted users. */}
-                {expandable ? (
-                  <span
-                    aria-hidden="true"
-                    className="mt-2 flex items-center justify-end gap-1.5 text-[13px] leading-none text-subtle"
-                  >
-                    <ExpandIcon />
-                    Click to expand
-                  </span>
-                ) : null}
-              </div>
+              )}
             </div>
           </div>
         );

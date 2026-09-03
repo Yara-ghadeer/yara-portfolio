@@ -12,6 +12,13 @@ type Props = {
   sizes?: string;
   /** Backdrop tint for the overlay. Defaults to the near-opaque ink wash. */
   overlayClassName?: string;
+  /**
+   * Wraps the image inside the trigger. Lets a caller make the whole
+   * surrounding card the clickable surface rather than just the picture.
+   */
+  imageWrapperClassName?: string;
+  /** Rendered inside the trigger, below the image — a caption or hint. */
+  after?: React.ReactNode;
 };
 
 /**
@@ -27,6 +34,8 @@ export default function ZoomableImage({
   className = "",
   sizes,
   overlayClassName = "bg-ink/95",
+  imageWrapperClassName,
+  after,
 }: Props) {
   const [open, setOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -88,21 +97,46 @@ export default function ZoomableImage({
         type="button"
         onClick={() => setOpen(true)}
         aria-label={`${image.alt} — open full size`}
-        className={`group block w-full cursor-zoom-in ${
-          image.framed ? "" : "overflow-hidden rounded-[24px]"
-        } ${className}`}
+        // In card mode the caller owns the box — display, radius and clipping
+        // all come from its own className, so the defaults would only fight it.
+        className={
+          imageWrapperClassName
+            ? `group cursor-pointer ${className}`
+            : `group block w-full cursor-pointer ${
+                image.framed ? "" : "overflow-hidden rounded-[24px]"
+              } ${className}`
+        }
       >
-        <Image
-          src={image.src}
-          alt={image.alt}
-          width={image.width}
-          height={image.height}
-          sizes={sizes}
-          priority={priority}
-          loading={priority ? undefined : "lazy"}
-          unoptimized={image.src.endsWith(".svg")}
-          className="h-auto w-full transition-transform duration-300 ease-out group-hover:scale-[1.01]"
-        />
+        {/* The wrapper is optional: without one the image is the whole trigger,
+            which is what every case outside the solution rows wants. */}
+        {imageWrapperClassName ? (
+          <span className={imageWrapperClassName}>
+            <Image
+              src={image.src}
+              alt={image.alt}
+              width={image.width}
+              height={image.height}
+              sizes={sizes}
+              priority={priority}
+              loading={priority ? undefined : "lazy"}
+              unoptimized={image.src.endsWith(".svg")}
+              className="h-auto w-full transition-transform duration-300 ease-out group-hover:scale-[1.01]"
+            />
+          </span>
+        ) : (
+          <Image
+            src={image.src}
+            alt={image.alt}
+            width={image.width}
+            height={image.height}
+            sizes={sizes}
+            priority={priority}
+            loading={priority ? undefined : "lazy"}
+            unoptimized={image.src.endsWith(".svg")}
+            className="h-auto w-full transition-transform duration-300 ease-out group-hover:scale-[1.01]"
+          />
+        )}
+        {after}
       </button>
 
       {/* Portalled to <body>: ancestors animate with transforms, which would
