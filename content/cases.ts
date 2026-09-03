@@ -1413,11 +1413,12 @@ export const cases: CaseStudy[] = [
           {
             name: "Fuel delivery",
             line: "Fuel to your location.",
+            // The flow's own screen, reused — this card shows the same service.
             image: {
-              src: "/cases/banzeeni/services/service-01.svg",
+              src: "/cases/banzeeni/hero/fuel-amount.png",
               alt: "Banzeeni — Fuel delivery",
-              width: 390,
-              height: 844,
+              width: 780,
+              height: 1688,
             },
           },
           {
