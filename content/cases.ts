@@ -1048,7 +1048,7 @@ export const cases: CaseStudy[] = [
             // Not `framed`: the export has square corners, so the site rounds
             // it against the backdrop panel.
             width: 2880,
-            height: 3236,
+            height: 3182,
           },
         ],
       },
@@ -1058,12 +1058,10 @@ export const cases: CaseStudy[] = [
         highlight: "Optional to start. Required to earn.",
         images: [
           {
-            // No export yet — a null src renders the labelled grey slot rather
-            // than a broken image.
-            src: null,
+            src: "/cases/msool-solution-04.png",
             alt: "Msool — permit verification states across the property dashboard",
-            width: 2400,
-            height: 1600,
+            width: 2880,
+            height: 2034,
           },
         ],
       },
@@ -1073,12 +1071,10 @@ export const cases: CaseStudy[] = [
         highlight: "Shaped, not shipped.",
         images: [
           {
-            // No export yet — a null src renders the labelled grey slot rather
-            // than a broken image.
-            src: null,
+            src: "/cases/msool-solution-05.png",
             alt: "Msool — plans page showing what stays free and what unlocks",
-            width: 2400,
-            height: 1600,
+            width: 2880,
+            height: 2060,
           },
         ],
       },
