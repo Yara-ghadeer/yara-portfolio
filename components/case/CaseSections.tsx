@@ -279,8 +279,12 @@ export default function CaseSections({
                         ))}
                       </dl>
                     </div>
+                    {/* A role with no screen yet still gets its row in the
+                        list; it just contributes nothing to the fan. */}
                     <DriftingScreens
-                      images={section.rows.map((row) => row.images[0])}
+                      images={section.rows.flatMap((row) =>
+                        row.images[0] ? [row.images[0]] : [],
+                      )}
                     />
                   </div>
 

@@ -1495,10 +1495,10 @@ export const cases: CaseStudy[] = [
             body: "Delivers fuel and services. Sees the next job, navigates, confirms delivery.",
             images: [
               {
-                src: "/cases/banzeeni/driver/pilot-home.svg",
+                src: "/cases/banzeeni/hero/pilot-home.png",
                 alt: "Banzeeni — pilot home",
-                width: 390,
-                height: 844,
+                width: 780,
+                height: 1688,
               },
               {
                 src: "/cases/banzeeni/driver/pilot-track.svg",
@@ -1511,30 +1511,19 @@ export const cases: CaseStudy[] = [
           {
             name: "Stationary",
             body: "Works at a fuel station. Creates an order for a customer via QR or phone number.",
-            images: [
-              {
-                src: "/cases/banzeeni/driver/stationary-home.svg",
-                alt: "Banzeeni — stationary home",
-                width: 390,
-                height: 844,
-              },
-              {
-                src: "/cases/banzeeni/driver/stationary-order.svg",
-                alt: "Banzeeni — stationary order creation",
-                width: 390,
-                height: 844,
-              },
-            ],
+            // No screen yet. The role keeps its entry in the list; the fan
+            // simply has nothing to show for it, rather than a grey stand-in.
+            images: [],
           },
           {
             name: "Mechanic",
             body: "Handles internal repair requests raised by pilots on their own vehicles.",
             images: [
               {
-                src: "/cases/banzeeni/driver/mechanic-home.svg",
+                src: "/cases/banzeeni/hero/mechanic-home.png",
                 alt: "Banzeeni — mechanic home",
-                width: 390,
-                height: 844,
+                width: 780,
+                height: 1688,
               },
               {
                 src: "/cases/banzeeni/driver/mechanic-repair.svg",
