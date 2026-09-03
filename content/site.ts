@@ -93,7 +93,7 @@ export const howIWork = {
     label: study.cardLabel ?? study.tagline,
     href: `/${study.slug}`,
     image: study.hero,
-    bleed: study.cardImageBleed,
+    fit: study.cardImageFit,
     cta: "Read case",
   })),
 };
