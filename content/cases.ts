@@ -1536,10 +1536,10 @@ export const cases: CaseStudy[] = [
           title: "Daily safety checklist",
           body: "Fuel is hazardous cargo. Before the first job, every pilot completes a checklist on the vehicle and equipment. It can't be skipped, and it's built as big tappable rows for gloved hands and bright light.",
           image: {
-            src: "/cases/banzeeni/driver/checklist.svg",
+            src: "/cases/banzeeni/hero/checklist.png",
             alt: "Banzeeni — daily safety checklist",
-            width: 390,
-            height: 844,
+            width: 780,
+            height: 1688,
           },
         },
       },

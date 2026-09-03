@@ -310,7 +310,7 @@ export default function CaseSections({
                           height={section.note.image.height}
                           sizes="240px"
                           unoptimized={section.note.image.src?.endsWith(".svg")}
-                          className="max-h-[520px] w-auto rounded-[24px]"
+                          className="max-h-[520px] w-auto rounded-[24px] border border-line"
                         />
                       </div>
                     </div>
