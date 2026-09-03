@@ -7,11 +7,14 @@ import type { FlowStep } from "@/content/cases";
 const ACCENT = "text-[color:var(--bz-teal)]";
 
 /**
- * The sticky phone is a 390/844 box in a 300px column, so it is 649px tall at
- * most. The stacked screens below lg are capped to the same figure: without it
- * they take the full column width and each one runs past 1700px.
+ * The sticky phone is a 390/844 box in a 300px column, so it stands 649px tall.
+ * The stacked screens below lg are given that height outright rather than a
+ * max-height: capping the height of a width-driven image squashes it, since the
+ * width has already resolved. Height first, width from the ratio — the same way
+ * the marquee sizes its screens.
  */
-const SCREEN = "max-h-[649px] w-auto max-w-full rounded-[24px] border border-line";
+const SCREEN =
+  "h-[649px] w-auto max-w-full rounded-[24px] border border-line object-contain";
 
 /**
  * Grid placement per step, written out in full so Tailwind can see the class
@@ -133,7 +136,7 @@ export default function ScrollyFlow({
                     width={step.image.width}
                     height={step.image.height}
                     sizes="300px"
-                    className={`mt-5 h-auto ${SCREEN} lg:hidden`}
+                    className={`mt-5 ${SCREEN} lg:hidden`}
                   />
                 ) : null}
               </li>
