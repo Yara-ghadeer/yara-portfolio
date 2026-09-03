@@ -1509,9 +1509,14 @@ export const cases: CaseStudy[] = [
           {
             name: "Stationary",
             body: "Works at a fuel station. Creates an order for a customer via QR or phone number.",
-            // No screen yet. The role keeps its entry in the list; the fan
-            // simply has nothing to show for it, rather than a grey stand-in.
-            images: [],
+            images: [
+              {
+                src: "/cases/banzeeni/driver/stationary-home.png",
+                alt: "Banzeeni — stationary home",
+                width: 780,
+                height: 1688,
+              },
+            ],
           },
           {
             name: "Mechanic",
