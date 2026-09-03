@@ -69,7 +69,7 @@ export default function SolutionRows({ blocks }: { blocks: SolutionBlock[] }) {
                 {/* The screen takes the remaining height, so the label below it
                     always has its own room and can never sit on the artwork.
                     min-h-0 lets this shrink inside the flex column. */}
-                <div className="flex min-h-0 flex-1 items-center justify-center [&_img]:h-auto [&_img]:max-h-full [&_img]:w-auto [&_img]:max-w-full [&_img]:rounded-[12px]">
+                <div className="flex min-h-0 flex-1 items-center justify-center [&_img]:h-auto [&_img]:max-h-full [&_img]:w-auto [&_img]:max-w-full [&_img]:rounded-[12px] [&_img]:object-contain">
                   {block.images.map((image) => (
                     <ImageSlot
                       key={image.alt}

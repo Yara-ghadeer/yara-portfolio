@@ -1022,8 +1022,9 @@ export const cases: CaseStudy[] = [
           {
             src: "/cases/msool-solution-01.png",
             alt: "Msool onboarding step 8 — adding a property, with the live preview updating alongside the form",
-            // Not `framed`: the export has square corners, so the site rounds
-            // it against the backdrop panel.
+            // Transparent PNG with its own rounded corners, so the grey panel
+            // shows through them. Not `framed` — the site's own 12px radius
+            // clips only transparent pixels here, so the two never fight.
             width: 1944,
             height: 1524,
           },
