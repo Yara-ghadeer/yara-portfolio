@@ -1017,8 +1017,8 @@ export const cases: CaseStudy[] = [
             alt: "Msool onboarding step 8 — adding a property, with the live preview updating alongside the form",
             // Not `framed`: the export has square corners, so the site rounds
             // it against the backdrop panel.
-            width: 2132,
-            height: 3162,
+            width: 1944,
+            height: 1524,
           },
         ],
       },
@@ -1044,7 +1044,7 @@ export const cases: CaseStudy[] = [
         images: [
           {
             src: "/cases/msool-solution-03.png",
-            alt: "Msool host wallet — net payable, earnings breakdown with 4% commission, and the commission log",
+            alt: "Msool host wallet showing net payable, earnings breakdown with 4% commission, and the commission log",
             // Not `framed`: the export has square corners, so the site rounds
             // it against the backdrop panel.
             width: 2880,
@@ -1059,7 +1059,7 @@ export const cases: CaseStudy[] = [
         images: [
           {
             src: "/cases/msool-solution-04.png",
-            alt: "Msool — permit verification states across the property dashboard",
+            alt: "Msool properties table with the verification banner and four permit states",
             width: 2880,
             height: 2034,
           },
@@ -1072,7 +1072,7 @@ export const cases: CaseStudy[] = [
         images: [
           {
             src: "/cases/msool-solution-05.png",
-            alt: "Msool — plans page showing what stays free and what unlocks",
+            alt: "Msool plans page showing Free, Premium and Full tiers",
             width: 2880,
             height: 2060,
           },
