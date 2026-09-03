@@ -1229,8 +1229,7 @@ export const cases: CaseStudy[] = [
               width: 780,
               height: 1688,
             },
-            caption:
-              "Three steps stacked in one sheet — and an error before you've touched anything.",
+            caption: "Three steps stacked in one sheet.",
           },
           {
             image: {
@@ -1239,8 +1238,7 @@ export const cases: CaseStudy[] = [
               width: 780,
               height: 1688,
             },
-            caption:
-              "English options in an Arabic form, optional photo above the required fields.",
+            caption: "English options in an Arabic form.",
           },
         ],
       },
