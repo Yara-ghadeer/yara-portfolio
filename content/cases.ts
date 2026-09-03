@@ -1066,7 +1066,7 @@ export const cases: CaseStudy[] = [
       },
       {
         title: "Verification that gates bookings, not signups",
-        body: "Short-term rental permits are a regulatory requirement, and the rules change by market. Verification stays optional while a host sets up, so nothing blocks them from finishing. But a property can't publish or take a booking until its permit clears — checked live against the regulator's API, with four states surfaced across the dashboard.",
+        body: "Permits are a regulatory requirement, and the rules change by market. Verification stays optional during setup, so nothing blocks a host from finishing. But a property can't publish or take a booking until its permit clears — checked live against the regulator's API, with four states surfaced across the dashboard.",
         highlight: "Optional to start. Required to earn.",
         images: [
           {
