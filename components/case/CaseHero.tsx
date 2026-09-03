@@ -74,12 +74,19 @@ export default function CaseHero({ study }: { study: CaseStudy }) {
             <h1 className="text-display tracking-[-0.02em]">{study.name}</h1>
 
             {study.heroLink ? (
+              // `heroLinkHidden` keeps the anchor and its href in the markup and
+              // takes it out of the layout, the tab order and the a11y tree.
+              // `!hidden` rather than the bare attribute: linkClasses sets
+              // `display: flex`, which would otherwise win over `[hidden]`.
               <a
                 href={study.heroLink}
+                hidden={study.heroLinkHidden}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={study.heroLinkLabel ?? `Visit ${study.name}`}
-                className={`${linkClasses} transition-transform hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-ink`}
+                className={`${linkClasses} transition-transform hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-ink ${
+                  study.heroLinkHidden ? "!hidden" : ""
+                }`}
               >
                 {linkIcon}
               </a>

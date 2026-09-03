@@ -270,6 +270,11 @@ export type CaseStudy = {
    */
   revealStyle?: "sections";
   heroLink?: string;
+  /**
+   * Hides the hero's link button without removing it. The anchor and its href
+   * stay in the markup — delete this one field from a case to show it again.
+   */
+  heroLinkHidden?: boolean;
   /** Accessible label for that link. Falls back to "Visit <name>". */
   heroLinkLabel?: string;
   /**
@@ -927,6 +932,8 @@ export const cases: CaseStudy[] = [
     heroCard: true,
     revealStyle: "sections",
     heroLink: "https://app.msool.io/start",
+    // Hidden for now. Delete this line to bring the button back.
+    heroLinkHidden: true,
     heroLinkLabel: "Open the Msool direct booking signup, opens in a new tab",
     labelStyle: "eyebrow",
     statScale: "large",
