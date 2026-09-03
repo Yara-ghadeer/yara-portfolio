@@ -1745,7 +1745,7 @@ export const cases: CaseStudy[] = [
         stats: [
           {
             value: "2",
-            label: "apps redesigned and re-launched",
+            label: "apps redesigned end to end",
           },
           {
             value: "7",

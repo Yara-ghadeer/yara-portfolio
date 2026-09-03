@@ -1,9 +1,17 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import type { FlowStep } from "@/content/cases";
 
 const ACCENT = "text-[color:var(--bz-teal)]";
+
+/**
+ * The sticky phone is a 390/844 box in a 300px column, so it is 649px tall at
+ * most. The stacked screens below lg are capped to the same figure: without it
+ * they take the full column width and each one runs past 1700px.
+ */
+const SCREEN = "max-h-[649px] w-auto max-w-full rounded-[24px] border border-line";
 
 /**
  * Grid placement per step, written out in full so Tailwind can see the class
@@ -67,17 +75,20 @@ export default function ScrollyFlow({
         <div className="hidden lg:col-start-2 lg:row-span-6 lg:row-start-1 lg:block">
           <div className="sticky top-24">
             <div className="scrolly-phone relative aspect-[390/844] w-full">
-              {steps.map((step, i) => (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  key={step.title}
-                  src={step.image.src ?? ""}
-                  alt={i === active ? step.image.alt : ""}
-                  aria-hidden={i === active ? undefined : true}
-                  className="absolute inset-0 h-full w-full rounded-[24px] object-contain"
-                  style={{ opacity: i === active ? 1 : 0 }}
-                />
-              ))}
+              {steps.map((step, i) =>
+                step.image.src ? (
+                  <Image
+                    key={step.title}
+                    src={step.image.src}
+                    alt={i === active ? step.image.alt : ""}
+                    aria-hidden={i === active ? undefined : true}
+                    fill
+                    sizes="300px"
+                    className="rounded-[24px] border border-line object-contain"
+                    style={{ opacity: i === active ? 1 : 0 }}
+                  />
+                ) : null,
+              )}
             </div>
           </div>
         </div>
@@ -115,14 +126,16 @@ export default function ScrollyFlow({
                 </div>
 
                 {/* Each step carries its own screen below lg. */}
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={step.image.src ?? ""}
-                  alt={step.image.alt}
-                  width={390}
-                  height={844}
-                  className="mt-5 w-full rounded-[24px] lg:hidden"
-                />
+                {step.image.src ? (
+                  <Image
+                    src={step.image.src}
+                    alt={step.image.alt}
+                    width={step.image.width}
+                    height={step.image.height}
+                    sizes="300px"
+                    className={`mt-5 h-auto ${SCREEN} lg:hidden`}
+                  />
+                ) : null}
               </li>
             );
           })}
