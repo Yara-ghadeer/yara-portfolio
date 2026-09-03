@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://yaraghadeer.com"),
   title: `${profile.name} — ${profile.title}`,
   description:
-    "Product Owner and Senior Product Designer with 6+ years shipping fintech and SaaS products. Case studies in fintech, beauty commerce, and fitness.",
+    "Product Owner and Senior Product Designer with 6+ years shipping fintech and SaaS products. Case studies in property SaaS, on-demand logistics, fintech, and commerce.",
   // Stated explicitly: the Figma site previously on this domain set noindex.
   robots: { index: true, follow: true },
   alternates: { canonical: "/" },
@@ -26,9 +26,9 @@ export const metadata: Metadata = {
     siteName: profile.name,
     title: `${profile.name} — ${profile.title}`,
     description:
-      "Product Owner and Senior Product Designer with 6+ years shipping fintech and SaaS products. Case studies in fintech, beauty commerce, and fitness.",
+      "Product Owner and Senior Product Designer with 6+ years shipping fintech and SaaS products. Case studies in property SaaS, on-demand logistics, fintech, and commerce.",
   },
-  twitter: { card: "summary_large_image", description: "Product Owner and Senior Product Designer with 6+ years shipping fintech and SaaS products. Case studies in fintech, beauty commerce, and fitness." },
+  twitter: { card: "summary_large_image", description: "Product Owner and Senior Product Designer with 6+ years shipping fintech and SaaS products. Case studies in property SaaS, on-demand logistics, fintech, and commerce." },
 };
 
 export default function RootLayout({

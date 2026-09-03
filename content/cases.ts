@@ -904,6 +904,9 @@ export const cases: CaseStudy[] = [
     name: "Msool",
     tagline:
       "Owning the bet that turned Msool from a management tool into a booking business.",
+    // Card length — the full tagline wraps to three lines in a card and makes
+    // that row taller than the rest of the grid.
+    cardLabel: "Turning a management tool into a booking business",
     meta: {
       role: "Product Owner",
       timeline: "May – Sep 2026",
@@ -1055,11 +1058,12 @@ export const cases: CaseStudy[] = [
         highlight: "Optional to start. Required to earn.",
         images: [
           {
-            src: "/cases/msool-solution-04.png",
+            // No export yet — a null src renders the labelled grey slot rather
+            // than a broken image.
+            src: null,
             alt: "Msool — permit verification states across the property dashboard",
             width: 2400,
             height: 1600,
-            framed: true,
           },
         ],
       },
@@ -1069,11 +1073,12 @@ export const cases: CaseStudy[] = [
         highlight: "Shaped, not shipped.",
         images: [
           {
-            src: "/cases/msool-solution-05.png",
+            // No export yet — a null src renders the labelled grey slot rather
+            // than a broken image.
+            src: null,
             alt: "Msool — plans page showing what stays free and what unlocks",
             width: 2400,
             height: 1600,
-            framed: true,
           },
         ],
       },
@@ -1108,16 +1113,21 @@ export const cases: CaseStudy[] = [
     name: "Banzeeni",
     tagline:
       "Two apps and a website for on-demand fuel delivery in Iraq — both sides redesigned end to end, from research to a new design system to handoff.",
+    // The full tagline runs to four lines on a card and pushes the row taller
+    // than the others; this is the first clause of it, at card length.
+    cardLabel: "Two apps and a website for on-demand fuel delivery in Iraq",
     meta: {
       role: "Senior Product Designer",
       timeline: "Feb 2023 – Feb 2025",
       platform: "iOS, Android & Web",
     },
+    // Card image only — the case page itself opens with `heroScreens`, so this
+    // never renders there. A real cover export should replace it.
     hero: {
-      src: "/cases/banzeeni/cover.svg",
-      alt: "Banzeeni — placeholder cover",
-      width: 1600,
-      height: 1000,
+      src: "/cases/banzeeni/hero/customer-home.png",
+      alt: "Banzeeni — customer app home screen",
+      width: 780,
+      height: 1688,
     },
     heroLayout: "statement",
     labelStyle: "eyebrow",
@@ -1171,8 +1181,8 @@ export const cases: CaseStudy[] = [
         height: 1688,
       },
       {
-        src: "/cases/banzeeni/hero/repair-request.png",
-        alt: "Request repair service",
+        src: "/cases/banzeeni/hero/mechanic-home.png",
+        alt: "Mechanic home",
         width: 780,
         height: 1688,
       },

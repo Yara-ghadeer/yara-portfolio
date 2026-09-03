@@ -41,6 +41,8 @@ export default function SolutionRows({ blocks }: { blocks: SolutionBlock[] }) {
     <StaggerReveal className="flex flex-col gap-20 sm:gap-28">
       {blocks.map((block, i) => {
         const imageFirst = i % 2 === 1;
+        // Nothing to expand while a block is still on the placeholder slot.
+        const expandable = block.images.some((image) => image.src);
 
         return (
           <div
@@ -82,13 +84,15 @@ export default function SolutionRows({ blocks }: { blocks: SolutionBlock[] }) {
 
                 {/* The button already announces "open full size" to screen
                     readers, so this is decoration for sighted users. */}
-                <span
-                  aria-hidden="true"
-                  className="mt-3 flex items-center justify-end gap-1.5 text-[13px] leading-none text-subtle"
-                >
-                  <ExpandIcon />
-                  Click to expand
-                </span>
+                {expandable ? (
+                  <span
+                    aria-hidden="true"
+                    className="mt-3 flex items-center justify-end gap-1.5 text-[13px] leading-none text-subtle"
+                  >
+                    <ExpandIcon />
+                    Click to expand
+                  </span>
+                ) : null}
               </div>
             </div>
           </div>

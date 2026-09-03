@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 type Card = { title: string; body: string };
 
@@ -29,6 +29,21 @@ export default function Marquee({ cards }: { cards: Card[] }) {
   const scrollerRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const groupRef = useRef<HTMLDivElement>(null);
+  /**
+   * The duplicate set exists only to hide the seam when the row is moving. It
+   * starts off — which is also what renders on the server — and is switched on
+   * once we know motion is allowed. Without this, a visitor who never sees the
+   * animation just sees every card twice.
+   */
+  const [looping, setLooping] = useState(false);
+
+  useEffect(() => {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => setLooping(!reduced.matches);
+    sync();
+    reduced.addEventListener("change", sync);
+    return () => reduced.removeEventListener("change", sync);
+  }, []);
 
   useEffect(() => {
     const scroller = scrollerRef.current;
@@ -165,7 +180,7 @@ export default function Marquee({ cards }: { cards: Card[] }) {
     >
       <div ref={trackRef} className="flex w-max gap-5 sm:gap-6">
         {set(false)}
-        {set(true)}
+        {looping ? set(true) : null}
       </div>
     </div>
   );
