@@ -1474,11 +1474,12 @@ export const cases: CaseStudy[] = [
           {
             name: "Transport",
             line: "Book a ride from the same home screen.",
+            // The marquee's own transport screen, reused.
             image: {
-              src: "/cases/banzeeni/services/service-07.svg",
+              src: "/cases/banzeeni/hero/transport.png",
               alt: "Banzeeni — Transport",
-              width: 390,
-              height: 844,
+              width: 780,
+              height: 1688,
             },
           },
         ],
