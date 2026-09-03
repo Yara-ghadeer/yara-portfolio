@@ -1038,10 +1038,10 @@ export const cases: CaseStudy[] = [
           {
             src: "/cases/msool-solution-02.png",
             alt: "Msool host landing page on mobile — identity, tagline, social links, and property cards",
-            // Not `framed`: the export has square corners, so the site rounds
-            // it against the backdrop panel.
-            width: 690,
-            height: 1860,
+            // Transparent 4:3 export with the phone already centred in it, so
+            // the grey card reads as the space around the screen.
+            width: 1800,
+            height: 1350,
           },
         ],
       },
