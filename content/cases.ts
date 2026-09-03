@@ -1413,9 +1413,8 @@ export const cases: CaseStudy[] = [
           {
             name: "Fuel delivery",
             line: "Fuel to your location.",
-            // The flow's own screen, reused — this card shows the same service.
             image: {
-              src: "/cases/banzeeni/hero/fuel-amount.png",
+              src: "/cases/banzeeni/services/service-01.png",
               alt: "Banzeeni — Fuel delivery",
               width: 780,
               height: 1688,
@@ -1425,27 +1424,27 @@ export const cases: CaseStudy[] = [
             name: "Stationary",
             line: "Pay at the station by QR or phone number.",
             image: {
-              src: "/cases/banzeeni/services/service-02.svg",
+              src: "/cases/banzeeni/services/service-02.png",
               alt: "Banzeeni — Stationary",
-              width: 390,
-              height: 844,
+              width: 780,
+              height: 1688,
             },
           },
           {
             name: "Car wash",
             line: "Wash where the car is parked.",
             image: {
-              src: "/cases/banzeeni/services/service-03.svg",
+              src: "/cases/banzeeni/services/service-03.png",
               alt: "Banzeeni — Car wash",
-              width: 390,
-              height: 844,
+              width: 780,
+              height: 1688,
             },
           },
           {
             name: "Tire change",
             line: "Choose the tire, the pilot brings it.",
             image: {
-              src: "/cases/banzeeni/services/service-04.svg",
+              src: "/cases/banzeeni/services/service-04.png",
               alt: "Banzeeni — Tire change",
               width: 390,
               height: 844,
@@ -1455,28 +1454,27 @@ export const cases: CaseStudy[] = [
             name: "Battery change",
             line: "Battery delivered and fitted.",
             image: {
-              src: "/cases/banzeeni/services/service-05.svg",
+              src: "/cases/banzeeni/services/service-05.png",
               alt: "Banzeeni — Battery change",
-              width: 390,
-              height: 844,
+              width: 780,
+              height: 1688,
             },
           },
           {
             name: "Crane",
             line: "Tow to a station or a mechanic.",
             image: {
-              src: "/cases/banzeeni/services/service-06.svg",
+              src: "/cases/banzeeni/services/service-06.png",
               alt: "Banzeeni — Crane",
-              width: 390,
-              height: 844,
+              width: 780,
+              height: 1688,
             },
           },
           {
             name: "Transport",
             line: "Book a ride from the same home screen.",
-            // The marquee's own transport screen, reused.
             image: {
-              src: "/cases/banzeeni/hero/transport.png",
+              src: "/cases/banzeeni/services/service-07.png",
               alt: "Banzeeni — Transport",
               width: 780,
               height: 1688,

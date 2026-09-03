@@ -243,7 +243,13 @@ export default function CaseSections({
                         key={item.name}
                         className="w-[200px] shrink-0 snap-start sm:w-[240px]"
                       >
-                        <ImageSlot image={item.image} sizes="240px" />
+                        {/* w-full inside the 200/240px card, so a full-size
+                            export renders at the card's width, not its own. */}
+                        <ImageSlot
+                          image={item.image}
+                          sizes="240px"
+                          className="border border-line"
+                        />
                         <p className={`mt-4 ${H4}`}>{item.name}</p>
                         <p className={`mt-1 ${META}`}>{item.line}</p>
                       </li>
