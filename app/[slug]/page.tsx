@@ -83,7 +83,14 @@ export async function generateMetadata({
           }
         : {}),
     },
-    twitter: { card: "summary_large_image" },
+    twitter: {
+      card: "summary_large_image",
+      // Stated rather than inherited, so the card carries the same artwork and
+      // alt text as the Open Graph tags.
+      ...(study.hero.src
+        ? { images: [{ url: study.hero.src, alt: study.hero.alt }] }
+        : {}),
+    },
   };
 }
 

@@ -9,7 +9,9 @@ const nextConfig = {
   // WebP only. AVIF encoding of the larger case-study PNGs (2000px+) stalls the
   // dev optimiser for minutes at a time; WebP encodes in well under a second
   // for the same file, at a size difference that does not show on these screens.
-  images: { formats: ["image/webp"] },
+  // 100 has to be declared: Next only serves the qualities listed here, and a
+  // request for any other value is refused with a 400.
+  images: { formats: ["image/webp"], qualities: [75, 100] },
   // Pin the workspace root so Turbopack doesn't walk up into the home directory.
   turbopack: { root: __dirname },
 

@@ -11,6 +11,8 @@ type Props = {
   className?: string;
   /** Rendered width hint for next/image's srcset. */
   sizes?: string;
+  /** Encoder quality, 1-100. Only worth raising for artwork with fine UI text. */
+  quality?: number;
   /** Backdrop tint for the zoom overlay. */
   overlayClassName?: string;
 };
@@ -28,6 +30,7 @@ export default function ImageSlot({
   zoomable = false,
   className = "",
   sizes = "(max-width: 1024px) 100vw, 50vw",
+  quality,
   overlayClassName,
 }: Props) {
   if (!image.src) {
@@ -49,6 +52,7 @@ export default function ImageSlot({
         priority={priority}
         className={className}
         sizes={sizes}
+        quality={quality}
         overlayClassName={overlayClassName}
       />
     );
@@ -61,6 +65,7 @@ export default function ImageSlot({
       width={image.width}
       height={image.height}
       sizes={sizes}
+      quality={quality}
       priority={priority}
       loading={priority ? undefined : "lazy"}
       // The optimiser rejects SVG unless dangerouslyAllowSVG is set, and a

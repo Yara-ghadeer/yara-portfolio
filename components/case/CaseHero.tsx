@@ -112,11 +112,17 @@ export default function CaseHero({ study }: { study: CaseStudy }) {
               <ScreenMarquee screens={study.heroScreens} />
             </div>
           ) : (
+            /*
+              The mockup carries small UI text, so it is encoded at full
+              quality. `sizes` asks for a wider candidate than the 987px slot
+              so the picture is not the limiting factor on a dense display.
+            */
             <ImageSlot
               image={study.hero}
               zoomable
               priority
-              sizes="(max-width: 1051px) 100vw, 987px"
+              quality={100}
+              sizes="(min-width: 1024px) 1100px, 100vw"
               className="mt-10 sm:mt-12"
             />
           )}

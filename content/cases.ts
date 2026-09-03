@@ -930,7 +930,7 @@ export const cases: CaseStudy[] = [
       "Msool case study — turning a bilingual property management platform into a booking business, with a free direct booking site for every host and a 4% per-booking commission.",
     hero: {
       src: "/cases/msool-card.png",
-      alt: "Msool shown on a tablet and a phone.",
+      alt: "Msool direct booking website for a host, shown on tablet and phone.",
       width: 854,
       height: 656,
     },
@@ -1058,7 +1058,7 @@ export const cases: CaseStudy[] = [
         images: [
           {
             src: "/cases/msool-solution-03.png",
-            alt: "Msool host wallet showing net payable, earnings breakdown with 4% commission, and the commission log",
+            alt: "Msool host wallet showing net payable and the earnings breakdown with 4% commission.",
             // Transparent PNG — the grey card reads through the corners, so the
             // site's own radius clips nothing visible.
             width: 2880,

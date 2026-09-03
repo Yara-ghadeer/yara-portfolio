@@ -10,6 +10,7 @@ type Props = {
   priority?: boolean;
   className?: string;
   sizes?: string;
+  quality?: number;
   /** Backdrop tint for the overlay. Defaults to the near-opaque ink wash. */
   overlayClassName?: string;
   /**
@@ -33,6 +34,7 @@ export default function ZoomableImage({
   priority = false,
   className = "",
   sizes,
+  quality,
   overlayClassName = "bg-ink/95",
   imageWrapperClassName,
   after,
@@ -117,6 +119,7 @@ export default function ZoomableImage({
               width={image.width}
               height={image.height}
               sizes={sizes}
+              quality={quality}
               priority={priority}
               loading={priority ? undefined : "lazy"}
               unoptimized={image.src.endsWith(".svg")}
@@ -130,6 +133,7 @@ export default function ZoomableImage({
             width={image.width}
             height={image.height}
             sizes={sizes}
+            quality={quality}
             priority={priority}
             loading={priority ? undefined : "lazy"}
             unoptimized={image.src.endsWith(".svg")}
