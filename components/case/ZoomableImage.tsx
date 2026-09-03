@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import type { CaseImage } from "@/content/cases";
 
 type Props = {
@@ -9,6 +10,8 @@ type Props = {
   priority?: boolean;
   className?: string;
   sizes?: string;
+  /** Backdrop tint for the overlay. Defaults to the near-opaque ink wash. */
+  overlayClassName?: string;
 };
 
 /**
@@ -23,15 +26,50 @@ export default function ZoomableImage({
   priority = false,
   className = "",
   sizes,
+  overlayClassName = "bg-ink/95",
 }: Props) {
   const [open, setOpen] = useState(false);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+
+  /** Closing always hands focus back to the image that opened the overlay. */
+  const close = useCallback(() => {
+    setOpen(false);
+    triggerRef.current?.focus();
+  }, []);
 
   useEffect(() => {
     if (!open) return;
 
+    // Focus starts inside the overlay, so the next Tab stays in it.
+    closeRef.current?.focus();
+
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
+      if (event.key === "Escape") {
+        close();
+        return;
+      }
+      if (event.key !== "Tab") return;
+
+      // Only two stops in here — the close button and the image wrapper — so
+      // the trap is a straight wrap-around rather than a tabbable-node walk.
+      const focusable = dialogRef.current?.querySelectorAll<HTMLElement>(
+        'button, [href], [tabindex]:not([tabindex="-1"])',
+      );
+      if (!focusable?.length) return;
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
     };
+
     const previousOverflow = document.body.style.overflow;
 
     document.addEventListener("keydown", onKey);
@@ -41,11 +79,12 @@ export default function ZoomableImage({
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = previousOverflow;
     };
-  }, [open]);
+  }, [open, close]);
 
   return (
     <>
       <button
+        ref={triggerRef}
         type="button"
         onClick={() => setOpen(true)}
         aria-label={`${image.alt} — open full size`}
@@ -61,23 +100,31 @@ export default function ZoomableImage({
           sizes={sizes}
           priority={priority}
           loading={priority ? undefined : "lazy"}
+          unoptimized={image.src.endsWith(".svg")}
           className="h-auto w-full transition-transform duration-300 ease-out group-hover:scale-[1.01]"
         />
       </button>
 
-      {open ? (
-        <div
+      {/* Portalled to <body>: ancestors animate with transforms, which would
+          otherwise become the containing block and trap this fixed overlay. */}
+      {open
+        ? createPortal(
+            <div
+          ref={dialogRef}
           role="dialog"
           aria-modal="true"
           aria-label={image.alt}
-          onClick={() => setOpen(false)}
-          className="fixed inset-0 z-[100] flex cursor-zoom-out items-center justify-center bg-ink/95 p-4 sm:p-10"
+          onClick={close}
+          className={`fixed inset-0 z-[100] flex cursor-zoom-out items-center justify-center p-4 sm:p-10 ${overlayClassName}`}
         >
           <button
+            ref={closeRef}
             type="button"
-            onClick={() => setOpen(false)}
+            onClick={close}
             aria-label="Close"
-            className="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-[22px] leading-none text-white transition-colors hover:bg-white/20 sm:right-8 sm:top-8"
+            // Fixed to the viewport corner at 24px, the same at every size, so
+            // the aspect ratio of the image below never moves it.
+            className="fixed right-6 top-6 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-[22px] leading-none text-white transition-colors hover:bg-white/20"
           >
             ×
           </button>
@@ -87,12 +134,14 @@ export default function ZoomableImage({
             src={image.src}
             alt={image.alt}
             onClick={(event) => event.stopPropagation()}
-            className={`max-h-full max-w-full cursor-default object-contain ${
+            className={`max-h-[90vh] max-w-[90vw] cursor-default object-contain ${
               image.framed ? "" : "rounded-[12px]"
             }`}
           />
-        </div>
-      ) : null}
+        </div>,
+            document.body,
+          )
+        : null}
     </>
   );
 }

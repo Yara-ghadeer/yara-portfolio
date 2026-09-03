@@ -11,6 +11,8 @@ type Props = {
   className?: string;
   /** Rendered width hint for next/image's srcset. */
   sizes?: string;
+  /** Backdrop tint for the zoom overlay. */
+  overlayClassName?: string;
 };
 
 /**
@@ -26,6 +28,7 @@ export default function ImageSlot({
   zoomable = false,
   className = "",
   sizes = "(max-width: 1024px) 100vw, 50vw",
+  overlayClassName,
 }: Props) {
   if (!image.src) {
     return (
@@ -46,6 +49,7 @@ export default function ImageSlot({
         priority={priority}
         className={className}
         sizes={sizes}
+        overlayClassName={overlayClassName}
       />
     );
   }
@@ -59,6 +63,9 @@ export default function ImageSlot({
       sizes={sizes}
       priority={priority}
       loading={priority ? undefined : "lazy"}
+      // The optimiser rejects SVG unless dangerouslyAllowSVG is set, and a
+      // vector needs no optimising — serve placeholders as-is.
+      unoptimized={image.src.endsWith(".svg")}
       className={`h-auto w-full ${image.framed ? "" : "rounded-[24px]"} ${className}`}
     />
   );

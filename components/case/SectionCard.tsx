@@ -3,6 +3,8 @@ import Reveal from "../Reveal";
 type Props = {
   label: string;
   tone?: "white" | "dark";
+  /** "eyebrow" renders the label small and uppercase instead of at body size. */
+  labelStyle?: "default" | "eyebrow";
   children: React.ReactNode;
   className?: string;
 };
@@ -15,6 +17,7 @@ type Props = {
 export default function SectionCard({
   label,
   tone = "white",
+  labelStyle = "default",
   children,
   className = "",
 }: Props) {
@@ -27,7 +30,9 @@ export default function SectionCard({
         className={`rounded-card px-6 py-12 sm:px-12 sm:py-16 ${surface} ${className}`}
       >
         <p
-          className={`text-micro ${tone === "dark" ? "text-muted" : "text-subtle"}`}
+          className={`${
+            labelStyle === "eyebrow" ? "text-eyebrow uppercase" : "text-micro"
+          } ${tone === "dark" ? "text-muted" : "text-subtle"}`}
         >
           {label}
         </p>

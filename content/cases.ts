@@ -65,9 +65,177 @@ export type ApproachStep = {
 export type SolutionBlock = {
   title: string;
   body: string;
+  /** One marker-pen line under the body, in the `rows` layout. */
+  highlight?: string;
   /** One or more screens. Several render stacked, sharing the block's heading. */
   images: CaseImage[];
 };
+
+/**
+ * A labelled block: a narrow label column beside a wide body column, with an
+ * optional divider, second label, and a wrapping row of short tags below it.
+ */
+/**
+ * A row of screens under the intro body. `caption` sits above the row; each
+ * item may carry its own line underneath.
+ */
+export type IntroGallery = { caption?: string; items: CaptionedImage[] };
+
+/** One full-width image under the intro body, with an optional caption. */
+export type IntroWide = { caption?: string; image: CaseImage };
+
+/** Short verbatim quotes in a grid. No attribution by design. */
+export type IntroQuotes = {
+  label?: string;
+  items: string[];
+  /** One paragraph under the grid, reading the quotes together. */
+  note?: string;
+};
+
+export type IntroSection = {
+  label: string;
+  body: string[];
+  /** A larger closing line, set apart below the body with no label of its own. */
+  closing?: string;
+  scopeLabel?: string;
+  scope?: string[];
+  /** Underlines the first occurrence of this phrase in `body`. */
+  mark?: string;
+  /** Blocks below the body, rendered in this order when present. */
+  gallery?: IntroGallery;
+  wide?: IntroWide;
+  quotes?: IntroQuotes;
+};
+
+/** A small card in a Segments row: a bold label and a single line under it. */
+export type Segment = { label: string; line: string };
+
+export type SegmentGroup = {
+  heading?: string;
+  /** Two to four; the row sizes its columns to the count. */
+  items: Segment[];
+  /** One line under the row, summing the segments up. */
+  note?: string;
+};
+
+/* ------------------------------------------------------------------ *
+ * Ordered case sections.
+ *
+ * The default template renders a fixed skeleton (intro → problem →
+ * approach → solution → outro → outcome). A case that needs a different
+ * shape sets `sections` instead: a list of typed blocks rendered in order,
+ * after the intro. Optional, so the five older cases are unaffected.
+ * ------------------------------------------------------------------ */
+
+/** Caption-bearing image used across several section kinds. */
+export type CaptionedImage = { image: CaseImage; caption?: string };
+
+/** A customer card: the quote leads, the person follows. */
+export type PersonaCard = {
+  quote: string;
+  name: string;
+  description: string;
+};
+
+/** The driver-side persona, given its own block below the customer cards. */
+export type PersonaSpotlight = {
+  eyebrow: string;
+  quote: string;
+  name: string;
+  body: string;
+  footnote?: string;
+};
+
+export type FlowStep = { title: string; body: string; image: CaseImage };
+
+export type ServiceItem = { name: string; line: string; image: CaseImage };
+
+export type RoleRow = { name: string; body: string; images: CaseImage[] };
+
+export type FoundChanged = {
+  heading: string;
+  rows: { found: string; changed: string }[];
+};
+
+export type CaseSection =
+  | {
+      kind: "personas";
+      heading: string;
+      intro?: string;
+      cards: PersonaCard[];
+      spotlight?: PersonaSpotlight;
+      closing?: string;
+      /** The brief the research produced, as a dotted list under the closing. */
+      brief?: { heading: string; items: string[] };
+    }
+  | {
+      kind: "thesis";
+      heading: string;
+      statement: string;
+      /** Body split around the pill. `mark` underlines a phrase in `bodyAfter`. */
+      body: string;
+      pill?: string[];
+      bodyAfter?: string;
+      mark?: string;
+    }
+  | {
+      kind: "beforeAfter";
+      heading: string;
+      body?: string | string[];
+      items: CaptionedImage[];
+    }
+  | { kind: "scrolly"; heading: string; steps: FlowStep[] }
+  | { kind: "steps"; heading: string; steps: FlowStep[] }
+  | { kind: "carousel"; heading: string; body?: string; items: ServiceItem[] }
+  | {
+      kind: "roles";
+      heading: string;
+      body?: string;
+      mark?: string;
+      /** Left-column heading for the fanned-screens layout. */
+      fanHeading?: string;
+      rows: RoleRow[];
+      note?: { title: string; body: string; image: CaseImage };
+    }
+  | {
+      kind: "blueprint";
+      heading: string;
+      body?: string;
+      wide: CaptionedImage;
+      columns: { title: string; body: string }[];
+    }
+  | {
+      kind: "testing";
+      heading: string;
+      body?: string;
+      workedHeading?: string;
+      worked: string[];
+      changedHeading?: string;
+      groups: FoundChanged[];
+    }
+  | {
+      kind: "foundations";
+      heading: string;
+      body?: string;
+      pair: CaptionedImage[];
+      wide?: CaptionedImage;
+      subheading?: string;
+      subbody?: string;
+      langs: CaptionedImage[];
+    }
+  | { kind: "wide"; heading: string; body?: string; wide: CaptionedImage }
+  | {
+      kind: "outcome";
+      heading: string;
+      body?: string;
+      mark?: string;
+      /** A quoted scrap of proof under the stats — a store listing, a review. */
+      evidence?: { label: string; quote: string; source?: string };
+      stats: { value: string; label: string }[];
+      extraStats?: { value: string; label: string }[];
+      noteHeading?: string;
+      note?: string;
+    };
 
 export type CaseStudy = {
   slug: string;
@@ -80,12 +248,77 @@ export type CaseStudy = {
   /** Meta description for this page. Falls back to a line built from the tagline. */
   description?: string;
   hero: CaseImage;
-  overview: string[];
-  problem: { statement: string; support: string };
+  /** Optional: a case can open with `introSection` in place of an Overview card. */
+  overview?: string[];
+  /**
+   * "statement" restacks the hero: an oversized dark tagline, the image
+   * full-bleed and flush to the card's bottom edge so the screens rise out of
+   * it, and the ROLE/TIMELINE/PLATFORM row moved out of the card into its own
+   * row beneath. Everything stays left-aligned. Omit for the default.
+   */
+  heroLayout?: "statement";
+  /** Live-product link for the hero's icon button. Omit and the button is inert. */
+  /**
+   * Puts the statement hero on the same white card as the rest of the page,
+   * with the image running into the card's clipped bottom edge. Without it the
+   * hero sits straight on the canvas grey.
+   */
+  heroCard?: boolean;
+  /**
+   * "sections" swaps the scroll-linked reveal for a once-only intersection
+   * reveal across the whole page. Opt-in so the other studies keep theirs.
+   */
+  revealStyle?: "sections";
+  heroLink?: string;
+  /** Accessible label for that link. Falls back to "Visit <name>". */
+  heroLinkLabel?: string;
+  /**
+   * Screens for the full-bleed marquee under the hero text. When present the
+   * marquee replaces the hero image in the statement layout; `hero` is still
+   * used for the /work card and the og:image.
+   *
+   * Real intrinsic dimensions travel with each screen, so a re-export at a
+   * different size only needs its numbers updated here — no component change.
+   */
+  heroScreens?: CaseImage[];
+  /** A labelled intro block directly after the hero, standing in for Overview. */
+  introSection?: IntroSection;
+  /** Ordered typed blocks, rendered after `introSection` in place of the
+   *  default problem/approach/solution/outcome skeleton. */
+  sections?: CaseSection[];
+  problem: {
+    /** Small label above the section. Defaults to "The Problem". */
+    label?: string;
+    statement: string;
+    /** Paragraphs after the highlight. A bare string stays one paragraph. */
+    support: string | string[];
+    /** One marker-pen line, between the statement and its support. */
+    highlight?: string;
+    /** Small cards at the foot of the section. */
+    segments?: SegmentGroup;
+  };
+  /** Renders every section label as a small uppercase eyebrow. */
+  labelStyle?: "eyebrow";
+  /** Outcome figures use the dedicated `stat` size instead of `title`. */
+  statScale?: "large";
+  /** "grid" lays the approach out 3-up instead of as a vertical stack. */
+  approachLayout?: "grid";
+  /** One line under the section label, above the steps. */
+  approachLead?: string;
   approach: ApproachStep[];
+  /** "rows" alternates numbered text/screen rows instead of the default flow. */
+  solutionLayout?: "rows";
+  /** One line under the section label, above the blocks. */
+  solutionLead?: string;
   solution: SolutionBlock[];
+  /** A labelled block after The Solution, before the outcome. */
+  outroSection?: IntroSection;
   /** `stats` is omitted where there are no figures worth showing. */
-  outcome: { stats?: { value: string; label: string }[]; body: string };
+  outcome: {
+    stats?: { value: string; label: string }[];
+    /** Paragraphs. A bare string stays one paragraph. */
+    body: string | string[];
+  };
 };
 
 /** The mockups are all exported at this size; screens will be too. */
@@ -98,7 +331,9 @@ const PLACEHOLDER_META = {
 };
 
 /** Same shape for every project until the real narratives arrive. */
-function placeholderBody(project: string): Omit<CaseStudy, "slug" | "name" | "tagline" | "hero"> {
+function placeholderBody(
+  project: string,
+): Omit<CaseStudy, "slug" | "name" | "tagline" | "hero"> {
   return {
     meta: { ...PLACEHOLDER_META },
     overview: [
@@ -133,17 +368,23 @@ function placeholderBody(project: string): Omit<CaseStudy, "slug" | "name" | "ta
       {
         title: "First key screen",
         body: "Placeholder — what this part of the product does and the decision behind it. Two lines of description sit here alongside the screen.",
-        images: [{ src: null, alt: `${project} — first key screen`, ...SCREEN }],
+        images: [
+          { src: null, alt: `${project} — first key screen`, ...SCREEN },
+        ],
       },
       {
         title: "Second key screen",
         body: "Placeholder — the next significant piece of the flow, and what it solves for the user.",
-        images: [{ src: null, alt: `${project} — second key screen`, ...SCREEN }],
+        images: [
+          { src: null, alt: `${project} — second key screen`, ...SCREEN },
+        ],
       },
       {
         title: "Third key screen",
         body: "Placeholder — a final area of the product, closing out the story of how the solution fits together.",
-        images: [{ src: null, alt: `${project} — third key screen`, ...SCREEN }],
+        images: [
+          { src: null, alt: `${project} — third key screen`, ...SCREEN },
+        ],
       },
     ],
     outcome: {
@@ -317,7 +558,8 @@ export const cases: CaseStudy[] = [
             type: "Business owner",
             summary:
               "Runs a beauty or skincare practice and uses the platform to reach clients and sell treatments.",
-            wants: "to manage her services, listings, and clients in one place.",
+            wants:
+              "to manage her services, listings, and clients in one place.",
             struggles:
               "an interface built for shoppers, with nothing for running a business.",
           },
@@ -420,7 +662,10 @@ export const cases: CaseStudy[] = [
       stats: [
         { value: "+25%", label: "increase in account creations" },
         { value: "+15%", label: "increase in quality lead capture" },
-        { value: "MQL tracking", label: "marketing finally able to measure qualified leads" },
+        {
+          value: "MQL tracking",
+          label: "marketing finally able to measure qualified leads",
+        },
       ],
       body: "The upgrade turned Aesthetic Me from an online shop into a go-to destination for personalized beauty and wellness.",
     },
@@ -654,7 +899,885 @@ export const cases: CaseStudy[] = [
       body: "Gravii proved that behavior-driven UX — clarity, quick wins, and emotional rewards — can turn an app people abandon into one they return to.",
     },
   },
+  {
+    slug: "msool",
+    name: "Msool",
+    tagline:
+      "Owning the bet that turned Msool from a management tool into a booking business.",
+    meta: {
+      role: "Product Owner",
+      timeline: "May – Sep 2026",
+      platform: "Web & Mobile",
+    },
+    description:
+      "Msool case study — turning a bilingual property management platform into a booking business, with a free direct booking site for every host and a 4% per-booking commission.",
+    hero: {
+      src: "/cases/msool-hero.png",
+      alt: "Msool onboarding wizard with live site preview, and the published host page on mobile.",
+      width: 3088,
+      height: 1388,
+      // Transparent PNG, screens bleeding off the bottom edge on purpose — the
+      // card's own radius does the clipping, so no rounding here.
+      framed: true,
+    },
+    heroLayout: "statement",
+    heroCard: true,
+    revealStyle: "sections",
+    heroLink: "https://app.msool.io/start",
+    heroLinkLabel: "Open the Msool direct booking signup, opens in a new tab",
+    labelStyle: "eyebrow",
+    statScale: "large",
+    // No `overview` — this case opens with a labelled intro block instead.
+    introSection: {
+      label: "Where it started",
+      body: [
+        "I joined Msool in March 2025 as Senior Product Designer. By May 2026 I was writing the requirements and making the product calls, and the title changed to Product Owner.",
+        "Msool is a bilingual Arabic/English property management platform for short-term rental hosts in Saudi Arabia and the wider Gulf — calendars, bookings, guest messages, channels, teams.",
+        "Client feedback kept circling the same thing, so we studied the market — how hosts actually get their bookings, and what the alternatives were charging them. It lined up: hosts were paying commission on bookings they had already won. That became the freemium bet.",
+        "This case follows that initiative, which I own end to end — from the first market study through launch and the work that followed.",
+      ],
+      scopeLabel: "Scope",
+      scope: [
+        "Product strategy",
+        "Prioritisation",
+        "Business rules",
+        "Requirements & specs",
+        "Product design",
+        "UAT & release",
+        "Post-launch feedback",
+      ],
+    },
+    problem: {
+      label: "The bet",
+      statement:
+        "Give every host a free booking website. Earn only when a booking happens.",
+      highlight: "Revenue comes from bookings, not signups.",
+      support: [
+        "Guests were already messaging hosts directly. Hosts were sending them to an OTA to finish the booking, paying commission on a relationship they built themselves.",
+        "A free branded booking site for every host, plus the dashboard to run it — calendar, reservations, properties, payouts. 4% per booking. Paid plans for hosts who outgrow free.",
+      ],
+      segments: {
+        heading: "Who it's for",
+        items: [
+          {
+            label: "Individual host",
+            line: "2–3 units. Already taking direct bookings.",
+          },
+          {
+            label: "Professional host",
+            line: "10–30 units. Upgrades for channels.",
+          },
+          { label: "Property manager", line: "20+ units. Full platform." },
+        ],
+        note: "Every host starts free. The difference is what they need next.",
+      },
+    },
+    approachLayout: "grid",
+    approachLead:
+      "Every feature ran the same loop. Referral rewards, a guest portal rebuild and an AI layer were all shaped and all deferred — none of them created a booking, and bookings were the only thing V1 was measured on.",
+    approach: [
+      {
+        title: "Analyse",
+        body: "Client feedback synthesis and a competitor teardown. The finding: hosts were paying commission on bookings they had already won. Free was opened to every host regardless of size — the segments differ in where they go next, not in where they start.",
+      },
+      {
+        title: "Document",
+        body: "The rules before the screens. Invoicing, commission at 4%, VAT on top, and what happens to the money when a guest cancels. Written once in Notion, argued once, then settled — the single reference for design, engineering and QA.",
+      },
+      {
+        title: "Design",
+        body: "A 9-step onboarding wizard that ends with a live booking site and a shareable landing page. Bilingual Arabic and English, RTL first, with a live preview at every step — and recovery emails at each drop-off point, so a host who leaves halfway can come back to where they stopped.",
+      },
+      {
+        title: "Hand off",
+        body: "Jira stories written numbers-first: a worked example with real figures, then the rules, then acceptance criteria. Epics stay open until testing signs them off — I close them, not the team.",
+      },
+      {
+        title: "Test",
+        body: "Usability testing on the onboarding wizard, then UAT against the spec. Bugs triaged by real impact, not by who reported them.",
+      },
+      {
+        title: "Launch",
+        body: "Ship, collect post-launch feedback, and feed it into the next cycle. The loop doesn't end at release.",
+      },
+    ],
+    solutionLayout: "rows",
+    solutionLead: "Five decisions that turned the bet into a product.",
+    solution: [
+      {
+        title: "From signup to a live site",
+        body: "Nine steps, and the host ends with a working booking page on their own subdomain. Language, identity, style, contact, then their first property. A live preview updates as they go, so they always know what they're building.",
+        highlight: "Live before they've paid anything.",
+        images: [
+          {
+            src: "/cases/msool-solution-01.png",
+            alt: "Msool onboarding step 8 — adding a property, with the live preview updating alongside the form",
+            // Not `framed`: the export has square corners, so the site rounds
+            // it against the backdrop panel.
+            width: 2132,
+            height: 3162,
+          },
+        ],
+      },
+      {
+        title: "A page for the bio, not the browser",
+        body: "Hosts don't send links to websites. They send links from social profiles. So onboarding also produces a landing page: identity, tagline, contacts, and their properties as cards. A guest taps through from there to the full booking site. It's the first thing a host shares and the first thing a guest sees.",
+        highlight: "The host's audience becomes the booking channel.",
+        images: [
+          {
+            src: "/cases/msool-solution-02.png",
+            alt: "Msool host landing page on mobile — identity, tagline, social links, and property cards",
+            // Not `framed`: the export has square corners, so the site rounds
+            // it against the backdrop panel.
+            width: 690,
+            height: 1860,
+          },
+        ],
+      },
+      {
+        title: "A money model with one source of truth",
+        body: "Commission at 4%, VAT added on top, and every invoice issued under Msool's name. The host wallet shows what came in, what Msool took, and what's owed — with the same numbers the backend calculated. No client-side maths anywhere.",
+        highlight: "Every figure comes from one formula.",
+        images: [
+          {
+            src: "/cases/msool-solution-03.png",
+            alt: "Msool host wallet — net payable, earnings breakdown with 4% commission, and the commission log",
+            // Not `framed`: the export has square corners, so the site rounds
+            // it against the backdrop panel.
+            width: 2880,
+            height: 3236,
+          },
+        ],
+      },
+      {
+        title: "Verification that gates bookings, not signups",
+        body: "Short-term rental permits are a regulatory requirement, and the rules change by market. Verification stays optional while a host sets up, so nothing blocks them from finishing. But a property can't publish or take a booking until its permit clears — checked live against the regulator's API, with four states surfaced across the dashboard.",
+        highlight: "Optional to start. Required to earn.",
+        images: [
+          {
+            src: "/cases/msool-solution-04.png",
+            alt: "Msool — permit verification states across the property dashboard",
+            width: 2400,
+            height: 1600,
+            framed: true,
+          },
+        ],
+      },
+      {
+        title: "Plans, shaped",
+        body: "Freemium only works if there's somewhere to go next. I shaped the upgrade path — what stays free, what unlocks, and how a host discovers the limit without hitting a wall.",
+        highlight: "Shaped, not shipped.",
+        images: [
+          {
+            src: "/cases/msool-solution-05.png",
+            alt: "Msool — plans page showing what stays free and what unlocks",
+            width: 2400,
+            height: 1600,
+            framed: true,
+          },
+        ],
+      },
+    ],
+    outroSection: {
+      label: "After launch",
+      body: [
+        "I tested every flow against the acceptance criteria and tiered what came back — payment and booking data first, cosmetic last. Three guest emails got cut because they only repeated what the screen already said.",
+        "One thing I got wrong: when a payment link expired, the booking was being cancelled outright and the dates released. A host could lose a real reservation because a guest was slow to pay. An expired link is a payment problem, not a booking decision — so the booking now moves to expired, and the dates stay held until the host decides.",
+        "The hardest decisions here weren't screens. They were rules — where the money sits, who carries the tax, what the guest sees before they commit, what happens when someone cancels.",
+      ],
+      closing:
+        "Get those rules right and the screens almost design themselves.",
+    },
+    outcome: {
+      // PLACEHOLDER FIGURES — layout check only, not real numbers. Replace
+      // before this case is published.
+      stats: [
+        { value: "47", label: "websites created" },
+        { value: "128", label: "direct bookings" },
+        { value: "83", label: "properties published" },
+      ],
+      body: [
+        "Success was defined before anything shipped: bookings created, not signups. Websites created was the leading indicator we watched for drop-off, but a website that never takes a booking earns nothing — so it was never the goal.",
+        "For the host, freemium means a booking site carrying all their properties, a landing page they can put in a social bio to send guests straight to it, and one dashboard to run every reservation that comes back.",
+        "Msool now earns when hosts earn. Every rule above was written once and holds across invoicing, cancellation, wallet, and upgrade.",
+      ],
+    },
+  },
+  {
+    slug: "banzeeni",
+    name: "Banzeeni",
+    tagline:
+      "Two apps and a website for on-demand fuel delivery in Iraq — both sides redesigned end to end, from research to a new design system to handoff.",
+    meta: {
+      role: "Senior Product Designer",
+      timeline: "Feb 2023 – Feb 2025",
+      platform: "iOS, Android & Web",
+    },
+    hero: {
+      src: "/cases/banzeeni/cover.svg",
+      alt: "Banzeeni — placeholder cover",
+      width: 1600,
+      height: 1000,
+    },
+    heroLayout: "statement",
+    labelStyle: "eyebrow",
+    heroScreens: [
+      {
+        src: "/cases/banzeeni/hero/customer-home.png",
+        alt: "Customer home",
+        width: 780,
+        height: 1688,
+      },
+      {
+        src: "/cases/banzeeni/hero/pilot-home.png",
+        alt: "Pilot home",
+        width: 780,
+        height: 1688,
+      },
+      {
+        src: "/cases/banzeeni/hero/fuel-amount.png",
+        alt: "Fuel type and amount",
+        width: 780,
+        height: 1688,
+      },
+      {
+        src: "/cases/banzeeni/hero/pilot-track.png",
+        alt: "Pilot on the way",
+        width: 780,
+        height: 1688,
+      },
+      {
+        src: "/cases/banzeeni/hero/customer-track.png",
+        alt: "Customer tracking the pilot",
+        width: 780,
+        height: 1688,
+      },
+      {
+        src: "/cases/banzeeni/hero/checklist.png",
+        alt: "Daily safety checklist",
+        width: 780,
+        height: 1688,
+      },
+      {
+        src: "/cases/banzeeni/hero/transport.png",
+        alt: "Choose your ride",
+        width: 780,
+        height: 1688,
+      },
+      {
+        src: "/cases/banzeeni/hero/qr-code.png",
+        alt: "Customer QR code",
+        width: 780,
+        height: 1688,
+      },
+      {
+        src: "/cases/banzeeni/hero/repair-request.png",
+        alt: "Request repair service",
+        width: 780,
+        height: 1688,
+      },
+      {
+        src: "/cases/banzeeni/hero/wallet.png",
+        alt: "Pay wallet",
+        width: 780,
+        height: 1688,
+      },
+    ],
+    introSection: {
+      label: "Where it started",
+      body: [
+        "When I joined in February 2023, Banzeeni already had two live apps and a website: a customer app for ordering fuel and car services, and a driver app for the people delivering them. Both were rated poorly on the stores. The reviews said what the interviews said — flows that were hard to follow — and the drivers, often older, under time pressure and not comfortable with apps, struggled most.",
+        "I was brought in to redesign both apps and the website from the ground up.",
+      ],
+      gallery: {
+        caption: "The customer app when I joined",
+        items: [
+          {
+            image: {
+              src: "/cases/banzeeni/before/old-01.png",
+              alt: "Old customer app — home",
+              width: 780,
+              height: 1688,
+            },
+            caption:
+              "A map with two products floating on it. No clear place to start.",
+          },
+          {
+            image: {
+              src: "/cases/banzeeni/before/old-02.png",
+              alt: "Old customer app — order sheet with validation error",
+              width: 780,
+              height: 1688,
+            },
+            caption:
+              "Three steps stacked in one sheet — and an error before you've touched anything.",
+          },
+          {
+            image: {
+              src: "/cases/banzeeni/before/old-03.png",
+              alt: "Old customer app — add vehicle form",
+              width: 780,
+              height: 1688,
+            },
+            caption:
+              "English options in an Arabic form, optional photo above the required fields.",
+          },
+        ],
+      },
+      quotes: {
+        label: "What people told us",
+        items: [
+          "It takes too long to refuel during working hours.",
+          "I wish I didn't have to visit a fuel station myself.",
+          "I hate switching between ride apps and fuel loyalty apps.",
+          "I want fuel delivery after midnight, but most companies are closed.",
+        ],
+        note: "Three of the four are about time and place. The fourth is about too many apps. That became the brief: one app, any hour, no station.",
+      },
+    },
+    sections: [
+      {
+        kind: "personas",
+        heading: "Who I designed for",
+        intro:
+          "Three kinds of customers, and the person on the other end of every order.",
+        cards: [
+          {
+            quote:
+              "Refuelling eats my morning, and ride prices jump when I need one.",
+            name: "Omar, 34",
+            description:
+              "Office worker. Wants weekly doorstep fuel and a ride he can trust on the price.",
+          },
+          {
+            quote: "I won't go to a station alone at night.",
+            name: "Salma, 28",
+            description:
+              "Freelancer. Wants safe, late-night refuelling she can track live.",
+          },
+          {
+            quote: "I can't leave the route to fill up between runs.",
+            name: "Youssef, 40",
+            description:
+              "Delivery worker. Wants fuel on the go and rides without switching apps.",
+          },
+        ],
+        spotlight: {
+          eyebrow: "The other user",
+          quote: "Just tell me the next job. I'll do the rest.",
+          name: "Karwan, 45 — Pilot, fuel delivery",
+          body: "Works outdoors, under time pressure, often with gloves on, and not comfortable with apps. He doesn't want to read — he wants to see one clear next action, every time. He's the reason the driver side shows one job, one status, one button at a time.",
+        },
+        closing:
+          "I benchmarked Cafu for fuel delivery, and Careem and Grab for ride-hailing. Careem is the one people in Erbil already use, so its ordering → dispatch → tracking → rating loop set the shape customers would expect. What none of them had was a driver side built for people handling fuel in the field — that became the harder half of the work.",
+        brief: {
+          heading: "What I was solving for",
+          items: [
+            "Make ordering fuel as easy as ordering a taxi, for people who had never done it in an app.",
+            "Seven services in one app without it becoming seven apps.",
+            "A driver side that works in the field: gloves, sun, time pressure, low comfort with apps.",
+            "Three languages, two directions, two modes — without designing everything three times.",
+          ],
+        },
+      },
+      {
+        kind: "thesis",
+        heading: "The rule",
+        statement: "One decision per screen. Every service is a step flow.",
+        body: "The old app asked for everything at once.",
+        pill: ["Where do I put the pin?", "What do I press next?"],
+        bodyAfter:
+          "The redesign asks one question, confirms it, and moves on. Customers always know where they are; pilots always know what to do now. Every one of the seven services uses the same skeleton, so learning one means knowing them all.",
+        mark: "one question, confirms it, and moves on",
+      },
+      {
+        kind: "beforeAfter",
+        heading: "The home screen, before and after",
+        body: [
+          "Same job, half the decisions.",
+          "The map moved out of the way. Services are the first thing you see, the order starts with one tap, and your vehicles are already there. Nothing asks for input until you've chosen what you want.",
+        ],
+        items: [
+          {
+            image: {
+              src: "/cases/banzeeni/before/old-01.png",
+              alt: "Banzeeni — customer home screen in 2023",
+              width: 780,
+              height: 1688,
+            },
+            caption: "Before",
+          },
+          {
+            image: {
+              src: "/cases/banzeeni/hero/customer-home.png",
+              alt: "Banzeeni — customer home screen in 2025",
+              width: 780,
+              height: 1688,
+            },
+            caption: "After",
+          },
+        ],
+      },
+      {
+        kind: "scrolly",
+        heading: "Fuel delivery, one decision at a time",
+        steps: [
+          {
+            title: "Where",
+            body: "Drop the pin or pick a saved place. No street address needed.",
+            image: {
+              src: "/cases/banzeeni/flow/step-01.svg",
+              alt: "Banzeeni — fuel delivery step 01, Where",
+              width: 390,
+              height: 844,
+            },
+          },
+          {
+            title: "Which vehicle",
+            body: "Saved vehicles first; add a new one in one form.",
+            image: {
+              src: "/cases/banzeeni/flow/step-02.svg",
+              alt: "Banzeeni — fuel delivery step 02, Which vehicle",
+              width: 390,
+              height: 844,
+            },
+          },
+          {
+            title: "Fuel type and amount",
+            body: "Type, then litres or full tank. Prices shown before choosing.",
+            image: {
+              src: "/cases/banzeeni/flow/step-03.svg",
+              alt: "Banzeeni — fuel delivery step 03, Fuel type and amount",
+              width: 390,
+              height: 844,
+            },
+          },
+          {
+            title: "Payment",
+            body: "Wallet, cash, or card. Loyalty points apply here.",
+            image: {
+              src: "/cases/banzeeni/flow/step-04.svg",
+              alt: "Banzeeni — fuel delivery step 04, Payment",
+              width: 390,
+              height: 844,
+            },
+          },
+          {
+            title: "Review",
+            body: "Fuel price and delivery fee on separate lines, then the total.",
+            image: {
+              src: "/cases/banzeeni/flow/step-05.svg",
+              alt: "Banzeeni — fuel delivery step 05, Review",
+              width: 390,
+              height: 844,
+            },
+          },
+          {
+            title: "Track",
+            body: "Live pilot location, ETA, and a call button. Nothing else.",
+            image: {
+              src: "/cases/banzeeni/flow/step-06.svg",
+              alt: "Banzeeni — fuel delivery step 06, Track",
+              width: 390,
+              height: 844,
+            },
+          },
+        ],
+      },
+      {
+        kind: "carousel",
+        heading: "Same skeleton, seven services",
+        body: "Once the fuel flow worked, every other service was the same pattern with different questions in the middle.",
+        items: [
+          {
+            name: "Fuel delivery",
+            line: "Fuel to your location.",
+            image: {
+              src: "/cases/banzeeni/services/service-01.svg",
+              alt: "Banzeeni — Fuel delivery",
+              width: 390,
+              height: 844,
+            },
+          },
+          {
+            name: "Stationary",
+            line: "Pay at the station by QR or phone number.",
+            image: {
+              src: "/cases/banzeeni/services/service-02.svg",
+              alt: "Banzeeni — Stationary",
+              width: 390,
+              height: 844,
+            },
+          },
+          {
+            name: "Car wash",
+            line: "Wash where the car is parked.",
+            image: {
+              src: "/cases/banzeeni/services/service-03.svg",
+              alt: "Banzeeni — Car wash",
+              width: 390,
+              height: 844,
+            },
+          },
+          {
+            name: "Tire change",
+            line: "Choose the tire, the pilot brings it.",
+            image: {
+              src: "/cases/banzeeni/services/service-04.svg",
+              alt: "Banzeeni — Tire change",
+              width: 390,
+              height: 844,
+            },
+          },
+          {
+            name: "Battery change",
+            line: "Battery delivered and fitted.",
+            image: {
+              src: "/cases/banzeeni/services/service-05.svg",
+              alt: "Banzeeni — Battery change",
+              width: 390,
+              height: 844,
+            },
+          },
+          {
+            name: "Crane",
+            line: "Tow to a station or a mechanic.",
+            image: {
+              src: "/cases/banzeeni/services/service-06.svg",
+              alt: "Banzeeni — Crane",
+              width: 390,
+              height: 844,
+            },
+          },
+          {
+            name: "Transport",
+            line: "Book a ride from the same home screen.",
+            image: {
+              src: "/cases/banzeeni/services/service-07.svg",
+              alt: "Banzeeni — Transport",
+              width: 390,
+              height: 844,
+            },
+          },
+        ],
+      },
+      {
+        kind: "roles",
+        heading: "The other side of the order",
+        fanHeading: "Three roles, one shell",
+        body: "Every customer order lands with someone. The driver app serves three roles from one shell, and each screen shows one primary action at a time.",
+        rows: [
+          {
+            name: "Pilot",
+            body: "Delivers fuel and services. Sees the next job, navigates, confirms delivery.",
+            images: [
+              {
+                src: "/cases/banzeeni/driver/pilot-home.svg",
+                alt: "Banzeeni — pilot home",
+                width: 390,
+                height: 844,
+              },
+              {
+                src: "/cases/banzeeni/driver/pilot-track.svg",
+                alt: "Banzeeni — pilot navigation and delivery confirmation",
+                width: 390,
+                height: 844,
+              },
+            ],
+          },
+          {
+            name: "Stationary",
+            body: "Works at a fuel station. Creates an order for a customer via QR or phone number.",
+            images: [
+              {
+                src: "/cases/banzeeni/driver/stationary-home.svg",
+                alt: "Banzeeni — stationary home",
+                width: 390,
+                height: 844,
+              },
+              {
+                src: "/cases/banzeeni/driver/stationary-order.svg",
+                alt: "Banzeeni — stationary order creation",
+                width: 390,
+                height: 844,
+              },
+            ],
+          },
+          {
+            name: "Mechanic",
+            body: "Handles internal repair requests raised by pilots on their own vehicles.",
+            images: [
+              {
+                src: "/cases/banzeeni/driver/mechanic-home.svg",
+                alt: "Banzeeni — mechanic home",
+                width: 390,
+                height: 844,
+              },
+              {
+                src: "/cases/banzeeni/driver/mechanic-repair.svg",
+                alt: "Banzeeni — mechanic repair request",
+                width: 390,
+                height: 844,
+              },
+            ],
+          },
+        ],
+        note: {
+          title: "Daily safety checklist",
+          body: "Fuel is hazardous cargo. Before the first job, every pilot completes a checklist on the vehicle and equipment. It can't be skipped, and it's built as big tappable rows for gloved hands and bright light.",
+          image: {
+            src: "/cases/banzeeni/driver/checklist.svg",
+            alt: "Banzeeni — daily safety checklist",
+            width: 390,
+            height: 844,
+          },
+        },
+      },
+      {
+        kind: "blueprint",
+        heading: "How the service works",
+        body: "The screens are the front stage. Behind them, a service blueprint maps what the customer sees against what has to happen in the operation for a delivery to arrive.",
+        wide: {
+          image: {
+            src: "/cases/banzeeni/blueprint/fuel-delivery-blueprint.svg",
+            alt: "Banzeeni — service blueprint for fuel delivery",
+            width: 1600,
+            height: 900,
+          },
+          caption: "Service blueprint — fuel delivery",
+        },
+        columns: [
+          {
+            title: "Nearest certified pilot",
+            body: "Orders dispatch to the closest pilot cleared for fuel handling.",
+          },
+          {
+            title: "Zone-based delivery fee",
+            body: "The fee is set by delivery zone and shown before the customer confirms.",
+          },
+          {
+            title: "Status drives both apps",
+            body: "One order status moves the customer's tracking screen and the pilot's job screen together.",
+          },
+        ],
+      },
+      {
+        kind: "testing",
+        heading: "What testing changed",
+        body: "Usability sessions with [N] participants [confirm mix: customers / pilots] across fuel delivery, ride-hailing, and the wallet. Three things landed well; seven things had to change.",
+        workedHeading: "What worked",
+        worked: [
+          "Reorder in one tap from the last order.",
+          "Live pilot tracking felt reassuring.",
+          "Safety steps read as professional and built trust.",
+        ],
+        changedHeading: "Found → changed",
+        groups: [
+          {
+            heading: "Fuel delivery",
+            rows: [
+              {
+                found:
+                  "First-time users were unsure about fuel volume — litres vs full tank.",
+                changed:
+                  "Full tank became the default option, with litres as the alternative. [confirm]",
+              },
+              {
+                found: "The safety checklist felt like it slowed delivery.",
+                changed:
+                  "Checklist moved to once per shift instead of once per order. [confirm]",
+              },
+              {
+                found: "Confirmation page had an unclear price breakdown.",
+                changed:
+                  "Fuel price and delivery fee split into separate lines above the total. [confirm]",
+              },
+            ],
+          },
+          {
+            heading: "Ride-hailing",
+            rows: [
+              {
+                found:
+                  "Switching vehicle categories wasn't clear — icons too subtle.",
+                changed:
+                  "Category selector rebuilt as labelled cards with the price on each. [confirm]",
+              },
+              {
+                found: "No clear feedback when a promo code applied.",
+                changed:
+                  "Inline success state with the new total, plus a toast. [confirm]",
+              },
+              {
+                found: "Cancellation reasons weren't visible after a cancel.",
+                changed:
+                  "Reason shown on the order card and in the order history. [confirm]",
+              },
+            ],
+          },
+          {
+            heading: "Wallet and loyalty",
+            rows: [
+              {
+                found: "Unclear whether cash payments earn points.",
+                changed:
+                  "“Earns points” label shown on every payment method, including cash. [confirm]",
+              },
+            ],
+          },
+        ],
+      },
+      {
+        kind: "foundations",
+        heading: "Foundations",
+        body: "There was no design system when I joined. I built one from scratch for mobile and web: type scale, colour tokens, icon set, components, and rules for three languages and two modes.",
+        pair: [
+          {
+            image: {
+              src: "/cases/banzeeni/foundations/typography.svg",
+              alt: "Banzeeni — type scale",
+              width: 1600,
+              height: 900,
+            },
+            caption: "Type scale — Hero, H1–H3, Body",
+          },
+          {
+            image: {
+              src: "/cases/banzeeni/foundations/colors.svg",
+              alt: "Banzeeni — colour tokens",
+              width: 1600,
+              height: 900,
+            },
+            caption: "Colour tokens — purple, teal, neutrals, semantic",
+          },
+        ],
+        wide: {
+          image: {
+            src: "/cases/banzeeni/foundations/icons.svg",
+            alt: "Banzeeni — icon set",
+            width: 1600,
+            height: 600,
+          },
+          caption: "Icon set",
+        },
+        subheading: "Three languages, two modes",
+        subbody:
+          "English, Arabic and Kurdish, LTR and RTL, light and dark — one screen, four ways. Every component was built to mirror, and the type scale was tuned so Arabic and Kurdish sit at the same visual weight as English.",
+        langs: [
+          {
+            image: {
+              src: "/cases/banzeeni/foundations/lang-en.svg",
+              alt: "Banzeeni — English",
+              width: 390,
+              height: 844,
+            },
+            caption: "English",
+          },
+          {
+            image: {
+              src: "/cases/banzeeni/foundations/lang-ar.svg",
+              alt: "Banzeeni — Arabic, right to left",
+              width: 390,
+              height: 844,
+            },
+            caption: "Arabic · RTL",
+          },
+          {
+            image: {
+              src: "/cases/banzeeni/foundations/lang-ku.svg",
+              alt: "Banzeeni — Kurdish",
+              width: 390,
+              height: 844,
+            },
+            caption: "Kurdish",
+          },
+          {
+            image: {
+              src: "/cases/banzeeni/foundations/lang-dark.svg",
+              alt: "Banzeeni — dark mode",
+              width: 390,
+              height: 844,
+            },
+            caption: "Dark mode",
+          },
+        ],
+      },
+      {
+        kind: "wide",
+        heading: "Also shipped: the website",
+        body: "The same system, on the web — Home, Services, About, Contact, FAQ.",
+        wide: {
+          image: {
+            src: "/cases/banzeeni/web/website.svg",
+            alt: "Banzeeni — website home and services pages",
+            width: 1600,
+            height: 1000,
+          },
+          caption: "Home and Services pages",
+        },
+      },
+      {
+        kind: "outcome",
+        heading: "Outcome",
+        body: "Both apps and the website were redesigned end to end on one design system and one flow pattern, then handed off for build. The rebuilt app went live on the App Store and Google Play in July 2026, with the launch expanding service to Duhok.",
+        stats: [
+          {
+            value: "2",
+            label: "apps redesigned and re-launched",
+          },
+          {
+            value: "7",
+            label: "services on one flow pattern",
+          },
+          {
+            value: "3",
+            label: "driver roles in one app",
+          },
+          {
+            value: "3",
+            label: "languages, LTR and RTL",
+          },
+        ],
+        evidence: {
+          label: "Google Play · 27 Jul 2026",
+          quote:
+            "A fresh start: new design, new features — we've rebuilt our app from the ground up.",
+          source: "From the store listing",
+        },
+        extraStats: [
+          {
+            value: "1K+",
+            label: "customers [confirm]",
+          },
+          {
+            value: "200K+",
+            label: "services delivered [confirm]",
+          },
+        ],
+        noteHeading: "What we designed toward",
+        note: "Targets set for year one, not results: fuel delivery within 25 minutes, ride booking within 6 minutes, order completion above 90%, half of users returning within 30 days.",
+      },
+    ],
+    // The default skeleton is unused for this case; `sections` carries it.
+    problem: { statement: "", support: "" },
+    approach: [],
+    solution: [],
+    outcome: { body: "" },
+  },
 ];
+/**
+ * Order and membership of the work listings, on /work and the homepage grid.
+ *
+ * A study left out here keeps its page, its route and its images — it is simply
+ * not surfaced in the index. Keep it in `cases` so the route still builds.
+ */
+const LISTED = ["msool", "banzeeni", "watpay", "aesthetic-me"] as const;
+
+export const listedCases: CaseStudy[] = LISTED.map((slug) => {
+  const study = cases.find((entry) => entry.slug === slug);
+  if (!study) throw new Error(`Listed case "${slug}" is not in cases`);
+  return study;
+});
 
 export function caseBySlug(slug: string) {
   return cases.find((item) => item.slug === slug);

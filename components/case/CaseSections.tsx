@@ -1,0 +1,514 @@
+import Image from "next/image";
+import Reveal from "../Reveal";
+import ImageSlot from "./ImageSlot";
+import StaggerReveal from "./StaggerReveal";
+import type { CaseSection, CaptionedImage } from "@/content/cases";
+import MarkedText from "./banzeeni/MarkedText";
+import Pill from "./banzeeni/Pill";
+import ScrollyFlow from "./banzeeni/ScrollyFlow";
+import DriftingScreens from "./banzeeni/DriftingScreens";
+
+/** Banzeeni purple — the two dark bands and the persona initial. */
+const PURPLE = "#4A1D6B";
+
+/**
+ * Every text class below is lifted from the Msool sections so the two cases
+ * share one type scale. The only Banzeeni-specific colour is --bz-teal, and it
+ * is used in exactly two places: step numbers and persona role tags.
+ */
+const ACCENT = "text-[color:var(--bz-teal)]";
+
+/** SectionCard's surface and padding, matched exactly. */
+const CARD = "rounded-card bg-white px-6 py-12 text-ink sm:px-12 sm:py-16";
+const DARK = "rounded-card px-6 py-12 text-white sm:px-12 sm:py-16";
+
+/** Msool: `max-w-[860px] text-title` — its largest in-section statement. */
+const H2 = "max-w-[860px] text-title";
+/** Msool: `mt-3 text-subtitle` on solution block headings. */
+const H3 = "text-subtitle";
+/** Msool: `mt-3 text-name font-bold` on approach step titles. */
+const H4 = "text-name font-bold";
+/** Msool: `mb-10 max-w-[720px] text-bodysm` on section lead lines. */
+const LEAD = "mt-6 max-w-[720px] text-bodysm sm:mt-8";
+/** Msool: `mt-4 text-bodysm` on block bodies. */
+const BODY = "text-bodysm";
+/** Msool: `text-micro text-subtle` light / `text-micro text-muted` dark. */
+const META = "text-micro text-subtle";
+const META_DARK = "text-micro text-muted";
+/** Msool: `rounded-[24px] … px-6 py-6` on its Segments cards, on the page grey. */
+const CARD_LIGHT = "rounded-[24px] bg-canvas px-6 py-6";
+/** Msool's statement line — the tagline treatment used for pull quotes. */
+const QUOTE = "text-body text-[#3D3D3D]";
+/** IntroSection's caption treatment. */
+const CAPTION = "mt-4 text-micro text-subtle";
+/** Msool: content sits `mt-6 sm:mt-8` under its label; blocks `mt-10 sm:mt-12`. */
+const BLOCK = "mt-10 sm:mt-12";
+
+function Caption({ item, sizes }: { item: CaptionedImage; sizes?: string }) {
+  return (
+    <div>
+      <ImageSlot image={item.image} sizes={sizes} />
+      {item.caption ? <p className={CAPTION}>{item.caption}</p> : null}
+    </div>
+  );
+}
+
+function Head({ heading, body }: { heading: string; body?: string }) {
+  return (
+    <>
+      <h2 className={H2}>{heading}</h2>
+      {body ? <p className={LEAD}>{body}</p> : null}
+    </>
+  );
+}
+
+export default function CaseSections({
+  sections,
+}: {
+  sections: CaseSection[];
+}) {
+  return (
+    <>
+      {sections.map((section, index) => {
+        const key = `${section.kind}-${index}`;
+
+        switch (section.kind) {
+          case "personas":
+            return (
+              <Reveal key={key}>
+                <section className={CARD}>
+                  <Head heading={section.heading} body={section.intro} />
+
+                  {/* Customers: the quote leads, the person follows. */}
+                  <StaggerReveal
+                    className={`grid gap-5 sm:gap-6 lg:grid-cols-3 ${BLOCK}`}
+                  >
+                    {section.cards.map((card) => (
+                      <div key={card.name} className={CARD_LIGHT}>
+                        <h3 className={QUOTE}>{card.quote}</h3>
+                        <p className={`mt-6 ${H4}`}>{card.name}</p>
+                        <p className={`mt-2 ${META}`}>{card.description}</p>
+                      </div>
+                    ))}
+                  </StaggerReveal>
+
+                  {section.spotlight ? (
+                    <div className="mt-12 rounded-[24px] bg-canvas px-6 py-12 sm:mt-16 sm:px-12 sm:py-16">
+                      <div>
+                        <p className={META}>{section.spotlight.eyebrow}</p>
+                        <h3 className={`mt-4 ${QUOTE}`}>
+                          {section.spotlight.quote}
+                        </h3>
+                        <p className={`mt-6 ${H4}`}>
+                          {section.spotlight.name}
+                        </p>
+                        <p className={`mt-4 max-w-[720px] ${BODY}`}>
+                          {section.spotlight.body}
+                        </p>
+                        {section.spotlight.footnote ? (
+                          <p className={`mt-6 ${META}`}>
+                            {section.spotlight.footnote}
+                          </p>
+                        ) : null}
+                      </div>
+                    </div>
+                  ) : null}
+
+                  {section.closing ? (
+                    <p className={`max-w-[720px] ${BODY} ${BLOCK}`}>
+                      {section.closing}
+                    </p>
+                  ) : null}
+
+                  {section.brief ? (
+                    <div className="mt-16">
+                      <h3 className={H3}>{section.brief.heading}</h3>
+                      {/* No bullet-list style exists elsewhere, so this is a
+                          plain list: a teal dot, then the line. */}
+                      <ul className="mt-6 flex max-w-[720px] flex-col gap-3">
+                        {section.brief.items.map((item) => (
+                          <li key={item} className={`flex gap-3 ${BODY}`}>
+                            <span
+                              aria-hidden="true"
+                              className="mt-[0.53em] h-2 w-2 shrink-0 rounded-full"
+                              style={{ backgroundColor: "var(--bz-teal)" }}
+                            />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ) : null}
+                </section>
+              </Reveal>
+            );
+
+          case "thesis":
+            return (
+              <Reveal key={key}>
+                <section className={DARK} style={{ backgroundColor: PURPLE }}>
+                  {/* Msool's dark section labels its statement with an eyebrow
+                      (SectionCard, labelStyle "eyebrow"), not a heading. */}
+                  <p className="text-eyebrow uppercase text-muted">
+                    {section.heading}
+                  </p>
+                  <p className={`mt-6 ${H2} sm:mt-8`}>{section.statement}</p>
+                  <p className={`mt-8 max-w-[720px] ${BODY} sm:mt-10`}>
+                    {section.body}
+                  </p>
+                  {section.pill ? (
+                    <div className="mt-6">
+                      <Pill lines={section.pill} />
+                    </div>
+                  ) : null}
+                  {section.bodyAfter ? (
+                    <p className={`mt-6 max-w-[720px] ${BODY}`}>
+                      <MarkedText
+                        text={section.bodyAfter}
+                        phrase={section.mark}
+                      />
+                    </p>
+                  ) : null}
+                </section>
+              </Reveal>
+            );
+
+          case "beforeAfter": {
+            const body = Array.isArray(section.body)
+              ? section.body
+              : section.body
+                ? [section.body]
+                : [];
+            return (
+              <Reveal key={key}>
+                <section className={CARD}>
+                  <div className="grid gap-8 lg:grid-cols-2 lg:items-center lg:gap-12">
+                    <div>
+                      <h3 className={H3}>{section.heading}</h3>
+                      {body.length ? (
+                        <div className={`mt-4 flex flex-col gap-4 ${BODY}`}>
+                          {body.map((paragraph) => (
+                            <p key={paragraph.slice(0, 40)}>{paragraph}</p>
+                          ))}
+                        </div>
+                      ) : null}
+                    </div>
+                    {/* Fixed height, width from the aspect ratio — the two
+                        screens line up whatever their pixel dimensions. */}
+                    <ul className="flex gap-5 sm:gap-6">
+                      {section.items.map((item) => (
+                        <li key={item.image.alt}>
+                          <Image
+                            src={item.image.src ?? ""}
+                            alt={item.image.alt}
+                            width={item.image.width}
+                            height={item.image.height}
+                            sizes="(max-width: 640px) 130px, 200px"
+                            className="h-[280px] w-auto rounded-[24px] border border-line object-contain sm:h-[420px]"
+                          />
+                          {item.caption ? (
+                            <p className={CAPTION}>{item.caption}</p>
+                          ) : null}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </section>
+              </Reveal>
+            );
+          }
+
+          case "scrolly":
+            return (
+              <Reveal key={key}>
+                <section className={CARD}>
+                  <ScrollyFlow
+                    heading={section.heading}
+                    steps={section.steps}
+                  />
+                </section>
+              </Reveal>
+            );
+
+          case "carousel":
+            return (
+              <Reveal key={key}>
+                <section className={CARD}>
+                  <Head heading={section.heading} body={section.body} />
+                  <ul
+                    className={`flex snap-x snap-mandatory gap-5 overflow-x-auto pb-3 sm:gap-6 ${BLOCK}`}
+                  >
+                    {section.items.map((item) => (
+                      <li
+                        key={item.name}
+                        className="w-[200px] shrink-0 snap-start sm:w-[240px]"
+                      >
+                        <ImageSlot image={item.image} sizes="240px" />
+                        <p className={`mt-4 ${H4}`}>{item.name}</p>
+                        <p className={`mt-1 ${META}`}>{item.line}</p>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              </Reveal>
+            );
+
+          case "roles":
+            return (
+              <Reveal key={key}>
+                <section className={CARD}>
+                  <h2 className={H2}>{section.heading}</h2>
+                  {section.body ? (
+                    <p className={LEAD}>
+                      <MarkedText text={section.body} phrase={section.mark} />
+                    </p>
+                  ) : null}
+                  <div
+                    className={`grid gap-10 lg:grid-cols-[2fr_3fr] lg:items-start lg:gap-12 ${BLOCK}`}
+                  >
+                    <div>
+                      {section.fanHeading ? (
+                        <h3 className={H3}>{section.fanHeading}</h3>
+                      ) : null}
+                      <dl className="mt-6 flex flex-col gap-5 sm:mt-8">
+                        {section.rows.map((row) => (
+                          <div key={row.name}>
+                            <dt className={H4}>{row.name}</dt>
+                            <dd className={`mt-2 ${BODY}`}>{row.body}</dd>
+                          </div>
+                        ))}
+                      </dl>
+                    </div>
+                    <DriftingScreens
+                      images={section.rows.map((row) => row.images[0])}
+                    />
+                  </div>
+
+                  {section.note ? (
+                    <div className="mt-12 grid gap-8 rounded-[24px] bg-canvas p-12 sm:mt-16 lg:grid-cols-[1.4fr_1fr] lg:items-center">
+                      <div>
+                        <h3 className={H3}>{section.note.title}</h3>
+                        <p className={`mt-4 ${BODY}`}>{section.note.body}</p>
+                      </div>
+                      {/* Capped by height, not width — the screen keeps its
+                          own aspect and sits against the right edge. */}
+                      <div className="flex justify-end">
+                        <Image
+                          src={section.note.image.src ?? ""}
+                          alt={section.note.image.alt}
+                          width={section.note.image.width}
+                          height={section.note.image.height}
+                          sizes="240px"
+                          unoptimized={section.note.image.src?.endsWith(".svg")}
+                          className="max-h-[520px] w-auto rounded-[24px]"
+                        />
+                      </div>
+                    </div>
+                  ) : null}
+                </section>
+              </Reveal>
+            );
+
+          case "blueprint":
+            return (
+              <Reveal key={key}>
+                <section className={CARD}>
+                  <Head heading={section.heading} body={section.body} />
+                  <div className={BLOCK}>
+                    <Caption
+                      item={section.wide}
+                      sizes="(max-width: 1051px) 100vw, 891px"
+                    />
+                  </div>
+                  <div
+                    className={`grid gap-8 sm:grid-cols-3 sm:gap-10 ${BLOCK}`}
+                  >
+                    {section.columns.map((column) => (
+                      <div key={column.title}>
+                        <h3 className={H4}>{column.title}</h3>
+                        <p className={`mt-3 ${BODY}`}>{column.body}</p>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              </Reveal>
+            );
+
+          case "testing":
+            return (
+              <Reveal key={key}>
+                <section className={CARD}>
+                  <Head heading={section.heading} body={section.body} />
+
+                  {section.workedHeading ? (
+                    <h3 className={`${H3} ${BLOCK}`}>
+                      {section.workedHeading}
+                    </h3>
+                  ) : null}
+                  <ul className="mt-6 grid gap-4 sm:mt-8 sm:grid-cols-3 sm:gap-5">
+                    {section.worked.map((item) => (
+                      <li key={item} className={`${CARD_LIGHT} ${BODY}`}>
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+
+                  {section.changedHeading ? (
+                    <h3 className="mt-12 text-subtitle sm:mt-16">
+                      {section.changedHeading}
+                    </h3>
+                  ) : null}
+                  <div className="mt-6 flex flex-col gap-10 sm:mt-8">
+                    {section.groups.map((group) => (
+                      <div key={group.heading}>
+                        <h4 className={H4}>{group.heading}</h4>
+                        <dl className="mt-4 flex flex-col">
+                          {group.rows.map((row) => (
+                            <div
+                              key={row.found}
+                              className="grid gap-2 border-t border-line py-5 sm:grid-cols-2 sm:gap-10"
+                            >
+                              <dt className={META}>{row.found}</dt>
+                              <dd className={BODY}>{row.changed}</dd>
+                            </div>
+                          ))}
+                        </dl>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              </Reveal>
+            );
+
+          case "foundations":
+            return (
+              <Reveal key={key}>
+                <section className={CARD}>
+                  <Head heading={section.heading} body={section.body} />
+                  <div className={`grid gap-6 lg:grid-cols-2 ${BLOCK}`}>
+                    {section.pair.map((item) => (
+                      <Caption
+                        key={item.image.alt}
+                        item={item}
+                        sizes="(max-width: 1024px) 100vw, 45vw"
+                      />
+                    ))}
+                  </div>
+                  {section.wide ? (
+                    <div className={BLOCK}>
+                      <Caption
+                        item={section.wide}
+                        sizes="(max-width: 1051px) 100vw, 891px"
+                      />
+                    </div>
+                  ) : null}
+                  {section.subheading ? (
+                    <h3 className="mt-12 text-subtitle sm:mt-16">
+                      {section.subheading}
+                    </h3>
+                  ) : null}
+                  {section.subbody ? (
+                    <p className={`mt-4 max-w-[720px] ${BODY}`}>
+                      {section.subbody}
+                    </p>
+                  ) : null}
+                  <ul className="mt-8 grid grid-cols-2 gap-5 sm:gap-6 lg:grid-cols-4">
+                    {section.langs.map((item) => (
+                      <li key={item.image.alt}>
+                        <Caption
+                          item={item}
+                          sizes="(max-width: 1024px) 45vw, 22vw"
+                        />
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              </Reveal>
+            );
+
+          case "wide":
+            return (
+              <Reveal key={key}>
+                <section className={CARD}>
+                  <Head heading={section.heading} body={section.body} />
+                  <div className={BLOCK}>
+                    <Caption
+                      item={section.wide}
+                      sizes="(max-width: 1051px) 100vw, 891px"
+                    />
+                  </div>
+                </section>
+              </Reveal>
+            );
+
+          case "outcome":
+            return (
+              <Reveal key={key}>
+                <section
+                  className={`relative ${DARK}`}
+                  style={{ backgroundColor: PURPLE }}
+                >
+                  <h2 className={H2}>{section.heading}</h2>
+                  {section.body ? (
+                    <p className={`mt-6 max-w-[720px] ${BODY} sm:mt-8`}>
+                      <MarkedText text={section.body} phrase={section.mark} />
+                    </p>
+                  ) : null}
+                  <StaggerReveal
+                    as="dl"
+                    className={`grid gap-8 sm:grid-cols-4 sm:gap-10 ${BLOCK}`}
+                  >
+                    {section.stats.map((stat) => (
+                      // Reversed so the figure reads first while the markup
+                      // keeps term-then-definition order.
+                      <div key={stat.label} className="flex flex-col-reverse">
+                        <dt className={`mt-3 ${META_DARK}`}>{stat.label}</dt>
+                        <dd className="text-stat">{stat.value}</dd>
+                      </div>
+                    ))}
+                  </StaggerReveal>
+
+                  {section.evidence ? (
+                    <div className="mt-10 rounded-[24px] bg-white/[0.08] p-8">
+                      <p className={META_DARK}>{section.evidence.label}</p>
+                      <p className={`mt-4 ${BODY}`}>{section.evidence.quote}</p>
+                      {section.evidence.source ? (
+                        <p className={`mt-4 ${META_DARK}`}>
+                          {section.evidence.source}
+                        </p>
+                      ) : null}
+                    </div>
+                  ) : null}
+
+                  {section.extraStats?.length ? (
+                    <dl className="mt-10 grid gap-8 border-t border-white/15 pt-10 sm:grid-cols-2 sm:gap-10">
+                      {section.extraStats.map((stat) => (
+                        <div key={stat.label} className="flex flex-col-reverse">
+                          <dt className={`mt-3 ${META_DARK}`}>{stat.label}</dt>
+                          <dd className="text-stat">{stat.value}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  ) : null}
+
+                  {section.note ? (
+                    <div className="mt-12 sm:mt-16">
+                      {section.noteHeading ? (
+                        <h3 className={H3}>{section.noteHeading}</h3>
+                      ) : null}
+                      <p className={`mt-4 max-w-[720px] ${BODY}`}>
+                        {section.note}
+                      </p>
+                    </div>
+                  ) : null}
+                </section>
+              </Reveal>
+            );
+
+          default:
+            return null;
+        }
+      })}
+    </>
+  );
+}

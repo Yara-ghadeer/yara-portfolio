@@ -1,0 +1,149 @@
+import Reveal from "../Reveal";
+import ImageSlot from "./ImageSlot";
+import MarkedText from "./banzeeni/MarkedText";
+import type { IntroSection as IntroSectionContent } from "@/content/cases";
+
+/** Caption under a block. */
+const CAPTION = "mt-4 text-micro text-subtle";
+/** Same muted class, without the top offset — used above a row. */
+const CAPTION_PLAIN = "text-micro text-subtle";
+
+/** Matches the hero's ROLE / TIMELINE / PLATFORM labels. */
+const LABEL = "text-eyebrow uppercase text-subtle";
+
+/** A narrow label column beside a wide body column; the label stacks on top below lg. */
+const ROW = "grid gap-2 lg:grid-cols-[72px_1fr] lg:gap-6";
+
+/**
+ * The case's opening block: a labelled column of body copy, then an optional
+ * divider, second label, and a wrapping row of scope tags.
+ */
+export default function IntroSection({
+  intro,
+}: {
+  intro: IntroSectionContent;
+}) {
+  return (
+    <Reveal>
+      <section className="rounded-card bg-white px-6 py-12 text-ink sm:px-12 sm:py-16">
+        <div className={ROW}>
+          <p className={LABEL}>{intro.label}</p>
+          <div>
+            <div className="flex max-w-[720px] flex-col gap-4 text-bodysm sm:gap-5">
+              {intro.body.map((paragraph) => (
+                <p key={paragraph.slice(0, 40)}>
+                  <MarkedText text={paragraph} phrase={intro.mark} />
+                </p>
+              ))}
+            </div>
+
+            {/* No label beside it — it closes the section rather than continuing it. */}
+            {intro.closing ? (
+              <p className="mt-10 text-body text-[#3D3D3D] sm:mt-12">
+                {intro.closing}
+              </p>
+            ) : null}
+          </div>
+        </div>
+
+        {/*
+          Blocks span the full card rather than the body column — a three-up row
+          and a wide image both need the width. They render in content order:
+          gallery, wide image, then quotes.
+        */}
+        {intro.gallery ? (
+          <div className="mt-12 sm:mt-14">
+            {intro.gallery.caption ? (
+              <p className={`mb-5 ${CAPTION_PLAIN}`}>{intro.gallery.caption}</p>
+            ) : null}
+            {/* Three across from sm; below that it scrolls sideways. */}
+            <ul className="flex gap-5 overflow-x-auto pb-2 sm:grid sm:grid-cols-3 sm:gap-6 sm:overflow-visible sm:pb-0">
+              {intro.gallery.items.map((item) => (
+                <li
+                  key={item.image.alt}
+                  className="w-[200px] shrink-0 sm:w-auto"
+                >
+                  {/* Screenshots, not transparent mockups — a hairline keeps
+                      the light UI from bleeding into the white card. */}
+                  <ImageSlot
+                    image={item.image}
+                    sizes="(max-width: 640px) 200px, 30vw"
+                    className="border border-line"
+                  />
+                  {item.caption ? (
+                    <p className={CAPTION}>{item.caption}</p>
+                  ) : null}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
+
+        {intro.wide ? (
+          <div className="mt-12 sm:mt-14">
+            <ImageSlot
+              image={intro.wide.image}
+              sizes="(max-width: 1051px) 100vw, 891px"
+            />
+            {intro.wide.caption ? (
+              <p className={CAPTION}>{intro.wide.caption}</p>
+            ) : null}
+          </div>
+        ) : null}
+
+        {intro.quotes?.items.length ? (
+          <div className="mt-12 sm:mt-14">
+            {intro.quotes.label ? (
+              <p className={LABEL}>{intro.quotes.label}</p>
+            ) : null}
+            {/* items-start so each card is only as tall as its own quote —
+                a two-line quote next to a one-line one shouldn't stretch. */}
+            <ul className="mt-5 grid items-start gap-4 sm:mt-6 sm:grid-cols-2 sm:gap-5">
+              {intro.quotes.items.map((quote) => (
+                <li
+                  key={quote}
+                  className="rounded-[24px] px-6 py-5 text-bodysm"
+                  style={{
+                    backgroundColor:
+                      "color-mix(in srgb, var(--bz-teal) 15%, transparent)",
+                  }}
+                >
+                  {quote}
+                </li>
+              ))}
+            </ul>
+            {/* Same treatment as `closing` above — Msool's statement line. */}
+            {intro.quotes.note ? (
+              <p className="mt-12 max-w-[720px] text-body text-[#3D3D3D]">
+                {intro.quotes.note}
+              </p>
+            ) : null}
+          </div>
+        ) : null}
+
+        {intro.scope?.length ? (
+          <div className="mt-10 border-t border-line pt-5 sm:mt-12 sm:pt-6">
+            <div className={ROW}>
+              {intro.scopeLabel ? (
+                <p className={LABEL}>{intro.scopeLabel}</p>
+              ) : (
+                <span />
+              )}
+              {/* Compact tags, wrapping onto as many rows as they need. */}
+              <ul className="flex flex-wrap gap-2 sm:gap-3">
+                {intro.scope.map((tag) => (
+                  <li
+                    key={tag}
+                    className="rounded-full bg-canvas px-4 py-2 text-micro"
+                  >
+                    {tag}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        ) : null}
+      </section>
+    </Reveal>
+  );
+}

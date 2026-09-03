@@ -3,10 +3,11 @@ import { Kumbh_Sans } from "next/font/google";
 import "./globals.css";
 import { profile } from "@/content/site";
 
-// Same face as the reference site. Only 400 and 700 are used, so only those load.
+// Same face as the reference site. 500 carries the Msool hero's tagline, which
+// has to sit below the name's 700 — without the face, CSS resolves 500 down to 400.
 const kumbhSans = Kumbh_Sans({
   subsets: ["latin"],
-  weight: ["400", "700"],
+  weight: ["400", "500", "700"],
   variable: "--font-kumbh",
   display: "swap",
 });

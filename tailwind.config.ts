@@ -60,6 +60,21 @@ const config: Config = {
           "clamp(0.9375rem,1.25vw,1.125rem)",
           { lineHeight: "1.333", letterSpacing: "-0.01em", fontWeight: "400" },
         ],
+        // Small uppercase label: hero meta, section labels, step numbers.
+        eyebrow: [
+          "0.8125rem",
+          { lineHeight: "1.5", letterSpacing: "0.08em", fontWeight: "400" },
+        ],
+        // Outcome figures — the largest type after the hero title. 56px @1440.
+        stat: [
+          "clamp(2rem,3.8889vw,3.5rem)",
+          { lineHeight: "1.05", letterSpacing: "-0.03em", fontWeight: "700" },
+        ],
+        // One step under `body`. 21px at the 1440 reference.
+        bodysm: [
+          "clamp(0.9375rem,1.4583vw,1.3125rem)",
+          { lineHeight: "1.45", letterSpacing: "-0.01em", fontWeight: "400" },
+        ],
         // Footer line under the name. Stays inside 14-15px at every width.
         tagline: [
           "clamp(0.875rem,1.0417vw,0.9375rem)",

@@ -3,14 +3,14 @@
  * Edit text here — layout lives in /components.
  */
 
-import { cases } from "./cases";
+import { listedCases } from "./cases";
 
 export const profile = {
   name: "Yara Ghadeer",
   title: "Product Owner & Senior Product Designer",
   email: "yaraghadeer846@gmail.com",
   linkedin: "https://www.linkedin.com/in/yara-ghadeer/",
-  resume: "/yara-ghadeer-resume.pdf",
+  resume: "/Yara-Ghadeer.pdf",
 
   /**
    * Avatar, shown in the header and footer.
@@ -24,7 +24,12 @@ export const profile = {
 
 export const nav = [
   { label: "Work", href: "/work" },
-  { label: "Resume", href: profile.resume, external: true },
+  {
+    label: "Resume",
+    href: profile.resume,
+    external: true,
+    ariaLabel: "Yara Ghadeer resume, opens in a new tab",
+  },
   { label: "Contact", href: `mailto:${profile.email}` },
 ];
 
@@ -83,7 +88,7 @@ export const howIWork = {
    * defined once and cannot drift between the homepage and its case study.
    * Rendered as an even 2x2 grid — no featured card.
    */
-  cases: cases.map((study) => ({
+  cases: listedCases.map((study) => ({
     name: study.name,
     label: study.cardLabel ?? study.tagline,
     href: `/${study.slug}`,

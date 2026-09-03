@@ -4,7 +4,7 @@ import Footer from "@/components/Footer";
 import ImageSlot from "@/components/case/ImageSlot";
 import PillButton from "@/components/PillButton";
 import Reveal from "@/components/Reveal";
-import { cases } from "@/content/cases";
+import { listedCases } from "@/content/cases";
 import { profile, work } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -31,7 +31,7 @@ export default function WorkPage() {
 
         {/* One full-width card per project, stacked. */}
         <div className="mt-10 flex flex-col gap-5 sm:mt-14 sm:gap-6">
-          {cases.map((study) => (
+          {listedCases.map((study) => (
             <Reveal key={study.slug}>
               <article className="rounded-card bg-white px-6 py-10 sm:px-12 sm:py-14">
                 <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">

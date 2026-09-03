@@ -43,6 +43,9 @@ export default function Nav() {
                     {...(opensNewTab(item.href, item.external)
                       ? { target: "_blank", rel: "noopener noreferrer" }
                       : {})}
+                    {...("ariaLabel" in item && item.ariaLabel
+                      ? { "aria-label": item.ariaLabel }
+                      : {})}
                     className={className}
                   >
                     {item.label}

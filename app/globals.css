@@ -113,3 +113,185 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+@layer components {
+  /*
+   * Section-mode reveal (Msool). Each section fades and lifts in once, on
+   * first intersection, and stays — no reverse on the way back up. The `.js`
+   * gate means the page renders visible if the script never runs.
+   */
+  .section-reveal.js {
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity 500ms ease-out,
+      transform 500ms ease-out;
+  }
+
+  /* Held only while the gate is applied, so nothing animates out on load. */
+  .section-reveal.no-anim {
+    transition: none;
+  }
+
+  .section-reveal.js.is-in {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* The two dark bands travel further and settle slower, so they still read as
+     accents rather than flattening into the rhythm of the white cards. */
+  .section-reveal.js:has(.gradient-card) {
+    transform: translateY(28px);
+    transition-duration: 640ms;
+  }
+
+  /* Same specificity as the rule above, so it has to be said again here or the
+     dark bands would settle 28px low. */
+  .section-reveal.js.is-in:has(.gradient-card) {
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .section-reveal.js,
+    .section-reveal.js:has(.gradient-card) {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+}
+
+@layer components {
+  /* Staggered reveal children: hidden only once JS has taken over, so a failed
+     script leaves the content visible rather than blank. */
+  .stagger.js > * {
+    opacity: 0;
+    transform: translateY(12px);
+    transition:
+      opacity 500ms ease-out,
+      transform 500ms ease-out;
+  }
+
+  .stagger.js > *.is-in {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .stagger.js > * {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+}
+
+@layer base {
+  :root {
+    /* Placeholder until the Banzeeni design-system hex lands. */
+    --bz-teal: #1FB8A6;
+  }
+}
+
+@layer components {
+  /* The marquee band is full-bleed via 100vw, which can exceed the content
+     width when a classic scrollbar is present. `clip` contains that without
+     breaking the sticky nav the way `hidden` would. */
+  html,
+  body {
+    /* `clip` rather than `hidden`: it contains the band without turning the
+       root into a scroll container, which would break the sticky nav. */
+    overflow-x: clip;
+  }
+
+  .marquee-viewport {
+    overflow: hidden;
+  }
+
+  .marquee-track {
+    animation: marquee-scroll 50s linear infinite;
+  }
+
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+
+  @keyframes marquee-scroll {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      /* Exactly one copy of the track, so the loop is seamless. */
+      transform: translateX(-50%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track {
+      animation: none;
+    }
+
+    /* No motion, so the band becomes a plain horizontal scroller instead. */
+    .marquee-viewport {
+      overflow-x: auto;
+    }
+  }
+}
+
+@layer components {
+  /* Sticky phone in the Banzeeni flow: crossfade between the six screens. */
+  .scrolly-phone img {
+    transition: opacity 300ms ease-out;
+  }
+
+  /* Fanned home screens drift up at three different rates as the section
+     passes the viewport. Scroll-driven, so no scroll listener is involved;
+     browsers without support simply get the static fan. */
+  @supports (animation-timeline: view()) {
+    .drift-1,
+    .drift-2,
+    .drift-3 {
+      animation: linear both;
+      animation-timeline: view();
+    }
+
+    .drift-1 {
+      animation-name: drift-40;
+    }
+    .drift-2 {
+      animation-name: drift-80;
+    }
+    .drift-3 {
+      animation-name: drift-120;
+    }
+  }
+
+  @keyframes drift-40 {
+    to {
+      transform: translateY(-40px);
+    }
+  }
+  @keyframes drift-80 {
+    to {
+      transform: translateY(-80px);
+    }
+  }
+  @keyframes drift-120 {
+    to {
+      transform: translateY(-120px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .scrolly-phone img {
+      transition: none;
+    }
+
+    .drift-1,
+    .drift-2,
+    .drift-3 {
+      animation: none;
+      transform: none;
+    }
+  }
+}
