@@ -58,88 +58,94 @@ export default function CaseHero({ study }: { study: CaseStudy }) {
     return (
       <Reveal>
         {/*
-          `heroCard` puts the hero on the same white card as every other
-          section. Without it the hero sits straight on the page's canvas grey,
-          and the section clips the image's bleed itself — but only when there
-          is an image to clip: the marquee is full-bleed by design and
-          overflow-hidden would cut it off at the shell edge.
+          The "band" surface is a white plane the full width of the viewport,
+          pulled up over main's top padding so it starts at the top of the page
+          and ending where the hero image is clipped. The inner wrapper puts the
+          shell back, so the copy keeps the content column.
+
+          Without it the hero sits on the page grey and nothing is clipped.
         */}
         <section
           className={
-            study.heroCard
-              ? "overflow-hidden rounded-card bg-white px-6 py-12 text-ink sm:px-12 sm:py-16"
-              : study.heroScreens?.length
-                ? ""
-                : "overflow-hidden"
+            study.heroSurface === "band"
+              ? "-mt-8 ml-[calc(50%-50vw)] mr-[calc(50%-50vw)] w-screen overflow-hidden bg-white pt-8 sm:-mt-12 sm:pt-12"
+              : ""
           }
         >
-          <div className="flex items-center justify-between gap-6">
-            {/* -0.02em: the display token's -0.03em reads tight at 60px here. */}
-            <h1 className="text-display tracking-[-0.02em]">{study.name}</h1>
+          <div
+            className={
+              study.heroSurface === "band"
+                ? "mx-auto w-full max-w-shell px-5 sm:px-8"
+                : "contents"
+            }
+          >
+            <div className="flex items-center justify-between gap-6">
+              {/* -0.02em: the display token's -0.03em reads tight at 60px here. */}
+              <h1 className="text-display tracking-[-0.02em]">{study.name}</h1>
 
-            {study.heroLink ? (
-              // `heroLinkHidden` keeps the anchor and its href in the markup and
-              // takes it out of the layout, the tab order and the a11y tree.
-              // `!hidden` rather than the bare attribute: linkClasses sets
-              // `display: flex`, which would otherwise win over `[hidden]`.
-              <a
-                href={study.heroLink}
-                hidden={study.heroLinkHidden}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={study.heroLinkLabel ?? `Visit ${study.name}`}
-                className={`${linkClasses} transition-transform hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-ink ${
-                  study.heroLinkHidden ? "!hidden" : ""
-                }`}
-              >
-                {linkIcon}
-              </a>
-            ) : null}
-          </div>
-
-          {/* Body size at weight 500 — a supporting line, not a second headline. */}
-          <p className="mt-4 max-w-[800px] text-bodysm font-medium text-[#3D3D3D] sm:mt-5">
-            {study.tagline}
-          </p>
-
-          <dl className="mt-8 grid grid-cols-3 gap-x-6 border-t border-line pt-8 sm:mt-10">
-            {meta.map((item) => (
-              <div key={item.label}>
-                <dt className={LABEL_EYEBROW}>{item.label}</dt>
-                <dd className={`mt-2 ${VALUE}`}>{item.value}</dd>
-              </div>
-            ))}
-          </dl>
-
-          {study.heroScreens?.length ? (
-            <div className="mt-12 sm:mt-16">
-              <ScreenMarquee screens={study.heroScreens} />
+              {study.heroLink ? (
+                // `heroLinkHidden` keeps the anchor and its href in the markup and
+                // takes it out of the layout, the tab order and the a11y tree.
+                // `!hidden` rather than the bare attribute: linkClasses sets
+                // `display: flex`, which would otherwise win over `[hidden]`.
+                <a
+                  href={study.heroLink}
+                  hidden={study.heroLinkHidden}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={study.heroLinkLabel ?? `Visit ${study.name}`}
+                  className={`${linkClasses} transition-transform hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-ink ${
+                    study.heroLinkHidden ? "!hidden" : ""
+                  }`}
+                >
+                  {linkIcon}
+                </a>
+              ) : null}
             </div>
-          ) : (
-            /*
+
+            {/* Body size at weight 500 — a supporting line, not a second headline. */}
+            <p className="mt-4 max-w-[800px] text-bodysm font-medium text-[#3D3D3D] sm:mt-5">
+              {study.tagline}
+            </p>
+
+            <dl className="mt-8 grid grid-cols-3 gap-x-6 border-t border-line pt-8 sm:mt-10">
+              {meta.map((item) => (
+                <div key={item.label}>
+                  <dt className={LABEL_EYEBROW}>{item.label}</dt>
+                  <dd className={`mt-2 ${VALUE}`}>{item.value}</dd>
+                </div>
+              ))}
+            </dl>
+
+            {study.heroScreens?.length ? (
+              <div className="mt-12 sm:mt-16">
+                <ScreenMarquee screens={study.heroScreens} />
+              </div>
+            ) : (
+              /*
               In the card, the image cancels the card's own padding so it spans
               the full width and runs into the bottom edge — the card's
               overflow-hidden and radius do the clipping. Outside the card it
               cancels main's px-5 / sm:px-8 gutter instead.
             */
-            <div
-              className={
-                study.heroCard
-                  ? "-mx-6 -mb-12 sm:-mx-12 sm:-mb-16"
-                  : // No card: the image keeps the content column's width and
-                    // hangs past the section's bottom, which clips it.
-                    "-mb-12 sm:-mb-16"
-              }
-            >
-              <ImageSlot
-                image={study.hero}
-                zoomable
-                priority
-                sizes="(max-width: 1051px) 100vw, 987px"
-                className="mt-12 sm:mt-16"
-              />
-            </div>
-          )}
+              /*
+              A ratio box, not a negative margin: the crop then stays the same
+              share of the picture at every width. 2936x1431 is the top 85% of
+              the 2936x1684 export: the property card's photo starts at 69% of
+              the picture's height, so the cut lands inside it rather than
+              through a line of the phone's text.
+            */
+              <div className="mt-12 aspect-[2936/1431] w-full overflow-hidden">
+                <ImageSlot
+                  image={study.hero}
+                  zoomable
+                  priority
+                  sizes="(max-width: 1051px) 100vw, 987px"
+                  className="[&_img]:h-auto [&_img]:w-full"
+                />
+              </div>
+            )}
+          </div>
         </section>
       </Reveal>
     );

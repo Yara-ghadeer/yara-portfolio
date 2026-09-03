@@ -263,12 +263,16 @@ export type CaseStudy = {
    * with the image running into the card's clipped bottom edge. Without it the
    * hero sits straight on the canvas grey.
    */
-  heroCard?: boolean;
   /**
-   * "cover" fills the card's image slot edge to edge and crops, anchored to the
-   * top. The default contains the screen with the card's grey around it.
+   * The hero's surface. "band" is a full-viewport white band running from the
+   * top of the page to where the hero image is clipped.
    */
-  cardImageFit?: "cover";
+  heroSurface?: "band";
+  /**
+   * "top" renders the card image at full width from the top of the slot and
+   * lets the slot's bottom edge crop it. The default contains the whole screen.
+   */
+  cardImageFit?: "top";
   /**
    * "sections" swaps the scroll-linked reveal for a once-only intersection
    * reveal across the whole page. Opt-in so the other studies keep theirs.
@@ -933,7 +937,8 @@ export const cases: CaseStudy[] = [
       framed: true,
     },
     heroLayout: "statement",
-    cardImageFit: "cover",
+    heroSurface: "band",
+    cardImageFit: "top",
     revealStyle: "sections",
     heroLink: "https://app.msool.io/start",
     // Hidden for now. Delete this line to bring the button back.

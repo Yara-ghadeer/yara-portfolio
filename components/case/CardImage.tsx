@@ -17,23 +17,25 @@ export default function CardImage({
 }: {
   image: CaseImage;
   sizes: string;
-  /** "cover" fills the slot and crops from the bottom; "contain" insets it. */
-  fit?: "contain" | "cover";
+  /** "top" fills the width from the top and lets the slot crop the foot;
+   *  "contain" insets the whole screen. */
+  fit?: "contain" | "top";
   className?: string;
 }) {
   // self-start: a stretched grid item would take the row's height and then
   // derive its width from the ratio, overflowing its column.
   const box = "aspect-[4/3] w-full self-start overflow-hidden rounded-[12px]";
 
-  if (fit === "cover") {
+  if (fit === "top") {
     return (
-      // No padding and no inner radius — the artwork is the card's surface, so
-      // the slot's own rounded corners are the only ones. Anchored to the top,
-      // so a tall composite loses its foot rather than its header.
+      // Padded on three sides, open at the foot: the screen runs full width
+      // from the top and the slot's bottom edge crops it. Nothing is scaled to
+      // fill, so nothing is cropped left or right, and the export's own
+      // transparency lets the grey read around it.
       <div
-        className={`${box} [&_img]:h-full [&_img]:w-full [&_img]:rounded-none [&_img]:object-cover [&_img]:object-top ${className}`}
+        className={`${box} bg-canvas px-6 pt-6 [&_img]:h-auto [&_img]:w-full [&_img]:rounded-none ${className}`}
       >
-        <ImageSlot image={image} sizes={sizes} className="h-full w-full" />
+        <ImageSlot image={image} sizes={sizes} className="w-full" />
       </div>
     );
   }
