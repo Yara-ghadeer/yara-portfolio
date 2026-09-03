@@ -90,7 +90,9 @@ export default function ScrollyFlow({
               Height drives the size and the width follows the ratio, rather
               than both being auto — auto sizing uses whichever candidate the
               browser happened to fetch and never scales it up, which left the
-              one half-scale export visibly smaller than the rest.
+              one half-scale export visibly smaller than the rest. It is stated
+              as 70vh rather than h-full: a percentage height resolves against
+              the whole padding box, which would swallow the inset again.
 
               Opacity stays on the image: the crossfade is a `.scrolly-phone
               img` rule in globals.css.
@@ -106,7 +108,7 @@ export default function ScrollyFlow({
                     width={step.image.width}
                     height={step.image.height}
                     sizes="300px"
-                    className="absolute inset-4 m-auto h-full w-auto rounded-[24px] border border-line object-contain"
+                    className="absolute inset-4 m-auto h-[70vh] w-auto rounded-[24px] border border-line object-contain"
                     style={{ opacity: i === active ? 1 : 0 }}
                   />
                 ) : null,
