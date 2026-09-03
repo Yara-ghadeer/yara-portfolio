@@ -12,9 +12,12 @@ const ACCENT = "text-[color:var(--bz-teal)]";
  * max-height: capping the height of a width-driven image squashes it, since the
  * width has already resolved. Height first, width from the ratio — the same way
  * the marquee sizes its screens.
+ *
+ * self-start matters: the step is a column flex container, so a stretched item
+ * takes the full column width on the cross axis and `w-auto` never gets a say.
  */
 const SCREEN =
-  "h-[649px] w-auto max-w-full rounded-[24px] border border-line object-contain";
+  "h-[649px] w-auto max-w-full self-start rounded-[24px] border border-line object-contain";
 
 /**
  * Grid placement per step, written out in full so Tailwind can see the class
