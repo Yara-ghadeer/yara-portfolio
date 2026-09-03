@@ -7,17 +7,16 @@ import type { FlowStep } from "@/content/cases";
 const ACCENT = "text-[color:var(--bz-teal)]";
 
 /**
- * The sticky phone is a 390/844 box in a 300px column, so it stands 649px tall.
- * The stacked screens below lg are given that height outright rather than a
- * max-height: capping the height of a width-driven image squashes it, since the
- * width has already resolved. Height first, width from the ratio — the same way
- * the marquee sizes its screens.
+ * Screens are capped by height and take their width from their own ratio.
  *
- * self-start matters: the step is a column flex container, so a stretched item
- * takes the full column width on the cross axis and `w-auto` never gets a say.
+ * With width and height both auto, max-width and max-height resolve through the
+ * ratio-preserving path, so nothing squashes — but only while neither axis has
+ * been given a size elsewhere. That is the trap here: a flex parent stretches
+ * its items on the cross axis, which for a column is the width, and `w-auto`
+ * then never applies. Both uses below sit out of that stretch.
  */
 const SCREEN =
-  "h-[649px] w-auto max-w-full self-start rounded-[24px] border border-line object-contain";
+  "h-auto max-h-[70vh] w-auto max-w-full rounded-[24px] border border-line";
 
 /**
  * Grid placement per step, written out in full so Tailwind can see the class
@@ -80,7 +79,17 @@ export default function ScrollyFlow({
         {/* Centre column: one phone, stuck, crossfading between the six screens. */}
         <div className="hidden lg:col-start-2 lg:row-span-6 lg:row-start-1 lg:block">
           <div className="sticky top-24">
-            <div className="scrolly-phone relative aspect-[390/844] w-full">
+            {/*
+              The screens are mostly white, so they need something to sit on.
+              The panel's own height is 70vh plus its padding, which makes the
+              padding box exactly 70vh — the cap the screens are held to.
+
+              inset-0 with auto margins centres an absolutely positioned image
+              on both axes, and the insets resolve against the padding box, so
+              the grey reads on every side. Opacity stays on the image itself:
+              the crossfade is a `.scrolly-phone img` rule in globals.css.
+            */}
+            <div className="scrolly-phone relative h-[calc(70vh+2rem)] w-full rounded-[24px] bg-[#F2F1F6] p-4">
               {steps.map((step, i) =>
                 step.image.src ? (
                   <Image
@@ -88,9 +97,10 @@ export default function ScrollyFlow({
                     src={step.image.src}
                     alt={i === active ? step.image.alt : ""}
                     aria-hidden={i === active ? undefined : true}
-                    fill
+                    width={step.image.width}
+                    height={step.image.height}
                     sizes="300px"
-                    className="rounded-[24px] border border-line object-contain"
+                    className={`absolute inset-0 m-auto max-h-full ${SCREEN}`}
                     style={{ opacity: i === active ? 1 : 0 }}
                   />
                 ) : null,
@@ -139,7 +149,7 @@ export default function ScrollyFlow({
                     width={step.image.width}
                     height={step.image.height}
                     sizes="300px"
-                    className={`mt-5 ${SCREEN} lg:hidden`}
+                    className={`mt-5 self-start ${SCREEN} lg:hidden`}
                   />
                 ) : null}
               </li>
