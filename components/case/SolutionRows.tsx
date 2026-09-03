@@ -47,7 +47,9 @@ export default function SolutionRows({ blocks }: { blocks: SolutionBlock[] }) {
         return (
           <div
             key={block.title}
-            className="grid items-start gap-8 lg:grid-cols-2 lg:gap-14"
+            // items-center only once the two columns sit side by side; stacked
+            // on mobile there is nothing to centre against.
+            className="grid items-start gap-8 lg:grid-cols-2 lg:items-center lg:gap-14"
           >
             <div className={imageFirst ? "lg:order-2" : undefined}>
               <span className="text-eyebrow uppercase text-subtle">
@@ -65,7 +67,7 @@ export default function SolutionRows({ blocks }: { blocks: SolutionBlock[] }) {
                 — which is what makes the radius sit on the screen itself
                 rather than on empty letterboxed space.
               */}
-              <div className="flex aspect-[4/3] flex-col rounded-[12px] bg-[#F4F4F6] p-5 sm:p-7">
+              <div className="flex aspect-[4/3] flex-col rounded-[12px] bg-[#F4F4F6] p-4 sm:p-5">
                 {/* The screen takes the remaining height, so the label below it
                     always has its own room and can never sit on the artwork.
                     min-h-0 lets this shrink inside the flex column. */}
@@ -87,7 +89,7 @@ export default function SolutionRows({ blocks }: { blocks: SolutionBlock[] }) {
                 {expandable ? (
                   <span
                     aria-hidden="true"
-                    className="mt-3 flex items-center justify-end gap-1.5 text-[13px] leading-none text-subtle"
+                    className="mt-2 flex items-center justify-end gap-1.5 text-[13px] leading-none text-subtle"
                   >
                     <ExpandIcon />
                     Click to expand

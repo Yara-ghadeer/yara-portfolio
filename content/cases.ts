@@ -1033,7 +1033,7 @@ export const cases: CaseStudy[] = [
       {
         title: "A page for the bio, not the browser",
         body: "Hosts don't send links to websites. They send links from social profiles. So onboarding also produces a landing page: identity, tagline, contacts, and their properties as cards. A guest taps through from there to the full booking site. It's the first thing a host shares and the first thing a guest sees.",
-        highlight: "The host's audience becomes the booking channel.",
+        highlight: "Their audience becomes the channel.",
         images: [
           {
             src: "/cases/msool-solution-02.png",
