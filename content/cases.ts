@@ -921,11 +921,11 @@ export const cases: CaseStudy[] = [
       "Msool case study — turning a bilingual property management platform into a booking business, with a free direct booking site for every host and a 4% per-booking commission.",
     hero: {
       src: "/cases/msool-hero.png",
-      alt: "Msool onboarding wizard with live site preview, and the published host page on mobile.",
-      width: 3088,
-      height: 1388,
-      // Transparent PNG, screens bleeding off the bottom edge on purpose — the
-      // card's own radius does the clipping, so no rounding here.
+      alt: "A host's published Msool booking site on desktop, with the same page on mobile beside it.",
+      width: 2880,
+      height: 1742,
+      // Screens bleed off the bottom edge on purpose — the card's own radius
+      // does the clipping, so no rounding here.
       framed: true,
     },
     heroLayout: "statement",
