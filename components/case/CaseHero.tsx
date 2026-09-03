@@ -59,14 +59,18 @@ export default function CaseHero({ study }: { study: CaseStudy }) {
       <Reveal>
         {/*
           `heroCard` puts the hero on the same white card as every other
-          section — same radius, same shell margins. Without it the hero sits
-          straight on the page's canvas grey.
+          section. Without it the hero sits straight on the page's canvas grey,
+          and the section clips the image's bleed itself — but only when there
+          is an image to clip: the marquee is full-bleed by design and
+          overflow-hidden would cut it off at the shell edge.
         */}
         <section
           className={
             study.heroCard
               ? "overflow-hidden rounded-card bg-white px-6 py-12 text-ink sm:px-12 sm:py-16"
-              : ""
+              : study.heroScreens?.length
+                ? ""
+                : "overflow-hidden"
           }
         >
           <div className="flex items-center justify-between gap-6">
@@ -122,7 +126,9 @@ export default function CaseHero({ study }: { study: CaseStudy }) {
               className={
                 study.heroCard
                   ? "-mx-6 -mb-12 sm:-mx-12 sm:-mb-16"
-                  : "-mx-5 sm:-mx-8"
+                  : // No card: the image keeps the content column's width and
+                    // hangs past the section's bottom, which clips it.
+                    "-mb-12 sm:-mb-16"
               }
             >
               <ImageSlot

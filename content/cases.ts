@@ -265,6 +265,11 @@ export type CaseStudy = {
    */
   heroCard?: boolean;
   /**
+   * "cover" fills the card's image slot edge to edge and crops, anchored to the
+   * top. The default contains the screen with the card's grey around it.
+   */
+  cardImageFit?: "cover";
+  /**
    * "sections" swaps the scroll-linked reveal for a once-only intersection
    * reveal across the whole page. Opt-in so the other studies keep theirs.
    */
@@ -922,14 +927,13 @@ export const cases: CaseStudy[] = [
     hero: {
       src: "/cases/msool-hero.png",
       alt: "A host's published Msool booking site on desktop, with the same page on mobile beside it.",
-      width: 2880,
-      height: 1742,
-      // Screens bleed off the bottom edge on purpose — the card's own radius
-      // does the clipping, so no rounding here.
+      width: 2936,
+      height: 1684,
+      // Bleeds off the bottom of the hero section, which does the clipping.
       framed: true,
     },
     heroLayout: "statement",
-    heroCard: true,
+    cardImageFit: "cover",
     revealStyle: "sections",
     heroLink: "https://app.msool.io/start",
     // Hidden for now. Delete this line to bring the button back.

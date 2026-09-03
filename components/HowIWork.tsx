@@ -25,6 +25,7 @@ export default function HowIWork() {
 
               <CardImage
                 image={item.image}
+                fit={item.fit}
                 className="mt-8"
                 sizes="(max-width: 768px) 100vw, 420px"
               />
