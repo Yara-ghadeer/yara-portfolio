@@ -1053,10 +1053,10 @@ export const cases: CaseStudy[] = [
           {
             src: "/cases/msool-solution-03.png",
             alt: "Msool host wallet showing net payable, earnings breakdown with 4% commission, and the commission log",
-            // Not `framed`: the export has square corners, so the site rounds
-            // it against the backdrop panel.
+            // Transparent PNG — the grey card reads through the corners, so the
+            // site's own radius clips nothing visible.
             width: 2880,
-            height: 3182,
+            height: 2182,
           },
         ],
       },
