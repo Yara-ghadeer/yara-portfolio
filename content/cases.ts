@@ -1551,8 +1551,8 @@ export const cases: CaseStudy[] = [
           image: {
             src: "/cases/banzeeni/blueprint/fuel-delivery-blueprint.svg",
             alt: "Banzeeni — service blueprint for fuel delivery",
-            width: 1600,
-            height: 900,
+            width: 2752,
+            height: 1401,
           },
           caption: "Service blueprint — fuel delivery",
         },
