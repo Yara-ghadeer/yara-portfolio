@@ -1396,11 +1396,13 @@ export const cases: CaseStudy[] = [
           {
             title: "Track",
             body: "Live pilot location, ETA, and a call button. Nothing else.",
+            // Same screen as the hero marquee's tracking shot, so it reuses
+            // that export rather than carrying a second copy of it.
             image: {
-              src: "/cases/banzeeni/flow/step-06.svg",
-              alt: "Banzeeni — fuel delivery step 06, Track",
-              width: 390,
-              height: 844,
+              src: "/cases/banzeeni/hero/customer-track.png",
+              alt: "Banzeeni — fuel delivery step 06, track the pilot",
+              width: 780,
+              height: 1688,
             },
           },
         ],
