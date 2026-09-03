@@ -264,10 +264,10 @@ export type CaseStudy = {
    * hero sits straight on the canvas grey.
    */
   /**
-   * The hero's surface. "band" is a full-viewport white band running from the
-   * top of the page to where the hero image is clipped.
+   * "card" gives the statement hero the same white card, padding and image
+   * treatment as the default hero — the one the older cases use.
    */
-  heroSurface?: "band";
+  heroSurface?: "card";
   /**
    * "top" renders the card image at full width from the top of the slot and
    * lets the slot's bottom edge crop it. The default contains the whole screen.
@@ -929,16 +929,13 @@ export const cases: CaseStudy[] = [
     description:
       "Msool case study — turning a bilingual property management platform into a booking business, with a free direct booking site for every host and a 4% per-booking commission.",
     hero: {
-      src: "/cases/msool-hero.png",
-      alt: "A host's published Msool booking site on desktop, with the same page on mobile beside it.",
-      width: 2936,
-      height: 1684,
-      // Bleeds off the bottom of the hero section, which does the clipping.
-      framed: true,
+      src: "/cases/msool-card.png",
+      alt: "Msool shown on a tablet and a phone.",
+      width: 854,
+      height: 656,
     },
     heroLayout: "statement",
-    heroSurface: "band",
-    cardImageFit: "top",
+    heroSurface: "card",
     revealStyle: "sections",
     heroLink: "https://app.msool.io/start",
     // Hidden for now. Delete this line to bring the button back.
