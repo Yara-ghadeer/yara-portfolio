@@ -1364,11 +1364,13 @@ export const cases: CaseStudy[] = [
           {
             title: "Fuel type and amount",
             body: "Type, then litres or full tank. Prices shown before choosing.",
+            // The hero export already shows this exact screen, so the flow
+            // reuses it rather than carrying a second copy of the same artwork.
             image: {
-              src: "/cases/banzeeni/flow/step-03.svg",
-              alt: "Banzeeni — fuel delivery step 03, Fuel type and amount",
-              width: 390,
-              height: 844,
+              src: "/cases/banzeeni/hero/fuel-amount.png",
+              alt: "Banzeeni — fuel delivery step 03, fuel type and amount",
+              width: 780,
+              height: 1688,
             },
           },
           {
