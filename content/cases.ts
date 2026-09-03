@@ -1132,12 +1132,13 @@ export const cases: CaseStudy[] = [
       platform: "iOS, Android & Web",
     },
     // Card image only — the case page itself opens with `heroScreens`, so this
-    // never renders there. A real cover export should replace it.
+    // never renders there. A landscape cover, so the card fills its 4:3 box the
+    // way the others do rather than showing one portrait screen on its own.
     hero: {
-      src: "/cases/banzeeni/hero/customer-home.png",
-      alt: "Banzeeni — customer app home screen",
-      width: 780,
-      height: 1688,
+      src: "/cases/banzeeni/cover.png",
+      alt: "Banzeeni customer app — the home screen and the live pilot map, shown on two phones.",
+      width: 1200,
+      height: 922,
     },
     heroLayout: "statement",
     labelStyle: "eyebrow",
