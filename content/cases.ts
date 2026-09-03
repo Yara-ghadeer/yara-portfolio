@@ -1785,7 +1785,9 @@ export const cases: CaseStudy[] = [
  * A study left out here keeps its page, its route and its images — it is simply
  * not surfaced in the index. Keep it in `cases` so the route still builds.
  */
-const LISTED = ["msool", "banzeeni", "watpay", "aesthetic-me"] as const;
+// Banzeeni is finished enough to read but not to feature; PayFLEX holds the
+// slot until it is. Its case and route stay live either way.
+const LISTED = ["msool", "payflex", "watpay", "aesthetic-me"] as const;
 
 export const listedCases: CaseStudy[] = LISTED.map((slug) => {
   const study = cases.find((entry) => entry.slug === slug);
