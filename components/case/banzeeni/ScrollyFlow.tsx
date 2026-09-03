@@ -81,15 +81,21 @@ export default function ScrollyFlow({
           <div className="sticky top-24">
             {/*
               The screens are mostly white, so they need something to sit on.
-              The panel's own height is 70vh plus its padding, which makes the
-              padding box exactly 70vh — the cap the screens are held to.
+              The panel stands 70vh plus 2rem tall and the screens are inset by
+              that 2rem, which leaves them exactly 70vh and the grey a margin on
+              every side. The inset has to be stated: an absolutely positioned
+              child is laid out against the padding box, so the panel's own
+              padding would not have held it off the edges.
 
-              inset-0 with auto margins centres an absolutely positioned image
-              on both axes, and the insets resolve against the padding box, so
-              the grey reads on every side. Opacity stays on the image itself:
-              the crossfade is a `.scrolly-phone img` rule in globals.css.
+              Height drives the size and the width follows the ratio, rather
+              than both being auto — auto sizing uses whichever candidate the
+              browser happened to fetch and never scales it up, which left the
+              one half-scale export visibly smaller than the rest.
+
+              Opacity stays on the image: the crossfade is a `.scrolly-phone
+              img` rule in globals.css.
             */}
-            <div className="scrolly-phone relative h-[calc(70vh+2rem)] w-full rounded-[24px] bg-[#F2F1F6] p-4">
+            <div className="scrolly-phone relative h-[calc(70vh+2rem)] w-full rounded-[24px] bg-[#F2F1F6]">
               {steps.map((step, i) =>
                 step.image.src ? (
                   <Image
@@ -100,7 +106,7 @@ export default function ScrollyFlow({
                     width={step.image.width}
                     height={step.image.height}
                     sizes="300px"
-                    className={`absolute inset-0 m-auto max-h-full ${SCREEN}`}
+                    className="absolute inset-4 m-auto h-full w-auto rounded-[24px] border border-line object-contain"
                     style={{ opacity: i === active ? 1 : 0 }}
                   />
                 ) : null,
