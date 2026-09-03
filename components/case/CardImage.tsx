@@ -12,11 +12,14 @@ import type { CaseImage } from "@/content/cases";
 export default function CardImage({
   image,
   sizes,
+  quality,
   fit = "contain",
   className = "",
 }: {
   image: CaseImage;
   sizes: string;
+  /** Encoder quality, 1-100. Worth raising for mockups with fine UI text. */
+  quality?: number;
   /** "top" fills the width from the top and lets the slot crop the foot;
    *  "contain" insets the whole screen. */
   fit?: "contain" | "top";
@@ -35,7 +38,12 @@ export default function CardImage({
       <div
         className={`${box} bg-canvas px-6 pt-6 [&_img]:h-auto [&_img]:w-full [&_img]:rounded-none ${className}`}
       >
-        <ImageSlot image={image} sizes={sizes} className="w-full" />
+        <ImageSlot
+          image={image}
+          sizes={sizes}
+          quality={quality}
+          className="w-full"
+        />
       </div>
     );
   }
@@ -47,6 +55,7 @@ export default function CardImage({
       <ImageSlot
         image={image}
         sizes={sizes}
+        quality={quality}
         className="flex h-full w-full items-center justify-center"
       />
     </div>

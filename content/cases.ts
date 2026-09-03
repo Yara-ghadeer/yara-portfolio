@@ -931,8 +931,8 @@ export const cases: CaseStudy[] = [
     hero: {
       src: "/cases/msool-card.png",
       alt: "Msool direct booking website for a host, shown on tablet and phone.",
-      width: 854,
-      height: 656,
+      width: 1280,
+      height: 983,
     },
     heroLayout: "statement",
     heroSurface: "card",

@@ -23,11 +23,14 @@ export default function HowIWork() {
                 {item.label}
               </p>
 
+              {/* Optimised, but at full quality: these are mockups with legible
+                  UI text, and the default 75 blurs it. */}
               <CardImage
                 image={item.image}
                 fit={item.fit}
                 className="mt-8"
-                sizes="(max-width: 768px) 100vw, 420px"
+                quality={100}
+                sizes="(min-width: 1024px) 50vw, 100vw"
               />
 
               {/* mt-auto pins the button to the bottom, so the buttons line up

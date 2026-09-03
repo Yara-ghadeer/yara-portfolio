@@ -88,7 +88,16 @@ export async function generateMetadata({
       // Stated rather than inherited, so the card carries the same artwork and
       // alt text as the Open Graph tags.
       ...(study.hero.src
-        ? { images: [{ url: study.hero.src, alt: study.hero.alt }] }
+        ? {
+            images: [
+              {
+                url: study.hero.src,
+                width: study.hero.width,
+                height: study.hero.height,
+                alt: study.hero.alt,
+              },
+            ],
+          }
         : {}),
     },
   };

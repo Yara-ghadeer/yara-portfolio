@@ -113,16 +113,16 @@ export default function CaseHero({ study }: { study: CaseStudy }) {
             </div>
           ) : (
             /*
-              The mockup carries small UI text, so it is encoded at full
-              quality. `sizes` asks for a wider candidate than the 987px slot
-              so the picture is not the limiting factor on a dense display.
+              Served as exported. The mockup carries small UI text that a
+              re-encode softens, and at 3x it is already larger than the slot
+              needs on a dense display — so there is nothing to gain by
+              resizing it and detail to lose.
             */
             <ImageSlot
               image={study.hero}
               zoomable
               priority
-              quality={100}
-              sizes="(min-width: 1024px) 1100px, 100vw"
+              unoptimized
               className="mt-10 sm:mt-12"
             />
           )}

@@ -13,6 +13,8 @@ type Props = {
   quality?: number;
   /** Backdrop tint for the overlay. Defaults to the near-opaque ink wash. */
   overlayClassName?: string;
+  /** Serve the file untouched, with no resize or re-encode. */
+  unoptimized?: boolean;
   /**
    * Wraps the image inside the trigger. Lets a caller make the whole
    * surrounding card the clickable surface rather than just the picture.
@@ -36,6 +38,7 @@ export default function ZoomableImage({
   sizes,
   quality,
   overlayClassName = "bg-ink/95",
+  unoptimized = false,
   imageWrapperClassName,
   after,
 }: Props) {
@@ -122,7 +125,7 @@ export default function ZoomableImage({
               quality={quality}
               priority={priority}
               loading={priority ? undefined : "lazy"}
-              unoptimized={image.src.endsWith(".svg")}
+              unoptimized={unoptimized || image.src.endsWith(".svg")}
               className="h-auto w-full transition-transform duration-300 ease-out group-hover:scale-[1.01]"
             />
           </span>
@@ -136,7 +139,7 @@ export default function ZoomableImage({
             quality={quality}
             priority={priority}
             loading={priority ? undefined : "lazy"}
-            unoptimized={image.src.endsWith(".svg")}
+            unoptimized={unoptimized || image.src.endsWith(".svg")}
             className="h-auto w-full transition-transform duration-300 ease-out group-hover:scale-[1.01]"
           />
         )}

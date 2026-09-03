@@ -15,6 +15,8 @@ type Props = {
   quality?: number;
   /** Backdrop tint for the zoom overlay. */
   overlayClassName?: string;
+  /** Serve the file untouched. For exports whose own detail beats a re-encode. */
+  unoptimized?: boolean;
 };
 
 /**
@@ -32,6 +34,7 @@ export default function ImageSlot({
   sizes = "(max-width: 1024px) 100vw, 50vw",
   quality,
   overlayClassName,
+  unoptimized = false,
 }: Props) {
   if (!image.src) {
     return (
@@ -54,6 +57,7 @@ export default function ImageSlot({
         sizes={sizes}
         quality={quality}
         overlayClassName={overlayClassName}
+        unoptimized={unoptimized}
       />
     );
   }
@@ -70,7 +74,7 @@ export default function ImageSlot({
       loading={priority ? undefined : "lazy"}
       // The optimiser rejects SVG unless dangerouslyAllowSVG is set, and a
       // vector needs no optimising — serve placeholders as-is.
-      unoptimized={image.src.endsWith(".svg")}
+      unoptimized={unoptimized || image.src.endsWith(".svg")}
       className={`h-auto w-full ${image.framed ? "" : "rounded-[24px]"} ${className}`}
     />
   );
