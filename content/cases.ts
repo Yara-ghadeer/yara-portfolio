@@ -269,10 +269,11 @@ export type CaseStudy = {
    */
   heroSurface?: "band";
   /**
-   * "top" renders the card image at full width from the top of the slot and
-   * lets the slot's bottom edge crop it. The default contains the whole screen.
+   * Bleeds the card image out of the card's bottom-right corner instead of
+   * sitting it in a grey box. "wide" sizes by width for a landscape composite;
+   * "phone" sizes by height for an upright screen.
    */
-  cardImageFit?: "top";
+  cardImageBleed?: "wide" | "phone";
   /**
    * "sections" swaps the scroll-linked reveal for a once-only intersection
    * reveal across the whole page. Opt-in so the other studies keep theirs.
@@ -938,7 +939,7 @@ export const cases: CaseStudy[] = [
     },
     heroLayout: "statement",
     heroSurface: "band",
-    cardImageFit: "top",
+    cardImageBleed: "wide",
     revealStyle: "sections",
     heroLink: "https://app.msool.io/start",
     // Hidden for now. Delete this line to bring the button back.
@@ -1143,6 +1144,7 @@ export const cases: CaseStudy[] = [
       height: 1688,
     },
     heroLayout: "statement",
+    cardImageBleed: "phone",
     labelStyle: "eyebrow",
     heroScreens: [
       {

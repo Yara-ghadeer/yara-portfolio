@@ -12,33 +12,15 @@ import type { CaseImage } from "@/content/cases";
 export default function CardImage({
   image,
   sizes,
-  fit = "contain",
   className = "",
 }: {
   image: CaseImage;
   sizes: string;
-  /** "top" fills the width from the top and lets the slot crop the foot;
-   *  "contain" insets the whole screen. */
-  fit?: "contain" | "top";
   className?: string;
 }) {
   // self-start: a stretched grid item would take the row's height and then
   // derive its width from the ratio, overflowing its column.
   const box = "aspect-[4/3] w-full self-start overflow-hidden rounded-[12px]";
-
-  if (fit === "top") {
-    return (
-      // Padded on three sides, open at the foot: the screen runs full width
-      // from the top and the slot's bottom edge crops it. Nothing is scaled to
-      // fill, so nothing is cropped left or right, and the export's own
-      // transparency lets the grey read around it.
-      <div
-        className={`${box} bg-canvas px-6 pt-6 [&_img]:h-auto [&_img]:w-full [&_img]:rounded-none ${className}`}
-      >
-        <ImageSlot image={image} sizes={sizes} className="w-full" />
-      </div>
-    );
-  }
 
   return (
     <div
