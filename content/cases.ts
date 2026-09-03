@@ -1345,29 +1345,27 @@ export const cases: CaseStudy[] = [
             title: "Where",
             body: "Drop the pin or pick a saved place. No street address needed.",
             image: {
-              src: "/cases/banzeeni/flow/step-01.svg",
-              alt: "Banzeeni — fuel delivery step 01, Where",
-              width: 390,
-              height: 844,
+              src: "/cases/banzeeni/flow/step-01.png",
+              alt: "Banzeeni — fuel delivery step 01, where to deliver",
+              width: 780,
+              height: 1688,
             },
           },
           {
             title: "Which vehicle",
             body: "Saved vehicles first; add a new one in one form.",
             image: {
-              src: "/cases/banzeeni/flow/step-02.svg",
-              alt: "Banzeeni — fuel delivery step 02, Which vehicle",
-              width: 390,
-              height: 844,
+              src: "/cases/banzeeni/flow/step-02.png",
+              alt: "Banzeeni — fuel delivery step 02, which vehicle",
+              width: 780,
+              height: 1688,
             },
           },
           {
             title: "Fuel type and amount",
             body: "Type, then litres or full tank. Prices shown before choosing.",
-            // The hero export already shows this exact screen, so the flow
-            // reuses it rather than carrying a second copy of the same artwork.
             image: {
-              src: "/cases/banzeeni/hero/fuel-amount.png",
+              src: "/cases/banzeeni/flow/step-03.png",
               alt: "Banzeeni — fuel delivery step 03, fuel type and amount",
               width: 780,
               height: 1688,
@@ -1377,18 +1375,18 @@ export const cases: CaseStudy[] = [
             title: "Payment",
             body: "Wallet, cash, or card. Loyalty points apply here.",
             image: {
-              src: "/cases/banzeeni/flow/step-04.svg",
-              alt: "Banzeeni — fuel delivery step 04, Payment",
-              width: 390,
-              height: 844,
+              src: "/cases/banzeeni/flow/step-04.png",
+              alt: "Banzeeni — fuel delivery step 04, payment",
+              width: 780,
+              height: 1688,
             },
           },
           {
             title: "Review",
             body: "Fuel price and delivery fee on separate lines, then the total.",
             image: {
-              src: "/cases/banzeeni/flow/step-05.svg",
-              alt: "Banzeeni — fuel delivery step 05, Review",
+              src: "/cases/banzeeni/flow/step-05.png",
+              alt: "Banzeeni — fuel delivery step 05, review",
               width: 390,
               height: 844,
             },
