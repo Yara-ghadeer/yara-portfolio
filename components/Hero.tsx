@@ -1,7 +1,6 @@
-import Avatar from "./Avatar";
 import PillButton from "./PillButton";
 import Reveal from "./Reveal";
-import { hero, profile } from "@/content/site";
+import { hero } from "@/content/site";
 
 /**
  * Type sizes come from the reference at 1440px; tracking, weights and the card's
@@ -11,17 +10,12 @@ export default function Hero() {
   return (
     <section
       id="top"
-      className="mx-auto max-w-heroShell px-5 pt-9 sm:px-8 sm:pt-[37px]"
+      className="mx-auto max-w-heroShell px-5 pt-8 sm:px-8 sm:pt-12"
     >
+      {/* The avatar and name live in the header now, so the hero opens on the
+          headline and the section's own top padding sets the gap. */}
       <Reveal>
-        <div className="flex items-center justify-center gap-3.5">
-          <Avatar size={57} />
-          <span className="text-name">{profile.name}</span>
-        </div>
-      </Reveal>
-
-      <Reveal>
-        <div className="mt-8 rounded-hero bg-white px-5 py-14 text-center sm:mt-[31px] sm:px-10 sm:py-[100px]">
+        <div className="rounded-hero bg-white px-5 py-14 text-center sm:px-10 sm:py-[100px]">
           <h1 className="mx-auto text-display">
             {hero.headline.map((line) => (
               <span key={line} className="block">

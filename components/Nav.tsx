@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Avatar from "./Avatar";
 import { nav, profile } from "@/content/site";
 
 /** Opens in a new tab for real URLs and for the resume PDF, not for routes. */
@@ -18,8 +19,14 @@ export default function Nav() {
         {/* Works from any page, unlike the same-page anchor this used to be. */}
         <Link
           href="/"
-          className="rounded-sm text-[15px] font-normal tracking-[-0.01em] transition-colors duration-150 hover:text-ink/60 sm:text-base"
+          className="flex items-center gap-2.5 rounded-sm text-[15px] font-normal tracking-[-0.01em] transition-colors duration-150 hover:text-ink/60 sm:text-base"
         >
+          {/* Sized to sit with the nav text. It stays at every width: at 375px
+              the name and avatar together are 130px against 335px of row, so
+              there is no crowding to design around. */}
+          <span className="inline-flex" aria-hidden="true">
+            <Avatar size={26} float={false} />
+          </span>
           {profile.name}
         </Link>
 
