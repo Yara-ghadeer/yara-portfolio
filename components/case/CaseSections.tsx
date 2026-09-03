@@ -395,23 +395,36 @@ export default function CaseSections({
               <Reveal key={key}>
                 <section className={CARD}>
                   <Head heading={section.heading} body={section.body} />
-                  <div className={`grid gap-6 lg:grid-cols-2 ${BLOCK}`}>
-                    {section.pair.map((item) => (
-                      <Caption
-                        key={item.image.alt}
-                        item={item}
-                        sizes="(max-width: 1024px) 100vw, 45vw"
-                      />
-                    ))}
+                  {/* One board per card, stacked. The label sits above the
+                      board inside the card; the board itself is white on the
+                      grey, framed by the same line the screens use. */}
+                  <div className={`flex flex-col gap-8 ${BLOCK}`}>
+                    {[...section.pair, ...(section.wide ? [section.wide] : [])]
+                      .filter((item) => item.image.src)
+                      .map((item) => (
+                        <figure
+                          key={item.image.alt}
+                          className="rounded-[24px] bg-[#F2F1F6] p-10"
+                        >
+                          {item.caption ? (
+                            <figcaption className={META_DARK}>
+                              {item.caption}
+                            </figcaption>
+                          ) : null}
+                          <div className="mt-4 flex justify-center">
+                            <Image
+                              src={item.image.src ?? ""}
+                              alt={item.image.alt}
+                              width={item.image.width}
+                              height={item.image.height}
+                              sizes="(max-width: 1051px) 100vw, 811px"
+                              unoptimized={item.image.src?.endsWith(".svg")}
+                              className="h-auto w-full rounded-[12px] border border-line bg-white"
+                            />
+                          </div>
+                        </figure>
+                      ))}
                   </div>
-                  {section.wide ? (
-                    <div className={BLOCK}>
-                      <Caption
-                        item={section.wide}
-                        sizes="(max-width: 1051px) 100vw, 891px"
-                      />
-                    </div>
-                  ) : null}
                   {section.subheading ? (
                     <h3 className="mt-12 text-subtitle sm:mt-16">
                       {section.subheading}
