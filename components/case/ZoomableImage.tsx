@@ -124,9 +124,29 @@ export default function ZoomableImage({
             aria-label="Close"
             // Fixed to the viewport corner at 24px, the same at every size, so
             // the aspect ratio of the image below never moves it.
-            className="fixed right-6 top-6 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-[22px] leading-none text-white transition-colors hover:bg-white/20"
+            className="fixed right-6 top-6 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20"
           >
-            ×
+            {/*
+              Drawn rather than typed. A "×" character is centred by its font's
+              metrics, not by its ink: in Kumbh Sans it lands 2.65px below the
+              middle of a 44px button, which no amount of flex centring fixes
+              because flex centres the line box, not the glyph. These two
+              strokes are symmetric about the viewBox centre, so the icon is
+              centred by construction.
+            */}
+            <svg
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              aria-hidden="true"
+            >
+              <path d="M6 6l12 12" />
+              <path d="M18 6L6 18" />
+            </svg>
           </button>
           {/* The original file, not an optimised copy — the point is the detail. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
