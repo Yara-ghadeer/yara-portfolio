@@ -1027,12 +1027,12 @@ export const cases: CaseStudy[] = [
         images: [
           {
             src: "/cases/msool-solution-01.png",
-            alt: "Msool onboarding step 8 — adding a property, with the live preview updating alongside the form",
+            alt: "Msool onboarding step 8 — add your first property, with the live preview updating alongside the form",
             // Transparent PNG with its own rounded corners, so the grey panel
             // shows through them. Not `framed` — the site's own 12px radius
             // clips only transparent pixels here, so the two never fight.
-            width: 1944,
-            height: 1524,
+            width: 2880,
+            height: 2048,
           },
         ],
       },
@@ -1043,11 +1043,11 @@ export const cases: CaseStudy[] = [
         images: [
           {
             src: "/cases/msool-solution-02.png",
-            alt: "Msool host landing page on mobile — identity, tagline, social links, and property cards",
+            alt: "Msool host landing page on desktop — identity, social links, and four property cards",
             // Transparent 4:3 export with the phone already centred in it, so
             // the grey card reads as the space around the screen.
-            width: 1800,
-            height: 1350,
+            width: 2880,
+            height: 2048,
           },
         ],
       },
@@ -1058,11 +1058,11 @@ export const cases: CaseStudy[] = [
         images: [
           {
             src: "/cases/msool-solution-03.png",
-            alt: "Msool host wallet showing net payable and the earnings breakdown with 4% commission.",
+            alt: "Msool host wallet — net payable, next transfer date, and the earnings breakdown at 4% commission",
             // Transparent PNG — the grey card reads through the corners, so the
             // site's own radius clips nothing visible.
             width: 2880,
-            height: 2182,
+            height: 2048,
           },
         ],
       },
@@ -1075,7 +1075,7 @@ export const cases: CaseStudy[] = [
             src: "/cases/msool-solution-04.png",
             alt: "Msool properties table with the verification banner and four permit states",
             width: 2880,
-            height: 2034,
+            height: 2048,
           },
         ],
       },
@@ -1086,9 +1086,9 @@ export const cases: CaseStudy[] = [
         images: [
           {
             src: "/cases/msool-solution-05.png",
-            alt: "Msool plans page showing Free, Premium and Full tiers",
+            alt: "Msool plans page — Free, Premium and Full, with Free as the current plan",
             width: 2880,
-            height: 2060,
+            height: 2048,
           },
         ],
       },
