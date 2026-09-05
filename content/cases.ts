@@ -1112,7 +1112,6 @@ export const cases: CaseStudy[] = [
       ],
       body: [
         "Success was defined before anything shipped: bookings created, not signups. Websites created was the leading indicator we watched for drop-off, but a website that never takes a booking earns nothing — so it was never the goal.",
-        "For the host, freemium means a booking site carrying all their properties, a landing page they can put in a social bio to send guests straight to it, and one dashboard to run every reservation that comes back.",
         "Msool now earns when hosts earn. Every rule above was written once and holds across invoicing, cancellation, wallet, and upgrade.",
       ],
     },
