@@ -1762,11 +1762,11 @@ export const cases: CaseStudy[] = [
         extraStats: [
           {
             value: "1K+",
-            label: "customers [confirm]",
+            label: "customers",
           },
           {
             value: "200K+",
-            label: "services delivered [confirm]",
+            label: "services delivered",
           },
         ],
         noteHeading: "What we designed toward",
