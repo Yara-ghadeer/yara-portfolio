@@ -994,7 +994,7 @@ export const cases: CaseStudy[] = [
     approach: [
       {
         title: "Analyse",
-        body: "Client feedback synthesis and a competitor teardown. The finding: hosts were paying commission on bookings they had already won. Free was opened to every host regardless of size — the segments differ in where they go next, not in where they start.",
+        body: "Client feedback synthesis and a competitor teardown. Free was opened to every host regardless of size — the segments differ in where they go next, not in where they start.",
       },
       {
         title: "Document",
@@ -1002,7 +1002,7 @@ export const cases: CaseStudy[] = [
       },
       {
         title: "Design",
-        body: "A 9-step onboarding wizard that ends with a live booking site and a shareable landing page. Bilingual Arabic and English, RTL first, with a live preview at every step — and recovery emails at each drop-off point, so a host who leaves halfway can come back to where they stopped.",
+        body: "A 9-step onboarding wizard that ends with a live booking site and a shareable landing page. Bilingual, RTL first, live preview at every step, and a recovery email at each drop-off point so a host who leaves halfway comes back to where they stopped.",
       },
       {
         title: "Hand off",
