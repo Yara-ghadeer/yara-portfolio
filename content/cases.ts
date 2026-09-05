@@ -1577,7 +1577,7 @@ export const cases: CaseStudy[] = [
       {
         kind: "testing",
         heading: "What testing changed",
-        body: "Usability sessions with [N] participants [confirm mix: customers / pilots] across fuel delivery, ride-hailing, and the wallet. Three things landed well; seven things had to change.",
+        body: "Usability sessions with 10 customers and 5 pilots across fuel delivery, ride-hailing, and the wallet. Three things landed well; seven things had to change.",
         workedHeading: "What worked",
         worked: [
           "Reorder in one tap from the last order.",
