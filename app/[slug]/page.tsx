@@ -343,13 +343,10 @@ export default async function CaseStudyPage({
                       <dt className="mt-3 text-micro text-muted">
                         {stat.label}
                       </dt>
-                      {/* The large scale is Msool's, and its figures take the
-                          case's primary purple — the same #5B2FF9 as its
-                          highlight pills. Size and weight are unchanged. */}
                       <dd
                         className={
                           study.statScale === "large"
-                            ? "text-stat text-[#5B2FF9]"
+                            ? "text-stat"
                             : "text-title"
                         }
                       >
