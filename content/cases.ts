@@ -917,7 +917,7 @@ export const cases: CaseStudy[] = [
     slug: "msool",
     name: "Msool",
     tagline:
-      "Owning the bet that turned Msool from a management tool into a booking business.",
+      "Owning the bet that turned a management tool into a booking business.",
     // Card length — the full tagline wraps to three lines in a card and makes
     // that row taller than the rest of the grid.
     cardLabel: "From management tool to booking business",

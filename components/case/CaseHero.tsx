@@ -98,7 +98,9 @@ export default function CaseHero({ study }: { study: CaseStudy }) {
             {study.tagline}
           </p>
 
-          <dl className="mt-8 grid grid-cols-3 gap-x-6 border-t border-line pt-8 sm:mt-10">
+          {/* One column below sm, so each label sits over its value at a
+              readable width; three across from sm up. */}
+          <dl className="mt-8 grid grid-cols-1 gap-y-6 border-t border-line pt-8 sm:mt-10 sm:grid-cols-3 sm:gap-x-6 sm:gap-y-0">
             {meta.map((item) => (
               <div key={item.label}>
                 <dt className={LABEL_EYEBROW}>{item.label}</dt>
