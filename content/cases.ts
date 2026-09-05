@@ -967,7 +967,7 @@ export const cases: CaseStudy[] = [
       label: "The bet",
       statement:
         "Give every host a free booking website. Earn only when a booking happens.",
-      highlight: "Revenue comes from bookings, not signups.",
+      highlight: "Free to start. 4% per booking.",
       support: [
         "Guests were already messaging hosts directly. Hosts were sending them to an OTA to finish the booking, paying commission on a relationship they built themselves.",
         "A free branded booking site for every host, plus the dashboard to run it — calendar, reservations, properties, payouts. 4% per booking. Paid plans for hosts who outgrow free.",
@@ -977,11 +977,11 @@ export const cases: CaseStudy[] = [
         items: [
           {
             label: "Individual host",
-            line: "2–3 units. Already taking direct bookings.",
+            line: "1–3 units. Already taking direct bookings.",
           },
           {
             label: "Professional host",
-            line: "10–30 units. Upgrades for channels.",
+            line: "4–20 units. Upgrades for channels.",
           },
           { label: "Property manager", line: "20+ units. Full platform." },
         ],
