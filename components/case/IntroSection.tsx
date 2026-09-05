@@ -37,11 +37,11 @@ export default function IntroSection({
               ))}
             </div>
 
-            {/* No label beside it — it closes the section rather than continuing it. */}
+            {/* No label beside it — it closes the section rather than continuing
+                it. `text-reflection` is the shared closer style, defined in the
+                Tailwind config so other case sections can pick it up. */}
             {intro.closing ? (
-              <p className="mt-10 text-body text-[#3D3D3D] sm:mt-12">
-                {intro.closing}
-              </p>
+              <p className="mt-10 text-reflection sm:mt-12">{intro.closing}</p>
             ) : null}
           </div>
         </div>

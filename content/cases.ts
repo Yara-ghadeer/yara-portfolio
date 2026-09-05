@@ -1094,11 +1094,10 @@ export const cases: CaseStudy[] = [
       },
     ],
     outroSection: {
-      label: "After launch",
+      label: "What testing changed",
       body: [
         "I tested every flow against the acceptance criteria and tiered what came back — payment and booking data first, cosmetic last. Three guest emails got cut because they only repeated what the screen already said.",
         "One thing I got wrong: when a payment link expired, the booking was being cancelled outright and the dates released. A host could lose a real reservation because a guest was slow to pay. An expired link is a payment problem, not a booking decision — so the booking now moves to expired, and the dates stay held until the host decides.",
-        "The hardest decisions here weren't screens. They were rules — where the money sits, who carries the tax, what the guest sees before they commit, what happens when someone cancels.",
       ],
       closing:
         "Get those rules right and the screens almost design themselves.",

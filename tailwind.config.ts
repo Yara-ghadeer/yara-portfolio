@@ -75,6 +75,12 @@ const config: Config = {
           "clamp(0.9375rem,1.4583vw,1.3125rem)",
           { lineHeight: "1.45", letterSpacing: "-0.01em", fontWeight: "400" },
         ],
+        // Reflection closer — the one-line thought that ends a section. 1.3x
+        // bodysm, regular weight, body colour. Shared by every case page.
+        reflection: [
+          "clamp(1.21875rem,1.8958vw,1.70625rem)",
+          { lineHeight: "1.35", letterSpacing: "-0.01em", fontWeight: "400" },
+        ],
         // Footer line under the name. Stays inside 14-15px at every width.
         tagline: [
           "clamp(0.875rem,1.0417vw,0.9375rem)",
