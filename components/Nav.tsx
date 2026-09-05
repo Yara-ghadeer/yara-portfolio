@@ -9,8 +9,8 @@ function opensNewTab(href: string, external?: boolean) {
 
 /**
  * Minimal sticky nav. Quiet by design — 400 weight, muted until hovered.
- * On mobile only Work drops away; Resume and Contact stay, which is
- * the one that matters on a phone.
+ * On mobile only Work drops away; Resume and Contact are the two that
+ * matter on a phone, so they stay.
  */
 export default function Nav() {
   return (
