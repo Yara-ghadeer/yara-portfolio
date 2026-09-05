@@ -1728,7 +1728,7 @@ export const cases: CaseStudy[] = [
             width: 2880,
             height: 13130,
           },
-          caption: "Home page",
+          caption: "Home page — the service label cycles through all seven services",
         },
       },
       {
