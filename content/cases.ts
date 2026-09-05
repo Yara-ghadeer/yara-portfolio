@@ -1678,37 +1678,37 @@ export const cases: CaseStudy[] = [
         langs: [
           {
             image: {
-              src: "/cases/banzeeni/foundations/lang-en.svg",
+              src: "/cases/banzeeni/foundations/lang-en.png",
               alt: "Banzeeni — English",
-              width: 390,
-              height: 844,
+              width: 780,
+              height: 1688,
             },
             caption: "English",
           },
           {
             image: {
-              src: "/cases/banzeeni/foundations/lang-ar.svg",
+              src: "/cases/banzeeni/foundations/lang-ar.png",
               alt: "Banzeeni — Arabic, right to left",
-              width: 390,
-              height: 844,
+              width: 780,
+              height: 1688,
             },
             caption: "Arabic · RTL",
           },
           {
             image: {
-              src: "/cases/banzeeni/foundations/lang-ku.svg",
+              src: "/cases/banzeeni/foundations/lang-ku.png",
               alt: "Banzeeni — Kurdish",
-              width: 390,
-              height: 844,
+              width: 780,
+              height: 1688,
             },
             caption: "Kurdish",
           },
           {
             image: {
-              src: "/cases/banzeeni/foundations/lang-dark.svg",
+              src: "/cases/banzeeni/foundations/lang-dark.png",
               alt: "Banzeeni — dark mode",
-              width: 390,
-              height: 844,
+              width: 780,
+              height: 1688,
             },
             caption: "Dark mode",
           },

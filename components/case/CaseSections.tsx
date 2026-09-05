@@ -44,10 +44,19 @@ const CAPTION = "mt-4 text-micro text-subtle";
 /** Msool: content sits `mt-6 sm:mt-8` under its label; blocks `mt-10 sm:mt-12`. */
 const BLOCK = "mt-10 sm:mt-12";
 
-function Caption({ item, sizes }: { item: CaptionedImage; sizes?: string }) {
+function Caption({
+  item,
+  sizes,
+  imageClassName = "",
+}: {
+  item: CaptionedImage;
+  sizes?: string;
+  /** Extra classes on the image itself — a frame, for instance. */
+  imageClassName?: string;
+}) {
   return (
     <div>
-      <ImageSlot image={item.image} sizes={sizes} />
+      <ImageSlot image={item.image} sizes={sizes} className={imageClassName} />
       {item.caption ? <p className={CAPTION}>{item.caption}</p> : null}
     </div>
   );
@@ -436,6 +445,7 @@ export default function CaseSections({
                         <Caption
                           item={item}
                           sizes="(max-width: 1024px) 45vw, 22vw"
+                          imageClassName="border border-line"
                         />
                       </li>
                     ))}
