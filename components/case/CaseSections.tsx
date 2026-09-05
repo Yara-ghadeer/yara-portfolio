@@ -395,9 +395,9 @@ export default function CaseSections({
               <Reveal key={key}>
                 <section className={CARD}>
                   <Head heading={section.heading} body={section.body} />
-                  {/* One board per card, stacked. The label sits above the
-                      board inside the card; the board itself is white on the
-                      grey, framed by the same line the screens use. */}
+                  {/* One board per card, stacked: white on the grey, framed
+                      by the same line the screens use. No label of its own —
+                      each board carries its title in the artwork. */}
                   <div className={`flex flex-col gap-8 ${BLOCK}`}>
                     {[...section.pair, ...(section.wide ? [section.wide] : [])]
                       .filter((item) => item.image.src)
@@ -406,12 +406,7 @@ export default function CaseSections({
                           key={item.image.alt}
                           className="rounded-[24px] bg-[#F2F1F6] p-10"
                         >
-                          {item.caption ? (
-                            <figcaption className={META_DARK}>
-                              {item.caption}
-                            </figcaption>
-                          ) : null}
-                          <div className="mt-4 flex justify-center">
+                          <div className="flex justify-center">
                             <Image
                               src={item.image.src ?? ""}
                               alt={item.image.alt}

@@ -1595,17 +1595,17 @@ export const cases: CaseStudy[] = [
                 found:
                   "First-time users were unsure about fuel volume — litres vs full tank.",
                 changed:
-                  "Full tank became the default option, with litres as the alternative. [confirm]",
+                  "Full tank became the default option, with litres as the alternative.",
               },
               {
                 found: "The safety checklist felt like it slowed delivery.",
                 changed:
-                  "Checklist moved to once per shift instead of once per order. [confirm]",
+                  "Checklist moved to once per shift instead of once per order.",
               },
               {
                 found: "Confirmation page had an unclear price breakdown.",
                 changed:
-                  "Fuel price and delivery fee split into separate lines above the total. [confirm]",
+                  "Fuel price and delivery fee split into separate lines above the total.",
               },
             ],
           },
@@ -1616,17 +1616,17 @@ export const cases: CaseStudy[] = [
                 found:
                   "Switching vehicle categories wasn't clear — icons too subtle.",
                 changed:
-                  "Category selector rebuilt as labelled cards with the price on each. [confirm]",
+                  "Category selector rebuilt as labelled cards with the price on each.",
               },
               {
                 found: "No clear feedback when a promo code applied.",
                 changed:
-                  "Inline success state with the new total, plus a toast. [confirm]",
+                  "Inline success state with the new total, plus a toast.",
               },
               {
                 found: "Cancellation reasons weren't visible after a cancel.",
                 changed:
-                  "Reason shown on the order card and in the order history. [confirm]",
+                  "Reason shown on the order card and in the order history.",
               },
             ],
           },
@@ -1636,7 +1636,7 @@ export const cases: CaseStudy[] = [
               {
                 found: "Unclear whether cash payments earn points.",
                 changed:
-                  "“Earns points” label shown on every payment method, including cash. [confirm]",
+                  "“Earns points” label shown on every payment method, including cash.",
               },
             ],
           },
@@ -1654,7 +1654,6 @@ export const cases: CaseStudy[] = [
               width: 1200,
               height: 700,
             },
-            caption: "Type scale",
           },
           {
             image: {
@@ -1663,7 +1662,6 @@ export const cases: CaseStudy[] = [
               width: 1200,
               height: 599,
             },
-            caption: "Colour tokens",
           },
         ],
         wide: {
@@ -1673,7 +1671,6 @@ export const cases: CaseStudy[] = [
             width: 1200,
             height: 400,
           },
-          caption: "Icon set",
         },
         subheading: "Three languages, two modes",
         subbody:
