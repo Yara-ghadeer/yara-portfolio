@@ -1125,7 +1125,7 @@ export const cases: CaseStudy[] = [
       "Two apps and a website for on-demand fuel delivery in Iraq — both sides redesigned end to end, from research to a new design system to handoff.",
     // The full tagline runs to four lines on a card and pushes the row taller
     // than the others; this is the first clause of it, at card length.
-    cardLabel: "From two apps to one system in the field",
+    cardLabel: "From two apps to one system",
     meta: {
       role: "Senior Product Designer",
       timeline: "Feb 2023 – Feb 2025",
@@ -1136,9 +1136,9 @@ export const cases: CaseStudy[] = [
     // way the others do rather than showing one portrait screen on its own.
     hero: {
       src: "/cases/banzeeni/cover.png",
-      alt: "Banzeeni customer app — the home screen and the live pilot map, shown on two phones.",
-      width: 1200,
-      height: 922,
+      alt: "Banzeeni customer app and pilot app home screens, shown on two phones.",
+      width: 769,
+      height: 864,
     },
     heroLayout: "statement",
     labelStyle: "eyebrow",
