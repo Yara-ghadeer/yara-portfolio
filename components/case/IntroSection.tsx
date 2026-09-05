@@ -12,7 +12,9 @@ const CAPTION_PLAIN = "text-micro text-subtle";
 const LABEL = "text-eyebrow uppercase text-subtle";
 
 /** A narrow label column beside a wide body column; the label stacks on top below lg. */
-const ROW = "grid gap-2 lg:grid-cols-[72px_1fr] lg:gap-6";
+// 120px holds a three-word label like WHAT TESTING CHANGED to two lines at the
+// eyebrow size; the 24px gap to the body column is unchanged.
+const ROW = "grid gap-2 lg:grid-cols-[120px_1fr] lg:gap-6";
 
 /**
  * The case's opening block: a labelled column of body copy, then an optional
