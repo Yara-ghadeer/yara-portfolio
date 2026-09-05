@@ -949,7 +949,7 @@ export const cases: CaseStudy[] = [
       body: [
         "I joined Msool in March 2025 as Senior Product Designer. By May 2026 I was writing the requirements and making the product calls, and the title changed to Product Owner.",
         "Msool is a bilingual Arabic/English property management platform for short-term rental hosts in Saudi Arabia and the wider Gulf — calendars, bookings, guest messages, channels, teams.",
-        "Client feedback kept circling the same thing, so we studied the market — how hosts actually get their bookings, and what the alternatives were charging them. It lined up: hosts were paying commission on bookings they had already won. That became the freemium bet.",
+        "Client feedback kept circling the same thing — commission — so we studied the market — how hosts actually get their bookings, and what the alternatives were charging them. It lined up: hosts were paying commission on bookings they had already won. That became the freemium bet.",
         "This case follows that initiative, which I own end to end — from the first market study through launch and the work that followed.",
       ],
       scopeLabel: "Scope",
