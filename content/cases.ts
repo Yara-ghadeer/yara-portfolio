@@ -1719,13 +1719,16 @@ export const cases: CaseStudy[] = [
         heading: "Also shipped: the website",
         body: "The same system, on the web — Home, Services, About, Contact, FAQ.",
         wide: {
+          // A full-page capture, 13,130px tall. The card shows the top 600px
+          // of it and crops the rest, so the declared size matters only for
+          // the srcset; the box is capped in the renderer.
           image: {
-            src: "/cases/banzeeni/web/website.svg",
-            alt: "Banzeeni — website home and services pages",
-            width: 1600,
-            height: 1000,
+            src: "/cases/banzeeni/web/website-home.png",
+            alt: "Banzeeni — website home page",
+            width: 2880,
+            height: 13130,
           },
-          caption: "Home and Services pages",
+          caption: "Home page",
         },
       },
       {

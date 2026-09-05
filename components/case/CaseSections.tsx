@@ -449,12 +449,33 @@ export default function CaseSections({
               <Reveal key={key}>
                 <section className={CARD}>
                   <Head heading={section.heading} body={section.body} />
-                  <div className={BLOCK}>
-                    <Caption
-                      item={section.wide}
-                      sizes="(max-width: 1051px) 100vw, 891px"
-                    />
-                  </div>
+                  {/* Same card as the foundation boards. The screenshot is a
+                      full-page capture, so the white frame is capped at 600px
+                      and clips it: the top of the page shows, the rest is cut.
+                      overflow-hidden on the frame keeps the crop inside the
+                      12px radius. */}
+                  <figure className={`rounded-[24px] bg-[#F2F1F6] p-10 ${BLOCK}`}>
+                    <div className="flex justify-center">
+                      <div className="w-full max-h-[600px] overflow-hidden rounded-[12px] border border-line bg-white">
+                        {section.wide.image.src ? (
+                          <Image
+                            src={section.wide.image.src}
+                            alt={section.wide.image.alt}
+                            width={section.wide.image.width}
+                            height={section.wide.image.height}
+                            sizes="(max-width: 1051px) 100vw, 811px"
+                            unoptimized={section.wide.image.src.endsWith(".svg")}
+                            className="h-auto w-full"
+                          />
+                        ) : null}
+                      </div>
+                    </div>
+                    {section.wide.caption ? (
+                      <figcaption className={`mt-4 ${META_DARK}`}>
+                        {section.wide.caption}
+                      </figcaption>
+                    ) : null}
+                  </figure>
                 </section>
               </Reveal>
             );
