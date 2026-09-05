@@ -1038,7 +1038,7 @@ export const cases: CaseStudy[] = [
       },
       {
         title: "A page for the bio, not the browser",
-        body: "Hosts don't send links to websites. They send links from social profiles. So onboarding also produces a landing page: identity, tagline, contacts, and their properties as cards. A guest taps through from there to the full booking site. It's the first thing a host shares and the first thing a guest sees.",
+        body: "Hosts don't send links to websites. They send links from social profiles. So onboarding also produces a landing page: identity, tagline, contacts, and their properties as cards. It's the first thing a host shares and the first thing a guest sees.",
         highlight: "Their audience becomes the channel.",
         images: [
           {
@@ -1068,7 +1068,7 @@ export const cases: CaseStudy[] = [
       },
       {
         title: "Verification that gates bookings, not signups",
-        body: "Permits are a regulatory requirement, and the rules change by market. Verification stays optional during setup, so nothing blocks a host from finishing. But a property can't publish or take a booking until its permit clears — checked live against the regulator's API, with four states surfaced across the dashboard.",
+        body: "Permits are a regulatory requirement. Verification stays optional during setup, so nothing blocks a host from finishing. But a property can't publish or take a booking until its permit clears — checked live against the regulator's API, with four states surfaced across the dashboard.",
         highlight: "Optional to start. Required to earn.",
         images: [
           {
