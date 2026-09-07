@@ -106,13 +106,8 @@ function EvidenceCard({
 }) {
   const body = (
     <>
-      <p className={`flex items-center justify-between gap-4 ${META_DARK}`}>
-        <span>{evidence.label}</span>
-        {evidence.href ? (
-          <span className="text-white">
-            <ExternalLinkIcon />
-          </span>
-        ) : null}
+      <p className={`${META_DARK} ${evidence.href ? "pr-16" : ""}`}>
+        {evidence.label}
       </p>
       <p className={`mt-4 ${BODY}`}>{evidence.quote}</p>
       {evidence.source ? (
@@ -120,16 +115,25 @@ function EvidenceCard({
       ) : null}
     </>
   );
-  const surface = "mt-10 block rounded-[24px] bg-white/[0.08] p-8";
+  const surface = "relative mt-10 block rounded-[24px] bg-white/[0.08] p-8";
   return evidence.href ? (
+    // The whole card is the link; the circle is the visible affordance, a
+    // 44px tap target inset from the corner, darkening when the card is
+    // hovered or focused.
     <a
       href={evidence.href}
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`${evidence.label} — open the listing, opens in a new tab`}
-      className={`${surface} transition-colors hover:bg-white/[0.12] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-white`}
+      className={`group ${surface} focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-white`}
     >
       {body}
+      <span
+        aria-hidden="true"
+        className="absolute right-6 top-6 flex h-11 w-11 items-center justify-center rounded-full bg-white text-[color:var(--bz-purple)] transition-colors group-hover:bg-[#E9E4EA] group-focus-visible:bg-[#E9E4EA]"
+      >
+        <ExternalLinkIcon />
+      </span>
     </a>
   ) : (
     <div className={surface}>{body}</div>
