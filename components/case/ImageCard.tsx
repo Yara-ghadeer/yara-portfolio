@@ -10,9 +10,11 @@ export const CARD =
 export const CARD_WIDE =
   "flex w-full flex-col rounded-[12px] bg-[#F4F4F6] p-4 text-left sm:p-5";
 
-/** A landscape board at 90% of the card's width, centred. */
+/** A landscape board at 90% of the card's outer width, centred. The wrapper
+ *  is the padded inner box, so 90% of the card is 90% of this plus 1.8× the
+ *  padding on each breakpoint (p-4 below sm, p-5 from sm). */
 export const IMAGE_AREA_WIDE =
-  "flex justify-center [&_img]:h-auto [&_img]:w-[90%] [&_img]:rounded-[12px]";
+  "flex justify-center [&_img]:h-auto [&_img]:w-[calc(90%+1.8rem)] [&_img]:rounded-[12px] sm:[&_img]:w-[calc(90%+2.25rem)]";
 
 /** The screen's area inside the card, above the hint. */
 export const IMAGE_AREA =
