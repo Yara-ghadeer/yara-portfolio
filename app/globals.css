@@ -188,8 +188,9 @@
 
 @layer base {
   :root {
-    /* Placeholder until the Banzeeni design-system hex lands. */
-    --bz-teal: #1FB8A6;
+    /* Banzeeni brand colours. */
+    --bz-teal: #1CB09C;
+    --bz-purple: #500A5C;
   }
 }
 

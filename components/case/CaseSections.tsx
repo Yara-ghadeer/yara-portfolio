@@ -12,11 +12,11 @@ import ScreenTile from "./ScreenTile";
 import ServiceRail from "./banzeeni/ServiceRail";
 
 /** Banzeeni purple — the two dark bands and the persona initial. */
-const PURPLE = "#4A1D6B";
+const PURPLE = "var(--bz-purple)";
 
 /**
  * Every text class below is lifted from the Msool sections so the two cases
- * share one type scale. The only Banzeeni-specific colour is --bz-teal, and it
+ * share one type scale. The Banzeeni-specific colours are --bz-teal and --bz-purple, and it
  * is used in exactly two places: step numbers and persona role tags.
  */
 const ACCENT = "text-[color:var(--bz-teal)]";
@@ -370,7 +370,9 @@ export default function CaseSections({
                     {section.columns.map((column) => (
                       <div key={column.title}>
                         <h3 className="text-bodysm font-bold">
-                          <HighlightChip>{column.title}</HighlightChip>
+                          <HighlightChip bgClassName="bg-[color:var(--bz-purple)]">
+                            {column.title}
+                          </HighlightChip>
                         </h3>
                         <p className={`mt-3 ${BODY}`}>{column.body}</p>
                       </div>
