@@ -406,14 +406,18 @@ export default function CaseSections({
                   </ul>
 
                   {section.note ? (
-                    <div className="mt-12 grid grid-cols-1 gap-8 sm:mt-16 lg:grid-cols-2 lg:items-center lg:gap-12">
+                    // A ruled-off sub-point under the role grid: text and a
+                    // narrower tile, both starting at the top of the row.
+                    <div className="mt-14 grid grid-cols-1 gap-8 border-t border-line pt-10 sm:mt-20 sm:pt-12 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start lg:gap-12">
                       <div>
                         <p className={EYEBROW}>{section.note.title}</p>
                         <p className={`mt-4 ${BODY}`}>{section.note.body}</p>
                       </div>
                       <ScreenTile
                         image={section.note.image}
-                        sizes="(max-width: 1024px) 100vw, 480px"
+                        sizes="(max-width: 1024px) 100vw, 320px"
+                        fill={95}
+                        padClassName="p-2"
                       />
                     </div>
                   ) : null}
