@@ -3,6 +3,7 @@ import ExternalLinkIcon from "./ExternalLinkIcon";
 import ImageSlot from "./ImageSlot";
 import ScreenMarquee from "./banzeeni/ScreenMarquee";
 import type { CaseStudy } from "@/content/cases";
+import { SECTION_PAD, SECTION_PAD_X } from "./SectionCard";
 
 /** The default hero keeps its original one-off, so the other four are untouched. */
 const LABEL = "text-[13px] font-normal uppercase tracking-[0.08em] text-subtle";
@@ -40,7 +41,7 @@ export default function CaseHero({ study }: { study: CaseStudy }) {
       "flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white text-ink shadow-[0_2px_10px_rgba(0,0,0,0.08)]";
     /** The default hero's white card, matched exactly. */
     const CARD_SURFACE =
-      "rounded-card bg-white px-6 pb-12 pt-12 text-ink sm:px-12 sm:pb-16 sm:pt-16";
+      `rounded-card bg-white text-ink ${SECTION_PAD}`;
     /**
      * The same card, clipping its overflow so the row of screens can run edge
      * to edge and be trimmed by the card's own radius.
@@ -142,7 +143,8 @@ export default function CaseHero({ study }: { study: CaseStudy }) {
         without a baked shadow keep the standard py-12 / sm:py-16.
       */}
       <section
-        className={`rounded-card bg-white px-6 pt-12 sm:px-12 sm:pt-16 ${
+        // Sides from the shared token; top only, the image runs flush below.
+        className={`rounded-card bg-white pt-12 sm:pt-16 ${SECTION_PAD_X} ${
           study.hero.framed ? "pb-10 sm:pb-10" : "pb-12 sm:pb-16"
         }`}
       >

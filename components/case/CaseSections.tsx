@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Reveal from "../Reveal";
+import { SECTION_PAD } from "./SectionCard";
 import ImageSlot from "./ImageSlot";
 import ImageCard, { ExpandHint } from "./ImageCard";
 import ZoomableImage from "./ZoomableImage";
@@ -23,8 +24,8 @@ const PURPLE = "var(--bz-purple)";
 const ACCENT = "text-[color:var(--bz-teal)]";
 
 /** SectionCard's surface and padding, matched exactly. */
-const CARD = "rounded-card bg-white px-6 py-12 text-ink sm:px-12 sm:py-16";
-const DARK = "rounded-card px-6 py-12 text-white sm:px-12 sm:py-16";
+const CARD = `rounded-card bg-white text-ink ${SECTION_PAD}`;
+const DARK = `rounded-card text-white ${SECTION_PAD}`;
 
 /** Msool: `mt-3 text-name font-bold` on approach step titles. */
 const H4 = "text-name font-bold";

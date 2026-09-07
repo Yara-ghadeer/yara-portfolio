@@ -1,5 +1,14 @@
 import Reveal from "../Reveal";
 
+/**
+ * Section card padding, shared by every case page. One value for all cards,
+ * white and dark alike, so text starts on the same left edge in every section.
+ * 24px sides / 48px vertical below sm; 48px sides / 64px vertical from sm.
+ */
+export const SECTION_PAD_X = "px-6 sm:px-12";
+export const SECTION_PAD_Y = "py-12 sm:py-16";
+export const SECTION_PAD = `${SECTION_PAD_X} ${SECTION_PAD_Y}`;
+
 type Props = {
   label: string;
   tone?: "white" | "dark";
@@ -27,7 +36,7 @@ export default function SectionCard({
   return (
     <Reveal>
       <section
-        className={`rounded-card px-6 py-12 sm:px-12 sm:py-16 ${surface} ${className}`}
+        className={`rounded-card ${SECTION_PAD} ${surface} ${className}`}
       >
         <p
           className={`${

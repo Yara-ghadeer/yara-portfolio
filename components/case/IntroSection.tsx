@@ -3,6 +3,7 @@ import ImageSlot from "./ImageSlot";
 import ImageCard from "./ImageCard";
 import MarkedText from "./banzeeni/MarkedText";
 import type { IntroSection as IntroSectionContent } from "@/content/cases";
+import { SECTION_PAD } from "./SectionCard";
 
 /** Caption under a block. */
 const CAPTION = "mt-4 text-micro text-subtle";
@@ -28,7 +29,7 @@ export default function IntroSection({
 }) {
   return (
     <Reveal>
-      <section className="rounded-card bg-white px-6 py-12 text-ink sm:px-12 sm:py-16">
+      <section className={`rounded-card bg-white text-ink ${SECTION_PAD}`}>
         <div className={ROW}>
           <p className={LABEL}>{intro.label}</p>
           <div>
