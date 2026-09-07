@@ -216,7 +216,11 @@ export type CaseSection =
       kind: "blueprint";
       heading: string;
       body?: string;
+      /** One line between the intro and the board. */
+      lead?: string;
       wide: CaptionedImage;
+      /** Eyebrow above the principle columns. */
+      columnsLabel?: string;
       columns: { title: string; body: string }[];
     }
   | {
@@ -1554,6 +1558,7 @@ export const cases: CaseStudy[] = [
         kind: "blueprint",
         heading: "How the service works",
         body: "The screens are the front stage. Behind them, a service blueprint maps what the customer sees against what has to happen in the operation for a delivery to arrive.",
+        lead: "Four bands: what the customer does, what they touch, what the app shows, and what the system does behind it.",
         wide: {
           image: {
             src: "/cases/banzeeni/blueprint/fuel-delivery-blueprint.svg",
@@ -1563,6 +1568,7 @@ export const cases: CaseStudy[] = [
           },
           caption: "Service blueprint — fuel delivery",
         },
+        columnsLabel: "The rules behind the flow",
         columns: [
           {
             title: "Nearest certified pilot",

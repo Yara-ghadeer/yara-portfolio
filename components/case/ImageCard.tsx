@@ -6,6 +6,14 @@ import type { CaseImage } from "@/content/cases";
 export const CARD =
   "flex aspect-[4/3] w-full flex-col rounded-[12px] bg-[#F4F4F6] p-4 text-left sm:p-5";
 
+/** The wide card: same grey box, height set by the artwork. */
+export const CARD_WIDE =
+  "flex w-full flex-col rounded-[12px] bg-[#F4F4F6] p-4 text-left sm:p-5";
+
+/** A landscape board at 90% of the card's width, centred. */
+export const IMAGE_AREA_WIDE =
+  "flex justify-center [&_img]:h-auto [&_img]:w-[90%] [&_img]:rounded-[12px]";
+
 /** The screen's area inside the card, above the hint. */
 export const IMAGE_AREA =
   "flex min-h-0 flex-1 items-center justify-center [&_img]:h-auto [&_img]:max-h-full [&_img]:w-auto [&_img]:max-w-full [&_img]:rounded-[12px] [&_img]:object-contain";
@@ -45,17 +53,23 @@ export function ExpandIcon() {
 export default function ImageCard({
   image,
   sizes,
+  variant = "screen",
 }: {
   image: CaseImage & { src: string };
   sizes: string;
+  /** `screen` is the 4:3 box; `wide` follows the image's own aspect, with the
+   *  artwork at 90% of the card's width — for landscape boards. */
+  variant?: "screen" | "wide";
 }) {
+  const wide = variant === "wide";
   return (
     <ZoomableImage
       image={image}
       sizes={sizes}
+      unoptimized={image.src.endsWith(".svg")}
       overlayClassName="bg-ink/80"
-      className={CARD}
-      imageWrapperClassName={IMAGE_AREA}
+      className={wide ? CARD_WIDE : CARD}
+      imageWrapperClassName={wide ? IMAGE_AREA_WIDE : IMAGE_AREA}
       after={
         // The trigger already announces "open full size" to screen readers,
         // so this is decoration for sighted users.

@@ -2,6 +2,7 @@ import Image from "next/image";
 import Reveal from "../Reveal";
 import ImageSlot from "./ImageSlot";
 import ImageCard from "./ImageCard";
+import { HighlightChip } from "./Highlight";
 import StaggerReveal from "./StaggerReveal";
 import type { CaseSection, CaptionedImage } from "@/content/cases";
 import MarkedText from "./banzeeni/MarkedText";
@@ -341,18 +342,36 @@ export default function CaseSections({
               <Reveal key={key}>
                 <section className={CARD}>
                   <Head heading={section.heading} body={section.body} />
+                  {section.lead ? (
+                    <p className={`mt-4 max-w-[720px] ${BODY}`}>{section.lead}</p>
+                  ) : null}
                   <div className={BLOCK}>
-                    <Caption
-                      item={section.wide}
-                      sizes="(max-width: 1051px) 100vw, 891px"
-                    />
+                    {section.wide.image.src ? (
+                      <ImageCard
+                        image={{ ...section.wide.image, src: section.wide.image.src }}
+                        sizes="(max-width: 1051px) 90vw, 800px"
+                        variant="wide"
+                      />
+                    ) : (
+                      <ImageSlot image={section.wide.image} />
+                    )}
+                    {section.wide.caption ? (
+                      <p className={CAPTION}>{section.wide.caption}</p>
+                    ) : null}
                   </div>
+                  {section.columnsLabel ? (
+                    <p className={`${EYEBROW} ${BLOCK}`}>{section.columnsLabel}</p>
+                  ) : null}
                   <div
-                    className={`grid gap-8 sm:grid-cols-3 sm:gap-10 ${BLOCK}`}
+                    className={`grid gap-8 sm:grid-cols-3 sm:gap-10 ${
+                      section.columnsLabel ? "mt-6 sm:mt-8" : BLOCK
+                    }`}
                   >
                     {section.columns.map((column) => (
                       <div key={column.title}>
-                        <h3 className={H4}>{column.title}</h3>
+                        <h3 className="text-bodysm font-bold">
+                          <HighlightChip>{column.title}</HighlightChip>
+                        </h3>
                         <p className={`mt-3 ${BODY}`}>{column.body}</p>
                       </div>
                     ))}
