@@ -132,12 +132,11 @@ export type SegmentGroup = {
 export type CaptionedImage = { image: CaseImage; caption?: string };
 
 /** A customer card: the quote leads; one micro line names the person and
- *  their role, a second gives what they want. */
+ *  their role. */
 export type PersonaCard = {
   quote: string;
   name: string;
   role: string;
-  description: string;
 };
 
 /** The driver-side persona, given its own block below the customer cards. */
@@ -1269,21 +1268,16 @@ export const cases: CaseStudy[] = [
               "Refuelling eats my morning, and ride prices jump when I need one.",
             name: "Omar, 34",
             role: "Office worker",
-            description:
-              "Wants weekly doorstep fuel and a ride he can trust on the price.",
           },
           {
             quote: "I won't go to a station alone at night.",
             name: "Salma, 28",
             role: "Freelancer",
-            description: "Wants safe, late-night refuelling she can track live.",
           },
           {
             quote: "I can't leave the route to fill up between runs.",
             name: "Youssef, 40",
             role: "Delivery worker",
-            description:
-              "Wants fuel on the go and rides without switching apps.",
           },
         ],
         spotlight: {

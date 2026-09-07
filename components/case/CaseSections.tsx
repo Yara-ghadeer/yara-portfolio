@@ -95,24 +95,28 @@ export default function CaseSections({
                     <p className={LEAD}>{section.intro}</p>
                   ) : null}
 
-                  {/* Customers: the quote leads; the person is one micro line,
-                      what they want another. */}
+                  {/* Customers: the quote leads, one micro line names the
+                      person. The cards stretch to the row and the line is
+                      pushed to the foot, so the three attributions align. */}
                   <StaggerReveal
                     className={`grid gap-5 sm:gap-6 lg:grid-cols-3 ${BLOCK}`}
                   >
                     {section.cards.map((card) => (
-                      <div key={card.name} className={CARD_LIGHT}>
+                      <div
+                        key={card.name}
+                        className={`${CARD_LIGHT} flex flex-col`}
+                      >
                         <h3 className={QUOTE}>{card.quote}</h3>
-                        <p className={`mt-6 ${META}`}>
+                        <p className={`mt-auto pt-6 ${META}`}>
                           {card.name} · {card.role}
                         </p>
-                        <p className={`mt-1 ${META}`}>{card.description}</p>
                       </div>
                     ))}
                   </StaggerReveal>
 
+                  {/* Same padding as the customer cards above. */}
                   {section.spotlight ? (
-                    <div className="mt-12 rounded-[24px] bg-canvas px-6 py-12 sm:mt-16 sm:px-12 sm:py-16">
+                    <div className={`mt-12 sm:mt-16 ${CARD_LIGHT}`}>
                       <div>
                         <p className={EYEBROW}>{section.spotlight.eyebrow}</p>
                         <h3 className={`mt-4 ${QUOTE}`}>
