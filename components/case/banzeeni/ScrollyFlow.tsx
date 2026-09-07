@@ -102,7 +102,7 @@ export default function ScrollyFlow({
                     width={step.image.width}
                     height={step.image.height}
                     sizes="300px"
-                    className="absolute inset-4 m-auto h-[70vh] w-auto rounded-[24px] border border-line object-contain"
+                    className="absolute inset-4 m-auto h-[70vh] w-auto rounded-screen border border-line object-contain"
                     style={{ opacity: i === active ? 1 : 0 }}
                   />
                 ) : null,
@@ -159,7 +159,7 @@ export default function ScrollyFlow({
                     width={step.image.width}
                     height={step.image.height}
                     sizes="300px"
-                    className="mx-auto mt-5 h-auto w-[78%] rounded-[24px] border border-line lg:hidden"
+                    className="mx-auto mt-5 h-auto w-[78%] rounded-screen border border-line lg:hidden"
                   />
                 ) : null}
               </li>

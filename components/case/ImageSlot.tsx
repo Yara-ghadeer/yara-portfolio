@@ -75,7 +75,7 @@ export default function ImageSlot({
       // The optimiser rejects SVG unless dangerouslyAllowSVG is set, and a
       // vector needs no optimising — serve placeholders as-is.
       unoptimized={unoptimized || image.src.endsWith(".svg")}
-      className={`h-auto w-full ${image.framed ? "" : "rounded-[24px]"} ${className}`}
+      className={`h-auto w-full ${image.framed ? "" : "rounded-screen"} ${className}`}
     />
   );
 }

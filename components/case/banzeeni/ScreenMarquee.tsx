@@ -39,7 +39,7 @@ export default function ScreenMarquee({ screens }: { screens: CaseImage[] }) {
             width={screen.width}
             height={screen.height}
             sizes="(max-width: 640px) 200px, 260px"
-            className="h-[420px] w-auto rounded-[24px] border border-line object-contain sm:h-[560px]"
+            className="h-[420px] w-auto rounded-screen border border-line object-contain sm:h-[560px]"
           />
         </li>
       ))}

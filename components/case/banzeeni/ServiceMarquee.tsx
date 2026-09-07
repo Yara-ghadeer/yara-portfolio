@@ -40,7 +40,7 @@ export default function ServiceMarquee({ items }: { items: ServiceItem[] }) {
                 height={item.image.height}
                 sizes="(max-width: 640px) 170px, 210px"
                 // 85% of the hero marquee's 420 / 560.
-                className="h-[357px] w-auto rounded-[24px] border border-line object-contain sm:h-[476px]"
+                className="h-[357px] w-auto rounded-screen border border-line object-contain sm:h-[476px]"
               />
             ) : null}
           </div>

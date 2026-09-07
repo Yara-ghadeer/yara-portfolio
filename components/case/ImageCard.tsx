@@ -18,7 +18,7 @@ export const IMAGE_AREA_WIDE =
 
 /** The screen's area inside the card, above the hint. */
 export const IMAGE_AREA =
-  "flex min-h-0 flex-1 items-center justify-center [&_img]:h-auto [&_img]:max-h-[95%] [&_img]:w-auto [&_img]:max-w-full [&_img]:rounded-[24px] [&_img]:object-contain";
+  "flex min-h-0 flex-1 items-center justify-center [&_img]:h-auto [&_img]:max-h-[95%] [&_img]:w-auto [&_img]:max-w-full [&_img]:rounded-screen [&_img]:object-contain";
 
 /** Arrows-out, drawn to match the 13px label beside it. */
 export function ExpandIcon() {

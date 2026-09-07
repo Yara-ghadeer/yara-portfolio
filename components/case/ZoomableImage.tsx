@@ -121,7 +121,7 @@ export default function ZoomableImage({
           imageWrapperClassName
             ? `group cursor-pointer ${className}`
             : `group block w-full cursor-pointer ${
-                image.framed ? "" : "overflow-hidden rounded-[24px]"
+                image.framed ? "" : "overflow-hidden rounded-screen"
               } ${className}`
         }
       >

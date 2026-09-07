@@ -41,7 +41,7 @@ export default function ScreenTile({
       className={`flex w-full flex-col rounded-[20px] text-left ${padClassName} ${bgClassName}`}
       imageWrapperClassName={`relative block aspect-[4/5] w-full [&_img]:absolute [&_img]:inset-0 [&_img]:m-auto ${
         fill === 95 ? "[&_img]:h-[95%]" : "[&_img]:h-[90%]"
-      } [&_img]:w-auto [&_img]:rounded-[24px] [&_img]:border [&_img]:border-line [&_img]:object-contain`}
+      } [&_img]:w-auto [&_img]:rounded-screen [&_img]:border [&_img]:border-line [&_img]:object-contain`}
       after={<ExpandHint />}
     />
   );
