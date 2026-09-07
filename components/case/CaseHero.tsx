@@ -1,4 +1,5 @@
 import Reveal from "../Reveal";
+import ExternalLinkIcon from "./ExternalLinkIcon";
 import ImageSlot from "./ImageSlot";
 import ScreenMarquee from "./banzeeni/ScreenMarquee";
 import type { CaseStudy } from "@/content/cases";
@@ -46,23 +47,7 @@ export default function CaseHero({ study }: { study: CaseStudy }) {
      */
     const CARD_SURFACE_MARQUEE = `overflow-hidden ${CARD_SURFACE}`;
     const hasMarquee = Boolean(study.heroScreens?.length);
-    const linkIcon = (
-      <svg
-        width="18"
-        height="18"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.75"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden="true"
-      >
-        <path d="M14 4h6v6" />
-        <path d="M20 4l-8.5 8.5" />
-        <path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4" />
-      </svg>
-    );
+    const linkIcon = <ExternalLinkIcon />;
 
     return (
       <Reveal>

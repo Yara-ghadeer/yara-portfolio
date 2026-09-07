@@ -3,6 +3,7 @@ import Reveal from "../Reveal";
 import ImageSlot from "./ImageSlot";
 import ImageCard, { ExpandHint } from "./ImageCard";
 import ZoomableImage from "./ZoomableImage";
+import ExternalLinkIcon from "./ExternalLinkIcon";
 import StaggerReveal from "./StaggerReveal";
 import type { CaseSection, CaptionedImage } from "@/content/cases";
 import MarkedText from "./banzeeni/MarkedText";
@@ -95,6 +96,43 @@ function Board({ item, sizes }: { item: CaptionedImage; sizes: string }) {
         <figcaption className={CAPTION}>{item.caption}</figcaption>
       ) : null}
     </figure>
+  );
+}
+
+function EvidenceCard({
+  evidence,
+}: {
+  evidence: { label: string; quote: string; source?: string; href?: string };
+}) {
+  const body = (
+    <>
+      <p className={`flex items-center justify-between gap-4 ${META_DARK}`}>
+        <span>{evidence.label}</span>
+        {evidence.href ? (
+          <span className="text-white">
+            <ExternalLinkIcon />
+          </span>
+        ) : null}
+      </p>
+      <p className={`mt-4 ${BODY}`}>{evidence.quote}</p>
+      {evidence.source ? (
+        <p className={`mt-4 ${META_DARK}`}>{evidence.source}</p>
+      ) : null}
+    </>
+  );
+  const surface = "mt-10 block rounded-[24px] bg-white/[0.08] p-8";
+  return evidence.href ? (
+    <a
+      href={evidence.href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`${evidence.label} — open the listing, opens in a new tab`}
+      className={`${surface} transition-colors hover:bg-white/[0.12] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-white`}
+    >
+      {body}
+    </a>
+  ) : (
+    <div className={surface}>{body}</div>
   );
 }
 
@@ -590,15 +628,9 @@ export default function CaseSections({
                   ) : null}
 
                   {section.evidence ? (
-                    <div className="mt-10 rounded-[24px] bg-white/[0.08] p-8">
-                      <p className={META_DARK}>{section.evidence.label}</p>
-                      <p className={`mt-4 ${BODY}`}>{section.evidence.quote}</p>
-                      {section.evidence.source ? (
-                        <p className={`mt-4 ${META_DARK}`}>
-                          {section.evidence.source}
-                        </p>
-                      ) : null}
-                    </div>
+                    // The card is the link when it has one: whole surface
+                    // clickable, the external mark shown on the label row.
+                    <EvidenceCard evidence={section.evidence} />
                   ) : null}
 
                   {section.closing ? (

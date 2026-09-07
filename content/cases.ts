@@ -258,7 +258,13 @@ export type CaseSection =
       body?: string;
       mark?: string;
       /** A quoted scrap of proof under the stats — a store listing, a review. */
-      evidence?: { label: string; quote: string; source?: string };
+      evidence?: {
+        label: string;
+        quote: string;
+        source?: string;
+        /** Makes the card a link, opened in a new tab. */
+        href?: string;
+      };
       stats: { value: string; label: string }[];
       /** Micro line under the stats — provenance, period. */
       statsNote?: string;
@@ -1755,6 +1761,7 @@ export const cases: CaseStudy[] = [
         heading: "Outcome",
         body: "Both apps and the website were redesigned end to end on one design system and one flow pattern, then handed off for build. The rebuilt app went live on the App Store and Google Play in July 2026, with the launch expanding service to Duhok. The targets we designed toward were fuel delivery within 25 minutes and order completion above 90%.",
         evidence: {
+          href: "https://play.google.com/store/search?q=Banzeeni&c=apps",
           label: "Google Play · 27 Jul 2026",
           quote:
             "A fresh start: new design, new features — we've rebuilt our app from the ground up.",
@@ -1762,15 +1769,15 @@ export const cases: CaseStudy[] = [
         },
         stats: [
           {
-            value: "1K+",
-            label: "customers",
+            value: "10K+",
+            label: "downloads on Google Play",
           },
           {
             value: "200K+",
             label: "services delivered",
           },
         ],
-        statsNote: "Cumulative since launch, as reported by Banzeeni.",
+        statsNote: "Google Play, July 2026. Services delivered reported by Banzeeni.",
         closing:
           "One rule, seven services, two apps. The system was the deliverable — the screens were just where it showed.",
       },
