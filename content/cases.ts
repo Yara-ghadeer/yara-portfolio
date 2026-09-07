@@ -260,9 +260,10 @@ export type CaseSection =
       /** A quoted scrap of proof under the stats — a store listing, a review. */
       evidence?: { label: string; quote: string; source?: string };
       stats: { value: string; label: string }[];
-      extraStats?: { value: string; label: string }[];
-      noteHeading?: string;
-      note?: string;
+      /** Micro line under the stats — provenance, period. */
+      statsNote?: string;
+      /** Reflection closer at the foot of the band. */
+      closing?: string;
     };
 
 export type CaseStudy = {
@@ -1752,32 +1753,14 @@ export const cases: CaseStudy[] = [
       {
         kind: "outcome",
         heading: "Outcome",
-        body: "Both apps and the website were redesigned end to end on one design system and one flow pattern, then handed off for build. The rebuilt app went live on the App Store and Google Play in July 2026, with the launch expanding service to Duhok.",
-        stats: [
-          {
-            value: "2",
-            label: "apps redesigned end to end",
-          },
-          {
-            value: "7",
-            label: "services on one flow pattern",
-          },
-          {
-            value: "3",
-            label: "driver roles in one app",
-          },
-          {
-            value: "3",
-            label: "languages, LTR and RTL",
-          },
-        ],
+        body: "Both apps and the website were redesigned end to end on one design system and one flow pattern, then handed off for build. The rebuilt app went live on the App Store and Google Play in July 2026, with the launch expanding service to Duhok. The targets we designed toward were fuel delivery within 25 minutes and order completion above 90%.",
         evidence: {
           label: "Google Play · 27 Jul 2026",
           quote:
             "A fresh start: new design, new features — we've rebuilt our app from the ground up.",
           source: "From the store listing",
         },
-        extraStats: [
+        stats: [
           {
             value: "1K+",
             label: "customers",
@@ -1787,8 +1770,9 @@ export const cases: CaseStudy[] = [
             label: "services delivered",
           },
         ],
-        noteHeading: "What we designed toward",
-        note: "Targets set for year one, not results: fuel delivery within 25 minutes, ride booking within 6 minutes, order completion above 90%, half of users returning within 30 days.",
+        statsNote: "Cumulative since launch, as reported by Banzeeni.",
+        closing:
+          "One rule, seven services, two apps. The system was the deliverable — the screens were just where it showed.",
       },
     ],
     // The default skeleton is unused for this case; `sections` carries it.

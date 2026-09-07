@@ -585,17 +585,20 @@ export default function CaseSections({
                   ) : null}
                   <StaggerReveal
                     as="dl"
-                    className={`grid gap-8 sm:grid-cols-4 sm:gap-10 ${BLOCK}`}
+                    className={`grid gap-8 sm:grid-cols-2 sm:gap-10 ${BLOCK}`}
                   >
                     {section.stats.map((stat) => (
                       // Reversed so the figure reads first while the markup
                       // keeps term-then-definition order.
                       <div key={stat.label} className="flex flex-col-reverse">
                         <dt className={`mt-3 ${META_DARK}`}>{stat.label}</dt>
-                        <dd className="text-stat">{stat.value}</dd>
+                        <dd className="text-stat text-white">{stat.value}</dd>
                       </div>
                     ))}
                   </StaggerReveal>
+                  {section.statsNote ? (
+                    <p className="mt-4 text-micro text-white/60">{section.statsNote}</p>
+                  ) : null}
 
                   {section.evidence ? (
                     <div className="mt-10 rounded-[24px] bg-white/[0.08] p-8">
@@ -609,26 +612,10 @@ export default function CaseSections({
                     </div>
                   ) : null}
 
-                  {section.extraStats?.length ? (
-                    <dl className="mt-10 grid gap-8 border-t border-white/15 pt-10 sm:grid-cols-2 sm:gap-10">
-                      {section.extraStats.map((stat) => (
-                        <div key={stat.label} className="flex flex-col-reverse">
-                          <dt className={`mt-3 ${META_DARK}`}>{stat.label}</dt>
-                          <dd className="text-stat">{stat.value}</dd>
-                        </div>
-                      ))}
-                    </dl>
-                  ) : null}
-
-                  {section.note ? (
-                    <div className="mt-12 sm:mt-16">
-                      {section.noteHeading ? (
-                        <p className="text-eyebrow uppercase text-muted">{section.noteHeading}</p>
-                      ) : null}
-                      <p className={`mt-4 max-w-[720px] ${BODY}`}>
-                        {section.note}
-                      </p>
-                    </div>
+                  {section.closing ? (
+                    <p className="mt-10 text-reflection text-white sm:mt-12">
+                      {section.closing}
+                    </p>
                   ) : null}
                 </section>
               </Reveal>
