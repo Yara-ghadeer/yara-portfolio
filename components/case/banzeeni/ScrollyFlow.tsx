@@ -7,27 +7,16 @@ import type { FlowStep } from "@/content/cases";
 const ACCENT = "text-[color:var(--bz-teal)]";
 
 /**
- * Screens are capped by height and take their width from their own ratio.
- *
- * With width and height both auto, max-width and max-height resolve through the
- * ratio-preserving path, so nothing squashes — but only while neither axis has
- * been given a size elsewhere. That is the trap here: a flex parent stretches
- * its items on the cross axis, which for a column is the width, and `w-auto`
- * then never applies. Both uses below sit out of that stretch.
- */
-const SCREEN =
-  "h-auto max-h-[70vh] w-auto max-w-full rounded-[24px] border border-line";
-
-/**
  * Grid placement per step, written out in full so Tailwind can see the class
- * names — steps 01–03 down the left column, 04–06 down the right.
+ * names — odd steps down the left column, even steps down the right, so the
+ * copy alternates sides of the phone as the reader scrolls.
  */
 const PLACEMENT = [
   "lg:col-start-1 lg:row-start-1",
-  "lg:col-start-1 lg:row-start-2",
+  "lg:col-start-3 lg:row-start-2",
   "lg:col-start-1 lg:row-start-3",
   "lg:col-start-3 lg:row-start-4",
-  "lg:col-start-3 lg:row-start-5",
+  "lg:col-start-1 lg:row-start-5",
   "lg:col-start-3 lg:row-start-6",
 ];
 
@@ -73,12 +62,12 @@ export default function ScrollyFlow({
 
   return (
     <>
-      <h3 className="text-subtitle">{heading}</h3>
+      <h2 className="text-title">{heading}</h2>
 
       <div className="mt-10 lg:mt-12 lg:grid lg:grid-cols-[1fr_minmax(0,300px)_1fr] lg:grid-rows-6 lg:gap-x-12">
         {/* Centre column: one phone, stuck, crossfading between the six screens. */}
         <div className="hidden lg:col-start-2 lg:row-span-6 lg:row-start-1 lg:block">
-          <div className="sticky top-24">
+          <div className="sticky top-28">
             {/*
               The screens are mostly white, so they need something to sit on.
               The panel stands 70vh plus 2rem tall and the screens are inset by
@@ -127,21 +116,29 @@ export default function ScrollyFlow({
                   hosts.current[i] = el;
                 }}
                 data-index={i}
-                className={`flex flex-col justify-center lg:h-screen ${PLACEMENT[i]}`}
+                // scroll-mt keeps a step's heading clear of the sticky site
+                // header when it is jumped to. The last row is half a screen,
+                // so the section ends soon after step 06 rather than leaving a
+                // screenful of trailing space.
+                className={`flex flex-col justify-center scroll-mt-28 ${
+                  i === steps.length - 1 ? "lg:h-[50vh]" : "lg:h-screen"
+                } ${PLACEMENT[i]}`}
               >
+                {/* Page grey, no shadow. Below lg every step shows on it; from
+                    lg only the active step does, the rest sit flat. */}
                 <div
-                  className={`rounded-[24px] px-6 py-5 transition-shadow duration-300 ${
-                    isActive ? "bg-white shadow-[0_4px_24px_rgba(0,0,0,0.06)]" : ""
+                  className={`rounded-[24px] bg-canvas px-6 py-5 ${
+                    isActive ? "" : "lg:bg-transparent"
                   }`}
                 >
                   <span className={`text-eyebrow uppercase ${ACCENT}`}>
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <h4
+                  <h3
                     className={`mt-3 text-name font-bold ${isActive ? "" : "lg:text-subtle"}`}
                   >
                     {step.title}
-                  </h4>
+                  </h3>
                   <p
                     className={`mt-3 text-bodysm ${isActive ? "" : "lg:text-subtle"}`}
                   >
@@ -157,7 +154,7 @@ export default function ScrollyFlow({
                     width={step.image.width}
                     height={step.image.height}
                     sizes="300px"
-                    className={`mt-5 self-start ${SCREEN} lg:hidden`}
+                    className="mx-auto mt-5 h-auto w-[78%] rounded-[24px] border border-line lg:hidden"
                   />
                 ) : null}
               </li>
