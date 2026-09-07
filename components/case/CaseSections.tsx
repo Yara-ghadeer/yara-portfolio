@@ -534,29 +534,27 @@ export default function CaseSections({
                   {section.body ? (
                     <p className={`mt-4 max-w-[720px] ${BODY}`}>{section.body}</p>
                   ) : null}
-                  {/* The screenshot is a
-                      full-page capture, so the white frame is capped at 600px
-                      and clips it: the top of the page shows, the rest is cut.
-                      overflow-hidden on the frame keeps the crop inside the
-                      12px radius. */}
-                  <figure className={`rounded-[24px] bg-[#F2F1F6] p-10 ${BLOCK}`}>
-                    <div className="flex justify-center">
-                      <div className="w-full max-h-[600px] overflow-hidden rounded-[12px] border border-line bg-white">
-                        {section.wide.image.src ? (
-                          <Image
-                            src={section.wide.image.src}
-                            alt={section.wide.image.alt}
-                            width={section.wide.image.width}
-                            height={section.wide.image.height}
-                            sizes="(max-width: 1051px) 100vw, 811px"
-                            unoptimized={section.wide.image.src.endsWith(".svg")}
-                            className="h-auto w-full"
-                          />
-                        ) : null}
-                      </div>
-                    </div>
+                  {/* A full-page capture, far taller than the card. The frame
+                      caps the visible height so the top of the page shows and
+                      the rest is reached through the lightbox, which scrolls.
+                      Same white board as the Foundations section. */}
+                  <figure className={BLOCK}>
+                    {section.wide.image.src ? (
+                      <ZoomableImage
+                        image={{ ...section.wide.image, src: section.wide.image.src }}
+                        sizes="(max-width: 1051px) 100vw, 891px"
+                        unoptimized={section.wide.image.src.endsWith(".svg")}
+                        overlayClassName="bg-ink/80"
+                        overlayFit="scroll"
+                        className={`flex w-full flex-col text-left ${BOARD_CARD}`}
+                        imageWrapperClassName="block max-h-[600px] overflow-hidden rounded-[12px] border border-line [&_img]:h-auto [&_img]:w-full"
+                        after={<ExpandHint />}
+                      />
+                    ) : (
+                      <ImageSlot image={section.wide.image} />
+                    )}
                     {section.wide.caption ? (
-                      <figcaption className={`mt-4 ${META_DARK}`}>
+                      <figcaption className={CAPTION}>
                         {section.wide.caption}
                       </figcaption>
                     ) : null}

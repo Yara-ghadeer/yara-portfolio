@@ -22,6 +22,12 @@ type Props = {
   imageWrapperClassName?: string;
   /** Rendered inside the trigger, below the image — a caption or hint. */
   after?: React.ReactNode;
+  /**
+   * Overlay mode. `contain` (default) fits the whole image inside the
+   * viewport. `scroll` shows it at full width and lets the overlay scroll
+   * vertically — for full-page captures far taller than any screen.
+   */
+  overlayFit?: "contain" | "scroll";
 };
 
 /**
@@ -41,6 +47,7 @@ export default function ZoomableImage({
   unoptimized = false,
   imageWrapperClassName,
   after,
+  overlayFit = "contain",
 }: Props) {
   const [open, setOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -156,7 +163,11 @@ export default function ZoomableImage({
           aria-modal="true"
           aria-label={image.alt}
           onClick={close}
-          className={`fixed inset-0 z-[100] flex cursor-zoom-out items-center justify-center p-4 sm:p-10 ${overlayClassName}`}
+          className={`fixed inset-0 z-[100] flex cursor-zoom-out justify-center p-4 sm:p-10 ${
+            overlayFit === "scroll"
+              ? "items-start overflow-y-auto"
+              : "items-center"
+          } ${overlayClassName}`}
         >
           <button
             ref={closeRef}
@@ -195,9 +206,11 @@ export default function ZoomableImage({
             src={image.src}
             alt={image.alt}
             onClick={(event) => event.stopPropagation()}
-            className={`max-h-[90vh] max-w-[90vw] cursor-default object-contain ${
-              image.framed ? "" : "rounded-[12px]"
-            }`}
+            className={`cursor-default ${
+              overlayFit === "scroll"
+                ? "h-auto w-full max-w-[1100px]"
+                : "max-h-[90vh] max-w-[90vw] object-contain"
+            } ${image.framed ? "" : "rounded-[12px]"}`}
           />
         </div>,
             document.body,
