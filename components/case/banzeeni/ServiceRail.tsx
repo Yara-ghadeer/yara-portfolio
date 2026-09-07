@@ -51,7 +51,6 @@ export default function ServiceRail({ items }: { items: ServiceItem[] }) {
               sizes="(max-width: 1024px) 40vw, 200px"
             />
             <h3 className="mt-4 text-name font-bold">{item.name}</h3>
-            <p className="mt-1 text-micro text-subtle">{item.line}</p>
           </li>
         ))}
       </ul>

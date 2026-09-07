@@ -43,6 +43,23 @@ export function ExpandIcon() {
 }
 
 /**
+ * The "Click to expand" hint at the foot of a card. Always shown below lg;
+ * from lg up it appears only while the trigger is hovered or focused, and it
+ * keeps its row either way so nothing shifts.
+ */
+export function ExpandHint() {
+  return (
+    <span
+      aria-hidden="true"
+      className="mt-1 flex items-center justify-end gap-1.5 text-[13px] leading-none text-subtle lg:opacity-0 lg:transition-opacity lg:duration-200 lg:group-hover:opacity-100 lg:group-focus-visible:opacity-100"
+    >
+      <ExpandIcon />
+      Click to expand
+    </span>
+  );
+}
+
+/**
  * The shared image card: a grey 4:3 box that is itself the lightbox trigger,
  * the screen capped on both axes inside it, and a "Click to expand" hint at
  * the foot. Lifted from the Msool solution rows so other sections show screens
@@ -72,17 +89,7 @@ export default function ImageCard({
       overlayClassName="bg-ink/80"
       className={wide ? CARD_WIDE : CARD}
       imageWrapperClassName={wide ? IMAGE_AREA_WIDE : IMAGE_AREA}
-      after={
-        // The trigger already announces "open full size" to screen readers,
-        // so this is decoration for sighted users.
-        <span
-          aria-hidden="true"
-          className="mt-2 flex items-center justify-end gap-1.5 text-[13px] leading-none text-subtle"
-        >
-          <ExpandIcon />
-          Click to expand
-        </span>
-      }
+      after={<ExpandHint />}
     />
   );
 }
