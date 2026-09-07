@@ -180,7 +180,11 @@ export default function CaseSections({
                   <p className="text-eyebrow uppercase text-muted">
                     {section.heading}
                   </p>
-                  <p className={`mt-6 ${H2} sm:mt-8`}>{section.statement}</p>
+                  {/* The statement is the section's heading. 700px, not the
+                      usual 860, so it breaks after the first sentence. */}
+                  <h2 className="mt-6 max-w-[700px] text-title sm:mt-8">
+                    {section.statement}
+                  </h2>
                   <p className={`mt-8 max-w-[720px] ${BODY} sm:mt-10`}>
                     {section.body}
                   </p>
