@@ -129,12 +129,15 @@ function EvidenceCard({
       rel="noopener noreferrer"
       aria-label={`${evidence.label} — open the listing, opens in a new tab`}
       // Right padding keeps every line clear of the circle, at any width.
-      className={`group ${surface} pr-20 sm:pr-24 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-white`}
+      className={`group ${surface} sm:pr-24 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-white`}
     >
       {body}
       <span
         aria-hidden="true"
-        className="absolute bottom-0 right-4 top-0 my-auto flex h-11 w-11 items-center justify-center rounded-full bg-white text-[color:var(--bz-purple)] transition-colors group-hover:bg-[#E9E4EA] group-focus-visible:bg-[#E9E4EA] sm:right-6"
+        // Below sm the circle sits on its own row under the source line,
+        // right-aligned, so it never shares a line with the quote. From sm it
+        // floats at the card's right edge, vertically centred.
+        className="ml-auto mt-4 flex h-11 w-11 items-center justify-center rounded-full bg-white text-[color:var(--bz-purple)] transition-colors group-hover:bg-[#E9E4EA] group-focus-visible:bg-[#E9E4EA] sm:absolute sm:bottom-0 sm:right-6 sm:top-0 sm:my-auto sm:mt-0"
       >
         <ExternalLinkIcon />
       </span>
@@ -617,7 +620,7 @@ export default function CaseSections({
                         overlayFit="scroll"
                         hoverScale={false}
                         className={`flex w-full flex-col text-left ${BOARD_CARD}`}
-                        imageWrapperClassName="block max-h-[600px] overflow-hidden rounded-[12px] border border-line [&_img]:h-auto [&_img]:w-full"
+                        imageWrapperClassName="block max-h-[360px] overflow-hidden rounded-[12px] border border-line sm:max-h-[600px] [&_img]:h-auto [&_img]:w-full"
                         after={<ExpandHint />}
                       />
                     ) : (
@@ -653,7 +656,7 @@ export default function CaseSections({
                   ) : null}
                   <StaggerReveal
                     as="dl"
-                    className="mt-6 grid gap-8 sm:grid-cols-2 sm:gap-10"
+                    className="mt-6 grid gap-4 sm:grid-cols-2 sm:gap-10"
                   >
                     {section.stats.map((stat) => (
                       // Reversed so the figure reads first while the markup

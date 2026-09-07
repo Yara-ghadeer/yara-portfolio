@@ -171,7 +171,7 @@ export default function ZoomableImage({
           onClick={close}
           className={`fixed inset-0 z-[100] flex cursor-zoom-out justify-center p-4 sm:p-10 ${
             overlayFit === "scroll"
-              ? "items-start overflow-y-auto"
+              ? "items-start overflow-y-auto overscroll-contain"
               : "items-center"
           } ${overlayClassName}`}
         >
@@ -182,7 +182,7 @@ export default function ZoomableImage({
             aria-label="Close"
             // Fixed to the viewport corner at 24px, the same at every size, so
             // the aspect ratio of the image below never moves it.
-            className="fixed right-6 top-6 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20"
+            className="fixed right-[max(1.5rem,env(safe-area-inset-right))] top-[max(1.5rem,env(safe-area-inset-top))] z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white text-ink shadow-[0_2px_10px_rgba(0,0,0,0.25)] transition-colors hover:bg-[#E9E4EA]"
           >
             {/*
               Drawn rather than typed. A "×" character is centred by its font's
