@@ -37,6 +37,10 @@ export default function CaseHero({ study }: { study: CaseStudy }) {
      */
     const linkClasses =
       "flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white text-ink shadow-[0_2px_10px_rgba(0,0,0,0.08)]";
+    /** The default hero's white card, matched exactly. */
+    const CARD_SURFACE =
+      "rounded-card bg-white px-6 pb-12 pt-12 text-ink sm:px-12 sm:pb-16 sm:pt-16";
+    const hasMarquee = Boolean(study.heroScreens?.length);
     const linkIcon = (
       <svg
         width="18"
@@ -64,11 +68,13 @@ export default function CaseHero({ study }: { study: CaseStudy }) {
         */}
         <section
           className={
-            study.heroSurface === "card"
-              ? "rounded-card bg-white px-6 pb-12 pt-12 text-ink sm:px-12 sm:pb-16 sm:pt-16"
-              : ""
+            !hasMarquee && study.heroSurface === "card" ? CARD_SURFACE : ""
           }
         >
+          {/* With a marquee, the card holds only the title, tagline and meta:
+              the screens run full-bleed below it on the page grey. Without one,
+              the card wraps the hero image too, as before. */}
+          <div className={hasMarquee ? CARD_SURFACE : undefined}>
           <div className="flex items-center justify-between gap-6">
             {/* -0.02em: the display token's -0.03em reads tight at 60px here. */}
             <h1 className="text-display tracking-[-0.02em]">{study.name}</h1>
@@ -108,10 +114,11 @@ export default function CaseHero({ study }: { study: CaseStudy }) {
               </div>
             ))}
           </dl>
+          </div>
 
-          {study.heroScreens?.length ? (
+          {hasMarquee ? (
             <div className="mt-12 sm:mt-16">
-              <ScreenMarquee screens={study.heroScreens} />
+              <ScreenMarquee screens={study.heroScreens!} />
             </div>
           ) : (
             /*

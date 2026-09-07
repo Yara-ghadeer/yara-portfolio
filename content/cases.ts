@@ -1120,15 +1120,17 @@ export const cases: CaseStudy[] = [
     slug: "banzeeni",
     name: "Banzeeni",
     tagline:
-      "Two apps and a website for on-demand fuel delivery in Iraq — both sides redesigned end to end, from research to a new design system to handoff.",
+      "Two live apps in Iraq, rebuilt around one rule: one decision per screen.",
     // The full tagline runs to four lines on a card and pushes the row taller
     // than the others; this is the first clause of it, at card length.
     cardLabel: "From two apps to one system",
     meta: {
       role: "Senior Product Designer",
-      timeline: "Feb 2023 – Feb 2025",
+      timeline: "Feb – Jul 2023",
       platform: "iOS, Android & Web",
     },
+    description:
+      "Banzeeni case study — two live apps in Iraq, rebuilt around one rule: one decision per screen, with a new design system across three languages and both directions.",
     // Card image only — the case page itself opens with `heroScreens`, so this
     // never renders there. A landscape cover, so the card fills its 4:3 box the
     // way the others do rather than showing one portrait screen on its own.
@@ -1206,7 +1208,7 @@ export const cases: CaseStudy[] = [
       label: "Where it started",
       body: [
         "When I joined in February 2023, Banzeeni already had two live apps and a website: a customer app for ordering fuel and car services, and a driver app for the people delivering them. Both were rated poorly on the stores. The reviews said what the interviews said — flows that were hard to follow — and the drivers, often older, under time pressure and not comfortable with apps, struggled most.",
-        "I was brought in to redesign both apps and the website from the ground up.",
+        "I was brought in to redesign both apps and the website from the ground up. That redesign took six months. I stayed two years, through build, handoff, and the work that followed.",
       ],
       gallery: {
         caption: "The customer app when I joined",
