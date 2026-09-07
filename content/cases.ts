@@ -1588,7 +1588,7 @@ export const cases: CaseStudy[] = [
           },
           {
             title: "One shared order status",
-            body: "One order status moves the customer's tracking screen and the pilot's job screen together.",
+            body: "The same status moves the customer's tracking screen and the pilot's job screen.",
           },
         ],
       },

@@ -445,15 +445,24 @@ export default function CaseSections({
                     <p className={`${EYEBROW} ${BLOCK}`}>{section.columnsLabel}</p>
                   ) : null}
                   <div
-                    className={`grid gap-8 sm:grid-cols-3 sm:gap-10 ${
+                    // Headings and bodies sit on two grid rows, so the three
+                    // bodies start on one line even if a heading wraps.
+                    className={`grid gap-x-8 sm:grid-cols-3 sm:grid-rows-[auto_auto] sm:gap-x-10 ${
                       section.columnsLabel ? "mt-6 sm:mt-8" : BLOCK
                     }`}
                   >
                     {section.columns.map((column) => (
-                      <div key={column.title}>
-                        <h3 className={H4}>{column.title}</h3>
-                        <p className={`mt-3 ${BODY}`}>{column.body}</p>
-                      </div>
+                      <h3
+                        key={`${column.title}-h`}
+                        className={`${H4} sm:row-start-1 [&:not(:first-child)]:mt-8 sm:[&:not(:first-child)]:mt-0`}
+                      >
+                        {column.title}
+                      </h3>
+                    ))}
+                    {section.columns.map((column) => (
+                      <p key={`${column.title}-p`} className={`mt-3 sm:row-start-2 ${BODY}`}>
+                        {column.body}
+                      </p>
                     ))}
                   </div>
                 </section>
