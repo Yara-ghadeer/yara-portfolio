@@ -1776,12 +1776,8 @@ export const cases: CaseStudy[] = [
             value: "10K+",
             label: "downloads",
           },
-          {
-            value: "200K+",
-            label: "services delivered since 2023",
-          },
         ],
-        statsNote: "Google Play, July 2026. Services delivered reported by Banzeeni.",
+        statsNote: "Google Play, July 2026.",
         closing:
           "One rule, seven services, two apps. The system was the deliverable — the screens were just where it showed.",
       },

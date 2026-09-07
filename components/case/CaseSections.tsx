@@ -115,7 +115,7 @@ function EvidenceCard({
       ) : null}
     </>
   );
-  const surface = "relative mt-10 block rounded-[24px] bg-white/[0.08] p-8";
+  const surface = "relative mt-8 block rounded-[24px] bg-white/[0.08] p-8";
   return evidence.href ? (
     // The whole card is the link; the circle is the visible affordance, a
     // 44px tap target inset from the corner, darkening when the card is
@@ -628,7 +628,7 @@ export default function CaseSections({
                   ) : null}
                   <StaggerReveal
                     as="dl"
-                    className={`grid gap-8 sm:grid-cols-3 sm:gap-10 ${BLOCK}`}
+                    className="mt-8 grid gap-8 sm:grid-cols-2 sm:gap-10"
                   >
                     {section.stats.map((stat) => (
                       // Reversed so the figure reads first while the markup
@@ -652,7 +652,7 @@ export default function CaseSections({
                   ) : null}
 
                   {section.closing ? (
-                    <p className="mt-10 text-reflection text-white sm:mt-12">
+                    <p className="mt-8 text-reflection text-white">
                       {section.closing}
                     </p>
                   ) : null}
