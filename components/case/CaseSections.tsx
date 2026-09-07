@@ -322,14 +322,17 @@ export default function CaseSections({
 
                   {section.note ? (
                     <div className="mt-12 rounded-[24px] bg-canvas p-6 sm:mt-16 sm:p-12">
-                      <p className={EYEBROW}>{section.note.title}</p>
-                      <p className={`mt-4 max-w-[720px] ${BODY}`}>
-                        {section.note.body}
-                      </p>
-                      {/* Same tile as the role columns, capped to one column's
-                          width so a lone screen doesn't balloon. */}
-                      <div className="mt-8 max-w-[320px]">
-                        <ScreenTile image={section.note.image} sizes="320px" />
+                      {/* Eyebrow, copy and tile share one 640px column, so the
+                          tile's left edge lines up with the text above it. */}
+                      <div className="max-w-[640px]">
+                        <p className={EYEBROW}>{section.note.title}</p>
+                        <p className={`mt-4 ${BODY}`}>{section.note.body}</p>
+                        <div className="mt-6">
+                          <ScreenTile
+                            image={section.note.image}
+                            sizes="(max-width: 640px) 100vw, 640px"
+                          />
+                        </div>
                       </div>
                     </div>
                   ) : null}
