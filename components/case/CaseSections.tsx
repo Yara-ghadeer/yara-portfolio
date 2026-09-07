@@ -74,8 +74,11 @@ const BOARD_CARD =
  *  same hover-revealed hint as the other image cards. Sized by its content. */
 function ZoomBoard({ item, sizes }: { item: CaptionedImage; sizes: string }) {
   if (!item.image.src) return null;
+  // Fills its grid cell, card at the top and caption pinned to the foot, so
+  // paired boards of different heights still start their captions on one
+  // line without stretching the shorter card.
   return (
-    <figure>
+    <figure className="flex h-full flex-col">
       <ZoomableImage
         image={{ ...item.image, src: item.image.src }}
         sizes={sizes}
@@ -86,7 +89,7 @@ function ZoomBoard({ item, sizes }: { item: CaptionedImage; sizes: string }) {
         after={<ExpandHint />}
       />
       {item.caption ? (
-        <figcaption className={CAPTION}>{item.caption}</figcaption>
+        <figcaption className={`mt-auto pt-4 ${META}`}>{item.caption}</figcaption>
       ) : null}
     </figure>
   );
@@ -490,7 +493,7 @@ export default function CaseSections({
                     {section.wide?.image.src ? (
                       <Board item={section.wide} sizes="(max-width: 1051px) 100vw, 891px" />
                     ) : null}
-                    <div className="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:items-start lg:gap-6">
+                    <div className="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-6">
                       {section.pair
                         .filter((item) => item.image.src)
                         .map((item) => (
