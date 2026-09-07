@@ -137,7 +137,7 @@ function EvidenceCard({
         // Below sm the circle sits on its own row under the source line,
         // right-aligned, so it never shares a line with the quote. From sm it
         // floats at the card's right edge, vertically centred.
-        className="ml-auto mt-4 flex h-11 w-11 items-center justify-center rounded-full bg-white text-[color:var(--bz-purple)] transition-colors group-hover:bg-[#E9E4EA] group-focus-visible:bg-[#E9E4EA] sm:absolute sm:bottom-0 sm:right-6 sm:top-0 sm:my-auto sm:mt-0"
+        className="ml-auto mt-4 flex h-11 w-11 items-center justify-center rounded-full bg-white text-[color:var(--bz-purple)] transition-colors group-hover:bg-[#E9E4EA] group-focus-visible:bg-[#E9E4EA] sm:absolute sm:bottom-0 sm:right-6 sm:top-0 sm:my-auto"
       >
         <ExternalLinkIcon />
       </span>
