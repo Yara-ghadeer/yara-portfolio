@@ -63,7 +63,7 @@ export default function ScrollyFlow({
 
   return (
     <>
-      <h2 className="text-title">{heading}</h2>
+      <p className="text-eyebrow uppercase text-subtle">{heading}</p>
 
       {/* Rows size to their content (no fixed six-row template): the last step
           is half a screen tall, and a 1fr template would have stretched its

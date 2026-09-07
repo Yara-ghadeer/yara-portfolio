@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Reveal from "../Reveal";
 import ImageSlot from "./ImageSlot";
-import ImageCard from "./ImageCard";
+import ImageCard, { ExpandHint } from "./ImageCard";
+import ZoomableImage from "./ZoomableImage";
 import StaggerReveal from "./StaggerReveal";
 import type { CaseSection, CaptionedImage } from "@/content/cases";
 import MarkedText from "./banzeeni/MarkedText";
@@ -24,10 +25,6 @@ const ACCENT = "text-[color:var(--bz-teal)]";
 const CARD = "rounded-card bg-white px-6 py-12 text-ink sm:px-12 sm:py-16";
 const DARK = "rounded-card px-6 py-12 text-white sm:px-12 sm:py-16";
 
-/** Msool: `max-w-[860px] text-title` — its largest in-section statement. */
-const H2 = "max-w-[860px] text-title";
-/** Msool: `mt-3 text-subtitle` on solution block headings. */
-const H3 = "text-subtitle";
 /** Msool: `mt-3 text-name font-bold` on approach step titles. */
 const H4 = "text-name font-bold";
 /** Msool: `mb-10 max-w-[720px] text-bodysm` on section lead lines. */
@@ -69,10 +66,35 @@ function Caption({
 /** A foundations board: a white card with a hairline, the artwork inside,
  *  and one micro line under the card. Fills its grid cell so paired boards
  *  share a height, with the artwork centred in whatever is left. */
+const BOARD_CARD =
+  "rounded-[20px] border border-line bg-white p-4 sm:p-6";
+
+/** A board that opens full size: the whole card is the trigger, with the
+ *  same hover-revealed hint as the other image cards. Sized by its content. */
+function ZoomBoard({ item, sizes }: { item: CaptionedImage; sizes: string }) {
+  if (!item.image.src) return null;
+  return (
+    <figure>
+      <ZoomableImage
+        image={{ ...item.image, src: item.image.src }}
+        sizes={sizes}
+        unoptimized={item.image.src.endsWith(".svg")}
+        overlayClassName="bg-ink/80"
+        className={`flex w-full flex-col text-left ${BOARD_CARD}`}
+        imageWrapperClassName="block [&_img]:h-auto [&_img]:w-full"
+        after={<ExpandHint />}
+      />
+      {item.caption ? (
+        <figcaption className={CAPTION}>{item.caption}</figcaption>
+      ) : null}
+    </figure>
+  );
+}
+
 function Board({ item, sizes }: { item: CaptionedImage; sizes: string }) {
   return (
     <figure className="flex h-full flex-col">
-      <div className="flex flex-1 items-center rounded-[20px] border border-line bg-white p-4 sm:p-6">
+      <div className={`flex flex-1 items-center ${BOARD_CARD}`}>
         <Image
           src={item.image.src ?? ""}
           alt={item.image.alt}
@@ -93,8 +115,8 @@ function Board({ item, sizes }: { item: CaptionedImage; sizes: string }) {
 function Head({ heading, body }: { heading: string; body?: string }) {
   return (
     <>
-      <h2 className={H2}>{heading}</h2>
-      {body ? <p className={LEAD}>{body}</p> : null}
+      <p className={EYEBROW}>{heading}</p>
+      {body ? <p className={`mt-4 max-w-[720px] ${BODY}`}>{body}</p> : null}
     </>
   );
 }
@@ -308,9 +330,9 @@ export default function CaseSections({
             return (
               <Reveal key={key}>
                 <section className={CARD}>
-                  <h2 className={H2}>{section.heading}</h2>
+                  <p className={EYEBROW}>{section.heading}</p>
                   {section.body ? (
-                    <p className={LEAD}>
+                    <p className={`mt-4 max-w-[720px] ${BODY}`}>
                       <MarkedText text={section.body} phrase={section.mark} />
                     </p>
                   ) : null}
@@ -467,11 +489,11 @@ export default function CaseSections({
                     {section.wide?.image.src ? (
                       <Board item={section.wide} sizes="(max-width: 1051px) 100vw, 891px" />
                     ) : null}
-                    <div className="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-6">
+                    <div className="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:items-start lg:gap-6">
                       {section.pair
                         .filter((item) => item.image.src)
                         .map((item) => (
-                          <Board
+                          <ZoomBoard
                             key={item.image.alt}
                             item={item}
                             sizes="(max-width: 1023px) 100vw, 430px"
@@ -555,7 +577,7 @@ export default function CaseSections({
                   className={`relative ${DARK}`}
                   style={{ backgroundColor: PURPLE }}
                 >
-                  <h2 className={H2}>{section.heading}</h2>
+                  <p className="text-eyebrow uppercase text-muted">{section.heading}</p>
                   {section.body ? (
                     <p className={`mt-6 max-w-[720px] ${BODY} sm:mt-8`}>
                       <MarkedText text={section.body} phrase={section.mark} />
@@ -601,7 +623,7 @@ export default function CaseSections({
                   {section.note ? (
                     <div className="mt-12 sm:mt-16">
                       {section.noteHeading ? (
-                        <h3 className={H3}>{section.noteHeading}</h3>
+                        <p className="text-eyebrow uppercase text-muted">{section.noteHeading}</p>
                       ) : null}
                       <p className={`mt-4 max-w-[720px] ${BODY}`}>
                         {section.note}
