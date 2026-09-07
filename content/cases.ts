@@ -152,13 +152,7 @@ export type FlowStep = { title: string; body: string; image: CaseImage };
 
 export type ServiceItem = { name: string; image: CaseImage };
 
-export type RoleRow = {
-  name: string;
-  body: string;
-  images: CaseImage[];
-  /** A second paragraph and screen under this role only. */
-  addendum?: { body: string; image: CaseImage };
-};
+export type RoleRow = { name: string; body: string; images: CaseImage[] };
 
 export type FoundChanged = {
   heading: string;
@@ -216,6 +210,8 @@ export type CaseSection =
       /** One line under that eyebrow, before the grid. */
       fanBody?: string;
       rows: RoleRow[];
+      /** A two-column row under the grid: eyebrow and copy, then one screen. */
+      note?: { title: string; body: string; image: CaseImage };
     }
   | {
       kind: "blueprint";
@@ -1495,15 +1491,6 @@ export const cases: CaseStudy[] = [
           {
             name: "Pilot",
             body: "Delivers fuel and services. Sees the next job, navigates, confirms delivery.",
-            addendum: {
-              body: "Fuel is hazardous cargo, so a vehicle and equipment checklist gates the first job of every shift. Big tappable rows for gloved hands and bright light.",
-              image: {
-                src: "/cases/banzeeni/hero/checklist.png",
-                alt: "Banzeeni — daily safety checklist",
-                width: 780,
-                height: 1688,
-              },
-            },
             images: [
               {
                 src: "/cases/banzeeni/hero/pilot-home.png",
@@ -1550,6 +1537,16 @@ export const cases: CaseStudy[] = [
             ],
           },
         ],
+        note: {
+          title: "Before the first job",
+          body: "Fuel is hazardous cargo, so a vehicle and equipment checklist gates the first job of every shift. It can't be skipped, and it's built as big tappable rows for gloved hands and bright light.",
+          image: {
+            src: "/cases/banzeeni/hero/checklist.png",
+            alt: "Banzeeni — daily safety checklist",
+            width: 780,
+            height: 1688,
+          },
+        },
       },
       {
         kind: "blueprint",

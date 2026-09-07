@@ -315,20 +315,22 @@ export default function CaseSections({
                         ) : null}
                         <h3 className={`mt-4 ${H4}`}>{row.name}</h3>
                         <p className={`mt-1 ${META}`}>{row.body}</p>
-                        {row.addendum ? (
-                          <>
-                            <p className={`mt-3 ${META}`}>{row.addendum.body}</p>
-                            <div className="mt-4">
-                              <ScreenTile
-                                image={row.addendum.image}
-                                sizes="(max-width: 1024px) 100vw, 320px"
-                              />
-                            </div>
-                          </>
-                        ) : null}
                       </li>
                     ))}
                   </ul>
+
+                  {section.note ? (
+                    <div className="mt-12 grid grid-cols-1 gap-8 sm:mt-16 lg:grid-cols-2 lg:items-center lg:gap-12">
+                      <div>
+                        <p className={EYEBROW}>{section.note.title}</p>
+                        <p className={`mt-4 ${BODY}`}>{section.note.body}</p>
+                      </div>
+                      <ScreenTile
+                        image={section.note.image}
+                        sizes="(max-width: 1024px) 100vw, 480px"
+                      />
+                    </div>
+                  ) : null}
 
                 </section>
               </Reveal>
