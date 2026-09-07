@@ -508,8 +508,11 @@ export default function CaseSections({
             return (
               <Reveal key={key}>
                 <section className={CARD}>
-                  <Head heading={section.heading} body={section.body} />
-                  {/* Same card as the foundation boards. The screenshot is a
+                  <p className={EYEBROW}>{section.heading}</p>
+                  {section.body ? (
+                    <p className={`mt-4 max-w-[720px] ${BODY}`}>{section.body}</p>
+                  ) : null}
+                  {/* The screenshot is a
                       full-page capture, so the white frame is capped at 600px
                       and clips it: the top of the page shows, the rest is cut.
                       overflow-hidden on the frame keeps the crop inside the
@@ -536,6 +539,11 @@ export default function CaseSections({
                       </figcaption>
                     ) : null}
                   </figure>
+                  {section.closing ? (
+                    <p className="mt-10 text-reflection sm:mt-12">
+                      {section.closing}
+                    </p>
+                  ) : null}
                 </section>
               </Reveal>
             );

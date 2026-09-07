@@ -244,7 +244,14 @@ export type CaseSection =
       subbody?: string;
       langs: CaptionedImage[];
     }
-  | { kind: "wide"; heading: string; body?: string; wide: CaptionedImage }
+  | {
+      kind: "wide";
+      heading: string;
+      body?: string;
+      wide: CaptionedImage;
+      /** Reflection closer under the card. */
+      closing?: string;
+    }
   | {
       kind: "outcome";
       heading: string;
@@ -1724,8 +1731,8 @@ export const cases: CaseStudy[] = [
       },
       {
         kind: "wide",
-        heading: "Also shipped: the website",
-        body: "The same system, on the web — Home, Services, About, Contact, FAQ.",
+        heading: "The website",
+        body: "The same system on the web: the seven services, the same type scale and tokens, and one entry point for downloading either app.",
         wide: {
           // A full-page capture, 13,130px tall. The card shows the top 600px
           // of it and crops the rest, so the declared size matters only for
@@ -1736,8 +1743,11 @@ export const cases: CaseStudy[] = [
             width: 2880,
             height: 13130,
           },
-          caption: "Home page — the service label cycles through all seven services",
+          caption:
+            "Home page — the service label cycles through all seven services.",
         },
+        closing:
+          "Two apps, a website and a design system, handed off in nine months. The rule held: one decision per screen, seven services, three languages, two modes.",
       },
       {
         kind: "outcome",
