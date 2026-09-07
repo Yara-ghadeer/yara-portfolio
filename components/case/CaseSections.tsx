@@ -612,7 +612,7 @@ export default function CaseSections({
                   ) : null}
                   <StaggerReveal
                     as="dl"
-                    className={`grid gap-8 sm:grid-cols-2 sm:gap-10 ${BLOCK}`}
+                    className={`grid gap-8 sm:grid-cols-3 sm:gap-10 ${BLOCK}`}
                   >
                     {section.stats.map((stat) => (
                       // Reversed so the figure reads first while the markup
