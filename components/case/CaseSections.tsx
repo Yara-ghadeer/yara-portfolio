@@ -570,7 +570,9 @@ export default function CaseSections({
                           fill={95}
                         />
                         {item.caption ? (
-                          <p className={CAPTION}>{item.caption}</p>
+                          <p className="mt-3 text-center text-micro font-medium text-ink">
+                            {item.caption}
+                          </p>
                         ) : null}
                       </li>
                     ))}

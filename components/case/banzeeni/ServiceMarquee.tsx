@@ -43,7 +43,7 @@ export default function ServiceMarquee({ items }: { items: ServiceItem[] }) {
               />
             ) : null}
           </div>
-          <h3 className="mt-3 text-name font-bold">{item.name}</h3>
+          <h3 className="mt-3 text-center text-micro font-medium text-ink">{item.name}</h3>
         </li>
       ))}
     </ul>
