@@ -33,7 +33,7 @@ export default function IntroSection({
         <div className={ROW}>
           <p className={LABEL}>{intro.label}</p>
           <div>
-            <div className="flex max-w-[720px] flex-col gap-4 text-bodysm sm:gap-5">
+            <div className="flex max-w-measure flex-col gap-4 text-bodysm sm:gap-5">
               {intro.body.map((paragraph) => (
                 <p key={paragraph.slice(0, 40)}>
                   <MarkedText text={paragraph} phrase={intro.mark} />
@@ -45,7 +45,7 @@ export default function IntroSection({
                 it. `text-reflection` is the shared closer style, defined in the
                 Tailwind config so other case sections can pick it up. */}
             {intro.closing ? (
-              <p className="mt-10 text-reflection sm:mt-12">{intro.closing}</p>
+              <p className="mt-10 max-w-measure text-reflection sm:mt-12">{intro.closing}</p>
             ) : null}
           </div>
         </div>
@@ -62,7 +62,7 @@ export default function IntroSection({
               <p className={LABEL}>{intro.gallery.caption}</p>
             ) : null}
             {intro.gallery.body ? (
-              <p className="mt-4 max-w-[720px] text-bodysm">{intro.gallery.body}</p>
+              <p className="mt-4 max-w-measure text-bodysm">{intro.gallery.body}</p>
             ) : null}
             {/* Three across from sm, stacked below it. Each screen sits in the
                 shared image card, so it expands like the solution screens. */}
@@ -125,7 +125,7 @@ export default function IntroSection({
             </ul>
             {/* The reflection closer, as on Msool: 1.3x body in the ink. */}
             {intro.quotes.note ? (
-              <p className="mt-12 max-w-[720px] text-reflection">
+              <p className="mt-12 max-w-measure text-reflection">
                 {intro.quotes.note}
               </p>
             ) : null}

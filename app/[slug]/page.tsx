@@ -138,7 +138,7 @@ export default async function CaseStudyPage({
 
           {study.overview ? (
             <SectionCard label="Overview" labelStyle={study.labelStyle}>
-              <div className="flex max-w-[720px] flex-col gap-5 text-body">
+              <div className="flex max-w-measure flex-col gap-5 text-body">
                 {study.overview.map((paragraph) => (
                   <p key={paragraph.slice(0, 40)}>{paragraph}</p>
                 ))}
@@ -152,13 +152,13 @@ export default async function CaseStudyPage({
               tone="dark"
               labelStyle={study.labelStyle}
             >
-              <p className="max-w-[860px] text-title">
+              <p className="max-w-measure text-title">
                 {study.problem.statement}
               </p>
               {study.problem.highlight ? (
                 <Highlight text={study.problem.highlight} />
               ) : null}
-              <div className="mt-8 flex max-w-[720px] flex-col gap-5 text-body sm:mt-10">
+              <div className="mt-8 flex max-w-measure flex-col gap-5 text-body sm:mt-10">
                 {support.map((paragraph) => (
                   <p key={paragraph.slice(0, 40)}>{paragraph}</p>
                 ))}
@@ -178,7 +178,7 @@ export default async function CaseStudyPage({
               className={study.approachLayout === "grid" ? "pb-10 sm:pb-8" : ""}
             >
               {study.approachLead ? (
-                <p className="mb-10 max-w-[720px] text-bodysm sm:mb-12">
+                <p className="mb-10 max-w-measure text-bodysm sm:mb-12">
                   {study.approachLead}
                 </p>
               ) : null}
@@ -245,7 +245,7 @@ export default async function CaseStudyPage({
           {study.solution.length ? (
             <SectionCard label="The Solution" labelStyle={study.labelStyle}>
               {study.solutionLead ? (
-                <p className="mb-12 max-w-[720px] text-bodysm sm:mb-16">
+                <p className="mb-12 max-w-measure text-bodysm sm:mb-16">
                   {study.solutionLead}
                 </p>
               ) : null}
@@ -356,7 +356,7 @@ export default async function CaseStudyPage({
                   ))}
                 </StatList>
               ) : null}
-              <div className="flex max-w-[720px] flex-col gap-5 text-body">
+              <div className="flex max-w-measure flex-col gap-5 text-body">
                 {outcomeBody.map((paragraph) => (
                   <p key={paragraph.slice(0, 40)}>{paragraph}</p>
                 ))}

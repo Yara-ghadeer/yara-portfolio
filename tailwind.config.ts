@@ -95,6 +95,9 @@ const config: Config = {
         hero: "40px",
       },
       maxWidth: {
+        // The text measure on case pages: body copy, leads, closers and the
+        // hero subtitle all cap here. One value, so the columns never drift.
+        measure: "820px",
         // Measured off the reference at a 1440px viewport: section cards land at
         // 987px wide, the hero card slightly wider at 1027px. Both include the
         // 64px (px-8) gutter these shells carry.

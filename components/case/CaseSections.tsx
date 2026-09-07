@@ -29,8 +29,8 @@ const DARK = `rounded-card text-white ${SECTION_PAD}`;
 
 /** Msool: `mt-3 text-name font-bold` on approach step titles. */
 const H4 = "text-name font-bold";
-/** Msool: `mb-10 max-w-[720px] text-bodysm` on section lead lines. */
-const LEAD = "mt-6 max-w-[720px] text-bodysm sm:mt-8";
+/** Msool: `mb-10 max-w-measure text-bodysm` on section lead lines. */
+const LEAD = "mt-6 max-w-measure text-bodysm sm:mt-8";
 /** Msool: `mt-4 text-bodysm` on block bodies. */
 const BODY = "text-bodysm";
 /** The small uppercase label the intro uses for WHERE IT STARTED. */
@@ -160,7 +160,7 @@ function Head({ heading, body }: { heading: string; body?: string }) {
   return (
     <>
       <p className={EYEBROW}>{heading}</p>
-      {body ? <p className={`mt-4 max-w-[720px] ${BODY}`}>{body}</p> : null}
+      {body ? <p className={`mt-4 max-w-measure ${BODY}`}>{body}</p> : null}
     </>
   );
 }
@@ -217,7 +217,7 @@ export default function CaseSections({
                         <p className={`mt-6 ${META}`}>
                           {section.spotlight.name}
                         </p>
-                        <p className={`mt-4 max-w-[720px] ${BODY}`}>
+                        <p className={`mt-4 max-w-measure ${BODY}`}>
                           {section.spotlight.body}
                         </p>
                         {section.spotlight.footnote ? (
@@ -234,11 +234,11 @@ export default function CaseSections({
                       {section.closingLabel ? (
                         <p className={EYEBROW}>{section.closingLabel}</p>
                       ) : null}
-                      <p className={`mt-4 max-w-[720px] ${BODY}`}>
+                      <p className={`mt-4 max-w-measure ${BODY}`}>
                         {section.closing}
                       </p>
                       {section.closingReflection ? (
-                        <p className={`mt-6 max-w-[720px] ${BODY}`}>
+                        <p className={`mt-6 max-w-measure ${BODY}`}>
                           {section.closingReflection}
                         </p>
                       ) : null}
@@ -250,7 +250,7 @@ export default function CaseSections({
                       <p className={EYEBROW}>{section.brief.heading}</p>
                       {/* No bullet-list style exists elsewhere, so this is a
                           plain list: a teal dot, then the line. */}
-                      <ul className="mt-6 flex max-w-[720px] flex-col gap-3">
+                      <ul className="mt-6 flex max-w-measure flex-col gap-3">
                         {section.brief.items.map((item) => (
                           <li key={item} className={`flex gap-3 ${BODY}`}>
                             <span
@@ -282,7 +282,7 @@ export default function CaseSections({
                   <h2 className="mt-6 max-w-[700px] text-title sm:mt-8">
                     {section.statement}
                   </h2>
-                  <p className={`mt-8 max-w-[720px] ${BODY} sm:mt-10`}>
+                  <p className={`mt-8 max-w-measure ${BODY} sm:mt-10`}>
                     {section.body}
                   </p>
                   {section.pill ? (
@@ -291,7 +291,7 @@ export default function CaseSections({
                     </div>
                   ) : null}
                   {section.bodyAfter ? (
-                    <p className={`mt-6 max-w-[720px] ${BODY}`}>
+                    <p className={`mt-6 max-w-measure ${BODY}`}>
                       <MarkedText
                         text={section.bodyAfter}
                         phrase={section.mark}
@@ -315,7 +315,7 @@ export default function CaseSections({
                       width, then the screens in the shared card below. */}
                   <p className={EYEBROW}>{section.heading}</p>
                   {body.length ? (
-                    <div className={`mt-4 flex max-w-[720px] flex-col gap-4 ${BODY}`}>
+                    <div className={`mt-4 flex max-w-measure flex-col gap-4 ${BODY}`}>
                       {body.map((paragraph) => (
                         <p key={paragraph.slice(0, 40)}>{paragraph}</p>
                       ))}
@@ -376,7 +376,7 @@ export default function CaseSections({
                 <section className={CARD}>
                   <p className={EYEBROW}>{section.heading}</p>
                   {section.body ? (
-                    <p className={`mt-4 max-w-[720px] ${BODY}`}>
+                    <p className={`mt-4 max-w-measure ${BODY}`}>
                       <MarkedText text={section.body} phrase={section.mark} />
                     </p>
                   ) : null}
@@ -384,7 +384,7 @@ export default function CaseSections({
                     <p className={`${EYEBROW} ${BLOCK}`}>{section.fanHeading}</p>
                   ) : null}
                   {section.fanBody ? (
-                    <p className={`mt-4 max-w-[720px] ${BODY}`}>
+                    <p className={`mt-4 max-w-measure ${BODY}`}>
                       {section.fanBody}
                     </p>
                   ) : null}
@@ -436,7 +436,7 @@ export default function CaseSections({
                 <section className={CARD}>
                   <Head heading={section.heading} body={section.body} />
                   {section.lead ? (
-                    <p className={`mt-4 max-w-[720px] ${BODY}`}>{section.lead}</p>
+                    <p className={`mt-4 max-w-measure ${BODY}`}>{section.lead}</p>
                   ) : null}
                   <div className={BLOCK}>
                     {section.wide.image.src ? (
@@ -534,7 +534,7 @@ export default function CaseSections({
                 <section className={CARD}>
                   <p className={EYEBROW}>{section.heading}</p>
                   {section.body ? (
-                    <p className={`mt-4 max-w-[720px] ${BODY}`}>{section.body}</p>
+                    <p className={`mt-4 max-w-measure ${BODY}`}>{section.body}</p>
                   ) : null}
                   {/* Each board is its own white card on the section, with one
                       line under it. The wide board first, then the pair side
@@ -561,7 +561,7 @@ export default function CaseSections({
                     </p>
                   ) : null}
                   {section.subbody ? (
-                    <p className={`mt-4 max-w-[720px] ${BODY}`}>
+                    <p className={`mt-4 max-w-measure ${BODY}`}>
                       {section.subbody}
                     </p>
                   ) : null}
@@ -595,7 +595,7 @@ export default function CaseSections({
                 <section className={CARD}>
                   <p className={EYEBROW}>{section.heading}</p>
                   {section.body ? (
-                    <p className={`mt-4 max-w-[720px] ${BODY}`}>{section.body}</p>
+                    <p className={`mt-4 max-w-measure ${BODY}`}>{section.body}</p>
                   ) : null}
                   {/* A full-page capture, far taller than the card. The frame
                       caps the visible height so the top of the page shows and
@@ -624,7 +624,7 @@ export default function CaseSections({
                     ) : null}
                   </figure>
                   {section.closing ? (
-                    <p className="mt-10 text-reflection sm:mt-12">
+                    <p className="mt-10 max-w-measure text-reflection sm:mt-12">
                       {section.closing}
                     </p>
                   ) : null}
@@ -641,7 +641,7 @@ export default function CaseSections({
                 >
                   <p className="text-eyebrow uppercase text-muted">{section.heading}</p>
                   {section.body ? (
-                    <p className={`mt-6 max-w-[720px] ${BODY} sm:mt-8`}>
+                    <p className={`mt-6 max-w-measure ${BODY} sm:mt-8`}>
                       <MarkedText text={section.body} phrase={section.mark} />
                     </p>
                   ) : null}
@@ -671,7 +671,7 @@ export default function CaseSections({
                   ) : null}
 
                   {section.closing ? (
-                    <p className="mt-6 max-w-[720px] text-reflection text-white">
+                    <p className="mt-6 max-w-measure text-reflection text-white">
                       {section.closing}
                     </p>
                   ) : null}

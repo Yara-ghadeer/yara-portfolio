@@ -91,7 +91,7 @@ export default function CaseHero({ study }: { study: CaseStudy }) {
           </div>
 
           {/* Body size at weight 500 — a supporting line, not a second headline. */}
-          <p className="mt-4 max-w-[800px] text-bodysm font-medium text-statement sm:mt-5">
+          <p className="mt-4 max-w-measure text-bodysm font-medium text-statement sm:mt-5">
             {study.tagline}
           </p>
 
@@ -149,7 +149,7 @@ export default function CaseHero({ study }: { study: CaseStudy }) {
         }`}
       >
         <h1 className="text-display">{study.name}</h1>
-        <p className={`mt-4 max-w-[720px] ${TAGLINE}`}>{study.tagline}</p>
+        <p className={`mt-4 max-w-measure ${TAGLINE}`}>{study.tagline}</p>
 
         {/* Wraps to 2 + 1 on narrow screens, three across from sm up. */}
         <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-line pt-8 sm:mt-12 sm:grid-cols-3">
