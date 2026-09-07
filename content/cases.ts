@@ -1572,7 +1572,7 @@ export const cases: CaseStudy[] = [
             body: "The fee is set by delivery zone and shown before the customer confirms.",
           },
           {
-            title: "Status drives both apps",
+            title: "One shared order status",
             body: "One order status moves the customer's tracking screen and the pilot's job screen together.",
           },
         ],
