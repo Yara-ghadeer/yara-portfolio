@@ -150,7 +150,7 @@ export type PersonaSpotlight = {
 
 export type FlowStep = { title: string; body: string; image: CaseImage };
 
-export type ServiceItem = { name: string; line: string; image: CaseImage };
+export type ServiceItem = { name: string; image: CaseImage };
 
 export type RoleRow = { name: string; body: string; images: CaseImage[] };
 
@@ -1416,7 +1416,6 @@ export const cases: CaseStudy[] = [
         items: [
           {
             name: "Fuel delivery",
-            line: "Fuel to your location.",
             image: {
               src: "/cases/banzeeni/services/service-01.png",
               alt: "Banzeeni — Fuel delivery",
@@ -1426,7 +1425,6 @@ export const cases: CaseStudy[] = [
           },
           {
             name: "Stationary",
-            line: "Pay at the station by QR or phone number.",
             image: {
               src: "/cases/banzeeni/services/service-02.png",
               alt: "Banzeeni — Stationary",
@@ -1436,7 +1434,6 @@ export const cases: CaseStudy[] = [
           },
           {
             name: "Car wash",
-            line: "Wash where the car is parked.",
             image: {
               src: "/cases/banzeeni/services/service-03.png",
               alt: "Banzeeni — Car wash",
@@ -1446,7 +1443,6 @@ export const cases: CaseStudy[] = [
           },
           {
             name: "Tire change",
-            line: "Choose the tire, the pilot brings it.",
             image: {
               src: "/cases/banzeeni/services/service-04.png",
               alt: "Banzeeni — Tire change",
@@ -1456,7 +1452,6 @@ export const cases: CaseStudy[] = [
           },
           {
             name: "Battery change",
-            line: "Battery delivered and fitted.",
             image: {
               src: "/cases/banzeeni/services/service-05.png",
               alt: "Banzeeni — Battery change",
@@ -1466,7 +1461,6 @@ export const cases: CaseStudy[] = [
           },
           {
             name: "Crane",
-            line: "Tow to a station or a mechanic.",
             image: {
               src: "/cases/banzeeni/services/service-06.png",
               alt: "Banzeeni — Crane",
@@ -1476,7 +1470,6 @@ export const cases: CaseStudy[] = [
           },
           {
             name: "Transport",
-            line: "Book a ride from the same home screen.",
             image: {
               src: "/cases/banzeeni/services/service-07.png",
               alt: "Banzeeni — Transport",
