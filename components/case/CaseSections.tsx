@@ -106,9 +106,7 @@ function EvidenceCard({
 }) {
   const body = (
     <>
-      <p className={`${META_DARK} ${evidence.href ? "pr-16" : ""}`}>
-        {evidence.label}
-      </p>
+      <p className={META_DARK}>{evidence.label}</p>
       <p className={`mt-2 ${BODY}`}>{evidence.quote}</p>
       {evidence.source ? (
         <p className={`mt-2 ${META_DARK}`}>{evidence.source}</p>
@@ -119,7 +117,7 @@ function EvidenceCard({
   // the text inside starts on the section's text edge. Shallow vertically so
   // the card is no taller than the copy around it.
   const surface =
-    "relative mt-6 -mx-6 block rounded-[24px] bg-white/[0.08] px-6 py-4 sm:-mx-8 sm:px-8";
+    "relative mt-6 -mx-6 block rounded-[24px] bg-white/[0.08] px-6 py-3 sm:-mx-8 sm:px-8";
   return evidence.href ? (
     // The whole card is the link; the circle is the visible affordance, a
     // 44px tap target inset from the corner, darkening when the card is
@@ -129,12 +127,13 @@ function EvidenceCard({
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`${evidence.label} — open the listing, opens in a new tab`}
-      className={`group ${surface} focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-white`}
+      // Right padding keeps every line clear of the circle, at any width.
+      className={`group ${surface} pr-20 sm:pr-24 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-white`}
     >
       {body}
       <span
         aria-hidden="true"
-        className="absolute right-4 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white text-[color:var(--bz-purple)] transition-colors group-hover:bg-[#E9E4EA] group-focus-visible:bg-[#E9E4EA] sm:right-6"
+        className="absolute bottom-0 right-4 top-0 my-auto flex h-11 w-11 items-center justify-center rounded-full bg-white text-[color:var(--bz-purple)] transition-colors group-hover:bg-[#E9E4EA] group-focus-visible:bg-[#E9E4EA] sm:right-6"
       >
         <ExternalLinkIcon />
       </span>
