@@ -169,6 +169,8 @@ export type CaseSection =
       /** Eyebrow over the closing paragraph. */
       closingLabel?: string;
       closing?: string;
+      /** A reflection-closer line under the closing paragraph. */
+      closingReflection?: string;
       /** The brief the research produced, as a dotted list under the closing. */
       brief?: { heading: string; items: string[] };
     }
@@ -1288,7 +1290,9 @@ export const cases: CaseStudy[] = [
         },
         closingLabel: "What I benchmarked",
         closing:
-          "I benchmarked Cafu for fuel delivery, and Careem and Grab for ride-hailing. Careem is the one people in Erbil already use, so its ordering → dispatch → tracking → rating loop set the shape customers would expect. What none of them had was a driver side built for people handling fuel in the field — that became the harder half of the work.",
+          "I benchmarked Cafu for fuel delivery, and Careem and Grab for ride-hailing. Careem is the one people in Erbil already use, so its ordering → dispatch → tracking → rating loop set the shape customers would expect.",
+        closingReflection:
+          "What none of them had was a driver side built for people handling fuel in the field. That became the harder half of the work.",
         brief: {
           heading: "What I was solving for",
           items: [

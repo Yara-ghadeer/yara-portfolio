@@ -41,10 +41,12 @@ export default function CaseHero({ study }: { study: CaseStudy }) {
     const CARD_SURFACE =
       "rounded-card bg-white px-6 pb-12 pt-12 text-ink sm:px-12 sm:pb-16 sm:pt-16";
     /**
-     * The same card, clipping its overflow: the marquee's row of tiles runs
-     * edge to edge inside it, so the card's own radius trims the ends.
+     * The marquee variant: the same padding and radius on a light grey rather
+     * than white, clipping its overflow so the row of screens can run edge to
+     * edge and be trimmed by the card's own radius.
      */
-    const CARD_SURFACE_MARQUEE = `overflow-hidden ${CARD_SURFACE}`;
+    const CARD_SURFACE_MARQUEE =
+      "overflow-hidden rounded-card bg-[#EDEDEF] px-6 pb-12 pt-12 text-ink sm:px-12 sm:pb-16 sm:pt-16";
     const hasMarquee = Boolean(study.heroScreens?.length);
     const linkIcon = (
       <svg
@@ -121,7 +123,7 @@ export default function CaseHero({ study }: { study: CaseStudy }) {
           </dl>
 
           {hasMarquee ? (
-            <div className="mt-12 sm:mt-16">
+            <div className="mt-8 sm:mt-10">
               <ScreenMarquee screens={study.heroScreens!} />
             </div>
           ) : null}
