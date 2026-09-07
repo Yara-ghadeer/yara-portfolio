@@ -35,6 +35,7 @@ export default function ServiceMarquee({ items }: { items: ServiceItem[] }) {
               <Image
                 src={item.image.src}
                 alt={duplicate ? "" : item.image.alt}
+                aria-hidden={duplicate || undefined}
                 width={item.image.width}
                 height={item.image.height}
                 sizes="(max-width: 640px) 170px, 210px"

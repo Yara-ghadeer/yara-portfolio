@@ -4,7 +4,7 @@ import { ExpandHint } from "./ImageCard";
 import type { CaseImage } from "@/content/cases";
 
 /**
- * One phone screen on a grey tile: the screen sits centred at 90% of the
+ * One phone screen on a grey tile: the screen sits centred at 95% of the
  * tile's height inside a 4:5 box, keeps its 1px divider border, and the whole
  * tile opens the lightbox. Shared by the services grid, the role columns and
  * the checklist card so they read as one family.
@@ -13,7 +13,7 @@ export default function ScreenTile({
   image,
   sizes,
   bgClassName = "bg-canvas",
-  fill = 90,
+  fill = 95,
   padClassName = "p-3",
 }: {
   image: CaseImage;

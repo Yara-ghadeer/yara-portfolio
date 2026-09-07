@@ -35,6 +35,7 @@ export default function ScreenMarquee({ screens }: { screens: CaseImage[] }) {
           <Image
             src={screen.src ?? ""}
             alt={duplicate ? "" : screen.alt}
+            aria-hidden={duplicate || undefined}
             width={screen.width}
             height={screen.height}
             sizes="(max-width: 640px) 200px, 260px"

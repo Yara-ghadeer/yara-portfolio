@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Reveal from "../Reveal";
-import { SECTION_PAD } from "./SectionCard";
+import { SECTION_PAD, SECTION_PAD_X } from "./SectionCard";
 import ImageSlot from "./ImageSlot";
 import ImageCard, { ExpandHint } from "./ImageCard";
 import ZoomableImage from "./ZoomableImage";
@@ -271,7 +271,13 @@ export default function CaseSections({
           case "thesis":
             return (
               <Reveal key={key}>
-                <section className={DARK} style={{ backgroundColor: PURPLE }}>
+                <section
+                  // Deeper than the shared vertical padding: the band holds
+                  // little copy, so it would otherwise sit far shorter than
+                  // its neighbours.
+                  className={`rounded-card py-16 text-white sm:py-24 ${SECTION_PAD_X}`}
+                  style={{ backgroundColor: PURPLE }}
+                >
                   {/* Msool's dark section labels its statement with an eyebrow
                       (SectionCard, labelStyle "eyebrow"), not a heading. */}
                   <p className="text-eyebrow uppercase text-muted">
@@ -568,7 +574,7 @@ export default function CaseSections({
                   {/* Four screens: 2x2 below lg, one row of four from lg with
                       a tighter gap so the tiles sit near the services tiles'
                       width. Bottom-aligned so captions share a line. */}
-                  <ul className="mt-8 grid grid-cols-2 items-end gap-5 sm:gap-6 lg:grid-cols-4 lg:gap-4">
+                  <ul className="mt-8 grid grid-cols-2 items-end gap-5 sm:gap-6 lg:-mx-12 lg:grid-cols-4 lg:gap-4">
                     {section.langs.map((item) => (
                       <li key={item.image.alt}>
                         <ScreenTile

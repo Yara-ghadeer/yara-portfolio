@@ -126,7 +126,7 @@ export default function ScrollyFlow({
                 // so the section ends soon after step 06 rather than leaving a
                 // screenful of trailing space.
                 className={`flex flex-col justify-center scroll-mt-28 ${
-                  i === steps.length - 1 ? "lg:h-[50vh]" : "lg:h-screen"
+                  i === steps.length - 1 ? "lg:h-[30vh]" : "lg:h-[60vh]"
                 } ${PLACEMENT[i]}`}
               >
                 {/* Page grey, no shadow. Below lg every step shows on it; from
