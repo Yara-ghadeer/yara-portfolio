@@ -1170,7 +1170,7 @@ export const cases: CaseStudy[] = [
     // never renders there. A landscape cover, so the card fills its 4:3 box the
     // way the others do rather than showing one portrait screen on its own.
     hero: {
-      src: "/cases/banzeeni/cover.png",
+      src: "/cases/banzeeni/cover.png?v=2",
       alt: "Banzeeni customer app and pilot app home screens, shown on two phones.",
       width: 1200,
       height: 922,
@@ -1179,7 +1179,7 @@ export const cases: CaseStudy[] = [
     labelStyle: "eyebrow",
     heroScreens: [
       {
-        src: "/cases/banzeeni/hero/customer-home.png",
+        src: "/cases/banzeeni/hero/customer-home.png?v=2",
         alt: "Customer home",
         width: 780,
         height: 1688,
@@ -1347,7 +1347,7 @@ export const cases: CaseStudy[] = [
           },
           {
             image: {
-              src: "/cases/banzeeni/hero/customer-home.png",
+              src: "/cases/banzeeni/hero/customer-home.png?v=2",
               alt: "Banzeeni — customer home screen in 2025",
               width: 780,
               height: 1688,
