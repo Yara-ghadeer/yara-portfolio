@@ -65,7 +65,11 @@ export default function IntroSection({
             ) : null}
             {/* Three across from sm, stacked below it. Each screen sits in the
                 shared image card, so it expands like the solution screens. */}
-            <ul className="mt-6 grid grid-cols-1 gap-5 sm:mt-8 sm:grid-cols-3 sm:gap-6">
+            <ul
+              className={`mt-6 grid grid-cols-1 gap-5 sm:mt-8 sm:gap-6 ${
+                intro.gallery.items.length === 2 ? "sm:grid-cols-2" : "sm:grid-cols-3"
+              }`}
+            >
               {intro.gallery.items.map((item) => (
                 <li key={item.image.alt}>
                   {item.image.src ? (

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Reveal from "../Reveal";
 import ImageSlot from "./ImageSlot";
+import ImageCard from "./ImageCard";
 import StaggerReveal from "./StaggerReveal";
 import type { CaseSection, CaptionedImage } from "@/content/cases";
 import MarkedText from "./banzeeni/MarkedText";
@@ -219,37 +220,33 @@ export default function CaseSections({
             return (
               <Reveal key={key}>
                 <section className={CARD}>
-                  <div className="grid gap-8 lg:grid-cols-2 lg:items-center lg:gap-12">
-                    <div>
-                      <h3 className={H3}>{section.heading}</h3>
-                      {body.length ? (
-                        <div className={`mt-4 flex flex-col gap-4 ${BODY}`}>
-                          {body.map((paragraph) => (
-                            <p key={paragraph.slice(0, 40)}>{paragraph}</p>
-                          ))}
-                        </div>
-                      ) : null}
-                    </div>
-                    {/* Fixed height, width from the aspect ratio — the two
-                        screens line up whatever their pixel dimensions. */}
-                    <ul className="flex gap-5 sm:gap-6">
-                      {section.items.map((item) => (
-                        <li key={item.image.alt}>
-                          <Image
-                            src={item.image.src ?? ""}
-                            alt={item.image.alt}
-                            width={item.image.width}
-                            height={item.image.height}
-                            sizes="(max-width: 640px) 130px, 200px"
-                            className="h-[280px] w-auto rounded-[24px] border border-line object-contain sm:h-[420px]"
-                          />
-                          {item.caption ? (
-                            <p className={CAPTION}>{item.caption}</p>
-                          ) : null}
-                        </li>
+                  {/* Same shape as the intro: an eyebrow, the copy at full
+                      width, then the screens in the shared card below. */}
+                  <p className={EYEBROW}>{section.heading}</p>
+                  {body.length ? (
+                    <div className={`mt-4 flex max-w-[720px] flex-col gap-4 ${BODY}`}>
+                      {body.map((paragraph) => (
+                        <p key={paragraph.slice(0, 40)}>{paragraph}</p>
                       ))}
-                    </ul>
-                  </div>
+                    </div>
+                  ) : null}
+                  <ul className={`grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 ${BLOCK}`}>
+                    {section.items.map((item) => (
+                      <li key={item.image.alt}>
+                        {item.image.src ? (
+                          <ImageCard
+                            image={{ ...item.image, src: item.image.src }}
+                            sizes="(max-width: 640px) 100vw, 420px"
+                          />
+                        ) : (
+                          <ImageSlot image={item.image} sizes="420px" />
+                        )}
+                        {item.caption ? (
+                          <p className={CAPTION}>{item.caption}</p>
+                        ) : null}
+                      </li>
+                    ))}
+                  </ul>
                 </section>
               </Reveal>
             );

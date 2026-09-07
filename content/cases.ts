@@ -1223,14 +1223,6 @@ export const cases: CaseStudy[] = [
         items: [
           {
             image: {
-              src: "/cases/banzeeni/before/old-01.png",
-              alt: "Old customer app — home",
-              width: 780,
-              height: 1688,
-            },
-          },
-          {
-            image: {
               src: "/cases/banzeeni/before/old-02.png",
               alt: "Old customer app — order sheet with validation error",
               width: 780,
@@ -1317,7 +1309,7 @@ export const cases: CaseStudy[] = [
         kind: "beforeAfter",
         heading: "The home screen, before and after",
         body: [
-          "Same job, half the decisions.",
+          "Same job. A starting point instead of a map.",
           "The map moved out of the way. Services are the first thing you see, the order starts with one tap, and your vehicles are already there. Nothing asks for input until you've chosen what you want.",
         ],
         items: [
