@@ -1741,14 +1741,14 @@ export const cases: CaseStudy[] = [
         heading: "The website",
         body: "The same system on the web: the seven services, the same type scale and tokens, and one entry point for downloading either app.",
         wide: {
-          // A full-page capture, 13,610px tall. The card shows the top 600px
+          // A full-page capture, 13,842px tall. The card shows the top 600px
           // of it and crops the rest, so the declared size matters only for
           // the srcset; the box is capped in the renderer.
           image: {
-            src: "/cases/banzeeni/web/website-home-v2.png",
+            src: "/cases/banzeeni/web/website-home-v3.png",
             alt: "Banzeeni — website home page",
             width: 2880,
-            height: 13610,
+            height: 13842,
           },
           caption:
             "Home page — the service label cycles through all seven services.",
