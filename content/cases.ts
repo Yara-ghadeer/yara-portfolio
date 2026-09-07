@@ -237,8 +237,9 @@ export type CaseSection =
       kind: "foundations";
       heading: string;
       body?: string;
-      pair: CaptionedImage[];
+      /** Full-width board first, then the pair side by side from lg. */
       wide?: CaptionedImage;
+      pair: CaptionedImage[];
       subheading?: string;
       subbody?: string;
       langs: CaptionedImage[];
@@ -1647,15 +1648,17 @@ export const cases: CaseStudy[] = [
         kind: "foundations",
         heading: "Foundations",
         body: "There was no design system when I joined. I built one from scratch for mobile and web: type scale, colour tokens, icon set, components, and rules for three languages and two modes.",
-        pair: [
-          {
-            image: {
-              src: "/cases/banzeeni/foundations/typography.svg",
-              alt: "Banzeeni — type scale",
-              width: 1200,
-              height: 700,
-            },
+        wide: {
+          image: {
+            src: "/cases/banzeeni/foundations/typography.svg",
+            alt: "Banzeeni — type scale",
+            width: 1600,
+            height: 700,
           },
+          caption:
+            "One scale across English, Arabic and Kurdish, sized so all three set at the same optical weight.",
+        },
+        pair: [
           {
             image: {
               src: "/cases/banzeeni/foundations/colors.svg",
@@ -1663,16 +1666,20 @@ export const cases: CaseStudy[] = [
               width: 1200,
               height: 599,
             },
+            caption:
+              "Five steps per ramp so states could be built from tokens instead of new hex values.",
+          },
+          {
+            image: {
+              src: "/cases/banzeeni/foundations/icons.svg",
+              alt: "Banzeeni — icon set",
+              width: 1200,
+              height: 400,
+            },
+            caption:
+              "Outline only, single weight, drawn at 24px for gloved taps in daylight.",
           },
         ],
-        wide: {
-          image: {
-            src: "/cases/banzeeni/foundations/icons.svg",
-            alt: "Banzeeni — icon set",
-            width: 1200,
-            height: 400,
-          },
-        },
         subheading: "Three languages, two modes",
         subbody:
           "English, Arabic and Kurdish, LTR and RTL, light and dark — one screen, four ways. Every component was built to mirror, and the type scale was tuned so Arabic and Kurdish sit at the same visual weight as English.",

@@ -66,6 +66,30 @@ function Caption({
   );
 }
 
+/** A foundations board: a white card with a hairline, the artwork inside,
+ *  and one micro line under the card. Fills its grid cell so paired boards
+ *  share a height, with the artwork centred in whatever is left. */
+function Board({ item, sizes }: { item: CaptionedImage; sizes: string }) {
+  return (
+    <figure className="flex h-full flex-col">
+      <div className="flex flex-1 items-center rounded-[20px] border border-line bg-white p-4 sm:p-6">
+        <Image
+          src={item.image.src ?? ""}
+          alt={item.image.alt}
+          width={item.image.width}
+          height={item.image.height}
+          sizes={sizes}
+          unoptimized={item.image.src?.endsWith(".svg")}
+          className="h-auto w-full"
+        />
+      </div>
+      {item.caption ? (
+        <figcaption className={CAPTION}>{item.caption}</figcaption>
+      ) : null}
+    </figure>
+  );
+}
+
 function Head({ heading, body }: { heading: string; body?: string }) {
   return (
     <>
@@ -432,36 +456,33 @@ export default function CaseSections({
             return (
               <Reveal key={key}>
                 <section className={CARD}>
-                  <Head heading={section.heading} body={section.body} />
-                  {/* One board per card, stacked: white on the grey, framed
-                      by the same line the screens use. No label of its own —
-                      each board carries its title in the artwork. */}
+                  <p className={EYEBROW}>{section.heading}</p>
+                  {section.body ? (
+                    <p className={`mt-4 max-w-[720px] ${BODY}`}>{section.body}</p>
+                  ) : null}
+                  {/* Each board is its own white card on the section, with one
+                      line under it. The wide board first, then the pair side
+                      by side from lg, stretched to one height. */}
                   <div className={`flex flex-col gap-8 ${BLOCK}`}>
-                    {[...section.pair, ...(section.wide ? [section.wide] : [])]
-                      .filter((item) => item.image.src)
-                      .map((item) => (
-                        <figure
-                          key={item.image.alt}
-                          className="rounded-[24px] bg-[#F2F1F6] p-10"
-                        >
-                          <div className="flex justify-center">
-                            <Image
-                              src={item.image.src ?? ""}
-                              alt={item.image.alt}
-                              width={item.image.width}
-                              height={item.image.height}
-                              sizes="(max-width: 1051px) 100vw, 811px"
-                              unoptimized={item.image.src?.endsWith(".svg")}
-                              className="h-auto w-full rounded-[12px] border border-line bg-white"
-                            />
-                          </div>
-                        </figure>
-                      ))}
+                    {section.wide?.image.src ? (
+                      <Board item={section.wide} sizes="(max-width: 1051px) 100vw, 891px" />
+                    ) : null}
+                    <div className="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-6">
+                      {section.pair
+                        .filter((item) => item.image.src)
+                        .map((item) => (
+                          <Board
+                            key={item.image.alt}
+                            item={item}
+                            sizes="(max-width: 1023px) 100vw, 430px"
+                          />
+                        ))}
+                    </div>
                   </div>
                   {section.subheading ? (
-                    <h3 className="mt-12 text-subtitle sm:mt-16">
+                    <p className={`${EYEBROW} mt-12 sm:mt-16`}>
                       {section.subheading}
-                    </h3>
+                    </p>
                   ) : null}
                   {section.subbody ? (
                     <p className={`mt-4 max-w-[720px] ${BODY}`}>
