@@ -7,7 +7,7 @@ import type { CaseSection, CaptionedImage } from "@/content/cases";
 import MarkedText from "./banzeeni/MarkedText";
 import Pill from "./banzeeni/Pill";
 import ScrollyFlow from "./banzeeni/ScrollyFlow";
-import DriftingScreens from "./banzeeni/DriftingScreens";
+import ScreenTile from "./ScreenTile";
 import ServiceRail from "./banzeeni/ServiceRail";
 
 /** Banzeeni purple — the two dark bands and the persona initial. */
@@ -290,49 +290,45 @@ export default function CaseSections({
                       <MarkedText text={section.body} phrase={section.mark} />
                     </p>
                   ) : null}
-                  <div
-                    className={`grid gap-10 lg:grid-cols-[2fr_3fr] lg:items-start lg:gap-12 ${BLOCK}`}
+                  {section.fanHeading ? (
+                    <p className={`${EYEBROW} ${BLOCK}`}>{section.fanHeading}</p>
+                  ) : null}
+                  {section.fanBody ? (
+                    <p className={`mt-4 max-w-[720px] ${BODY}`}>
+                      {section.fanBody}
+                    </p>
+                  ) : null}
+                  {/* One column per role, the same tile as the services grid.
+                      Stacks full width below lg. */}
+                  <ul
+                    className={`grid grid-cols-1 gap-8 lg:grid-cols-3 lg:gap-6 ${
+                      section.fanHeading || section.fanBody ? "mt-6 sm:mt-8" : BLOCK
+                    }`}
                   >
-                    <div>
-                      {section.fanHeading ? (
-                        <h3 className={H3}>{section.fanHeading}</h3>
-                      ) : null}
-                      <dl className="mt-6 flex flex-col gap-5 sm:mt-8">
-                        {section.rows.map((row) => (
-                          <div key={row.name}>
-                            <dt className={H4}>{row.name}</dt>
-                            <dd className={`mt-2 ${BODY}`}>{row.body}</dd>
-                          </div>
-                        ))}
-                      </dl>
-                    </div>
-                    {/* A role with no screen yet still gets its row in the
-                        list; it just contributes nothing to the fan. */}
-                    <DriftingScreens
-                      images={section.rows.flatMap((row) =>
-                        row.images[0] ? [row.images[0]] : [],
-                      )}
-                    />
-                  </div>
+                    {section.rows.map((row) => (
+                      <li key={row.name}>
+                        {row.images[0] ? (
+                          <ScreenTile
+                            image={row.images[0]}
+                            sizes="(max-width: 1024px) 100vw, 320px"
+                          />
+                        ) : null}
+                        <h3 className={`mt-4 ${H4}`}>{row.name}</h3>
+                        <p className={`mt-1 ${META}`}>{row.body}</p>
+                      </li>
+                    ))}
+                  </ul>
 
                   {section.note ? (
-                    <div className="mt-12 grid gap-8 rounded-[24px] bg-canvas p-12 sm:mt-16 lg:grid-cols-[1.4fr_1fr] lg:items-center">
-                      <div>
-                        <h3 className={H3}>{section.note.title}</h3>
-                        <p className={`mt-4 ${BODY}`}>{section.note.body}</p>
-                      </div>
-                      {/* Capped by height, not width — the screen keeps its
-                          own aspect and sits against the right edge. */}
-                      <div className="flex justify-end">
-                        <Image
-                          src={section.note.image.src ?? ""}
-                          alt={section.note.image.alt}
-                          width={section.note.image.width}
-                          height={section.note.image.height}
-                          sizes="240px"
-                          unoptimized={section.note.image.src?.endsWith(".svg")}
-                          className="max-h-[520px] w-auto rounded-[24px] border border-line"
-                        />
+                    <div className="mt-12 rounded-[24px] bg-canvas p-6 sm:mt-16 sm:p-12">
+                      <p className={EYEBROW}>{section.note.title}</p>
+                      <p className={`mt-4 max-w-[720px] ${BODY}`}>
+                        {section.note.body}
+                      </p>
+                      {/* Same tile as the role columns, capped to one column's
+                          width so a lone screen doesn't balloon. */}
+                      <div className="mt-8 max-w-[320px]">
+                        <ScreenTile image={section.note.image} sizes="320px" />
                       </div>
                     </div>
                   ) : null}

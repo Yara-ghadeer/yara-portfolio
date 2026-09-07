@@ -205,8 +205,10 @@ export type CaseSection =
       heading: string;
       body?: string;
       mark?: string;
-      /** Left-column heading for the fanned-screens layout. */
+      /** Eyebrow above the role grid. */
       fanHeading?: string;
+      /** One line under that eyebrow, before the grid. */
+      fanBody?: string;
       rows: RoleRow[];
       note?: { title: string; body: string; image: CaseImage };
     }
@@ -1187,12 +1189,6 @@ export const cases: CaseStudy[] = [
         height: 1688,
       },
       {
-        src: "/cases/banzeeni/hero/checklist.png",
-        alt: "Daily safety checklist",
-        width: 780,
-        height: 1688,
-      },
-      {
         src: "/cases/banzeeni/hero/transport.png",
         alt: "Choose your ride",
         width: 780,
@@ -1490,6 +1486,8 @@ export const cases: CaseStudy[] = [
         kind: "roles",
         heading: "The other side of the order",
         fanHeading: "Three roles, one shell",
+        fanBody:
+          "Same nav bar, same card structure, same single primary button — only the job changes.",
         body: "Every customer order lands with someone. The driver app serves three roles from one shell, and each screen shows one primary action at a time.",
         rows: [
           {

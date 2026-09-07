@@ -244,54 +244,9 @@
     transition: opacity 300ms ease-out;
   }
 
-  /* Fanned home screens drift up at three different rates as the section
-     passes the viewport. Scroll-driven, so no scroll listener is involved;
-     browsers without support simply get the static fan. */
-  @supports (animation-timeline: view()) {
-    .drift-1,
-    .drift-2,
-    .drift-3 {
-      animation: linear both;
-      animation-timeline: view();
-    }
-
-    .drift-1 {
-      animation-name: drift-40;
-    }
-    .drift-2 {
-      animation-name: drift-80;
-    }
-    .drift-3 {
-      animation-name: drift-120;
-    }
-  }
-
-  @keyframes drift-40 {
-    to {
-      transform: translateY(-40px);
-    }
-  }
-  @keyframes drift-80 {
-    to {
-      transform: translateY(-80px);
-    }
-  }
-  @keyframes drift-120 {
-    to {
-      transform: translateY(-120px);
-    }
-  }
-
   @media (prefers-reduced-motion: reduce) {
     .scrolly-phone img {
       transition: none;
-    }
-
-    .drift-1,
-    .drift-2,
-    .drift-3 {
-      animation: none;
-      transform: none;
     }
   }
 }
