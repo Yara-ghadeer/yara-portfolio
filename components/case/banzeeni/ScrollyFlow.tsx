@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { SCREEN_IMG, SCREEN_TILE, SCREEN_TILE_BG } from "../ScreenTile";
 import { useEffect, useRef, useState } from "react";
 import type { FlowStep } from "@/content/cases";
 
@@ -74,24 +75,21 @@ export default function ScrollyFlow({
         <div className="hidden lg:col-start-2 lg:row-span-6 lg:row-start-1 lg:block">
           <div className="sticky top-28">
             {/*
-              The screens are mostly white, so they need something to sit on.
-              The panel stands 70vh plus 2rem tall and the screens are inset by
-              that 2rem, which leaves them exactly 70vh and the grey a margin on
-              every side. The inset has to be stated: an absolutely positioned
-              child is laid out against the padding box, so the panel's own
-              padding would not have held it off the edges.
-
-              Height drives the size and the width follows the ratio, rather
-              than both being auto — auto sizing uses whichever candidate the
-              browser happened to fetch and never scales it up, which left the
-              one half-scale export visibly smaller than the rest. It is stated
-              as 70vh rather than h-full: a percentage height resolves against
-              the whole padding box, which would swallow the inset again.
+              The screens are mostly white, so they sit on the shared grey
+              screen tile (ScreenTile's SCREEN_TILE): 12px padding on every
+              side, the screen filling the inner width at its own ratio, and the
+              tile's height following from that. Width drives the size rather
+              than both axes being auto — auto sizing uses whichever candidate
+              the browser happened to fetch and never scales it up, which left
+              the one half-scale export visibly smaller than the rest.
 
               Opacity stays on the image: the crossfade is a `.scrolly-phone
               img` rule in globals.css.
             */}
-            <div className="scrolly-phone relative h-[calc(70vh+2rem)] w-full rounded-[24px] bg-canvas">
+            <div className={`scrolly-phone grid w-full ${SCREEN_TILE} ${SCREEN_TILE_BG}`}>
+              {/* All the screens share one grid cell, so they stack for the
+                  crossfade while the tile's height is the screen plus the
+                  padding — no empty band. */}
               {steps.map((step, i) =>
                 step.image.src ? (
                   <Image
@@ -102,7 +100,7 @@ export default function ScrollyFlow({
                     width={step.image.width}
                     height={step.image.height}
                     sizes="300px"
-                    className="absolute inset-4 m-auto h-[70vh] w-auto rounded-screen border border-line object-contain"
+                    className={`col-start-1 row-start-1 h-auto w-full ${SCREEN_IMG}`}
                     style={{ opacity: i === active ? 1 : 0 }}
                   />
                 ) : null,
@@ -153,14 +151,16 @@ export default function ScrollyFlow({
 
                 {/* Each step carries its own screen below lg. */}
                 {step.image.src ? (
-                  <Image
-                    src={step.image.src}
-                    alt={step.image.alt}
-                    width={step.image.width}
-                    height={step.image.height}
-                    sizes="300px"
-                    className="mx-auto mt-5 h-auto w-[78%] rounded-screen border border-line lg:hidden"
-                  />
+                  <div className={`mx-auto mt-5 w-[78%] lg:hidden ${SCREEN_TILE} ${SCREEN_TILE_BG}`}>
+                    <Image
+                      src={step.image.src}
+                      alt={step.image.alt}
+                      width={step.image.width}
+                      height={step.image.height}
+                      sizes="300px"
+                      className={`h-auto w-full ${SCREEN_IMG}`}
+                    />
+                  </div>
                 ) : null}
               </li>
             );

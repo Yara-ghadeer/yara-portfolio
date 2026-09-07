@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { ServiceItem } from "@/content/cases";
+import { SCREEN_IMG, SCREEN_TILE, SCREEN_TILE_BG } from "../ScreenTile";
 
 /**
  * The seven service screens as a self-scrolling band, built the same way as
@@ -30,7 +31,7 @@ export default function ServiceMarquee({ items }: { items: ServiceItem[] }) {
           key={`${duplicate ? "copy" : "orig"}-${item.name}`}
           className="shrink-0"
         >
-          <div className="rounded-[20px] bg-canvas p-3 sm:p-[13px]">
+          <div className={`${SCREEN_TILE} ${SCREEN_TILE_BG}`}>
             {item.image.src ? (
               <Image
                 src={item.image.src}
@@ -40,7 +41,7 @@ export default function ServiceMarquee({ items }: { items: ServiceItem[] }) {
                 height={item.image.height}
                 sizes="(max-width: 640px) 170px, 210px"
                 // 85% of the hero marquee's 420 / 560.
-                className="h-[357px] w-auto rounded-screen border border-line object-contain sm:h-[476px]"
+                className={`h-[357px] w-auto object-contain sm:h-[476px] ${SCREEN_IMG}`}
               />
             ) : null}
           </div>

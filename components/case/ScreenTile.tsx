@@ -4,30 +4,37 @@ import { ExpandHint } from "./ImageCard";
 import type { CaseImage } from "@/content/cases";
 
 /**
- * One phone screen on a grey tile: the screen sits centred at 95% of the
- * tile's height inside a 4:5 box, keeps its 1px divider border, and the whole
- * tile opens the lightbox. Shared by the services grid, the role columns and
- * the checklist card so they read as one family.
+ * The one screen-tile treatment: 20px corners and 12px padding on all four
+ * sides. Every phone screen on a tile — hero marquee, fuel flow, services
+ * band, role columns, checklist, language screens — uses these, so the inset
+ * is the same everywhere and nothing can drift per section.
+ */
+export const SCREEN_TILE = "rounded-[20px] p-3";
+/** Default tile fill; a section may pass another grey. */
+export const SCREEN_TILE_BG = "bg-canvas";
+/** The screen itself: the shared 16px `screen` radius and its 1px divider. */
+export const SCREEN_IMG = "rounded-screen border border-line";
+
+/**
+ * One phone screen on a grey tile. The screen fills the tile's inner width
+ * and keeps its own aspect, so the tile's height is the screen plus the
+ * padding — no empty band above or below. The whole tile opens the lightbox.
+ * Shared by the role columns, the checklist card and the language screens so
+ * they read as one family.
  */
 export default function ScreenTile({
   image,
   sizes,
-  bgClassName = "bg-canvas",
-  fill = 95,
-  padClassName = "p-3",
+  bgClassName = SCREEN_TILE_BG,
 }: {
   image: CaseImage;
   sizes: string;
   /** Tile fill. Defaults to the canvas grey. */
   bgClassName?: string;
-  /** Screen height as a share of the tile box, in percent. */
-  fill?: 90 | 95;
-  /** Tile padding. Defaults to 12px. */
-  padClassName?: string;
 }) {
   if (!image.src) {
     return (
-      <div className={`rounded-[20px] ${padClassName} ${bgClassName}`}>
+      <div className={`${SCREEN_TILE} ${bgClassName}`}>
         <ImageSlot image={image} sizes={sizes} />
       </div>
     );
@@ -38,11 +45,9 @@ export default function ScreenTile({
       sizes={sizes}
       unoptimized={image.src.endsWith(".svg")}
       overlayClassName="bg-ink/80"
-      className={`flex w-full flex-col rounded-[20px] text-left ${padClassName} ${bgClassName}`}
-      imageWrapperClassName={`relative block aspect-[4/5] w-full [&_img]:absolute [&_img]:inset-0 [&_img]:m-auto ${
-        fill === 95 ? "[&_img]:h-[95%]" : "[&_img]:h-[90%]"
-      } [&_img]:w-auto [&_img]:rounded-screen [&_img]:border [&_img]:border-line [&_img]:object-contain`}
-      after={<ExpandHint />}
+      className={`relative flex w-full flex-col text-left ${SCREEN_TILE} ${bgClassName}`}
+      imageWrapperClassName="block w-full [&_img]:h-auto [&_img]:w-full [&_img]:rounded-screen [&_img]:border [&_img]:border-line"
+      after={<ExpandHint overlay />}
     />
   );
 }

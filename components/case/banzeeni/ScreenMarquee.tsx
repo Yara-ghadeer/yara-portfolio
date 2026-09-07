@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { CaseImage } from "@/content/cases";
+import { SCREEN_IMG, SCREEN_TILE, SCREEN_TILE_BG } from "../ScreenTile";
 
 /**
  * Full-bleed band of app screens that scrolls itself.
@@ -10,9 +11,9 @@ import type { CaseImage } from "@/content/cases";
  * hover, and under prefers-reduced-motion it stops and the band becomes a
  * normal horizontal scroller instead.
  *
- * No background of its own — the band inherits the page colour, so it reads as
- * a strip of screens rather than a panel. Screens sit whole, rounded on all
- * four corners, with room beneath before the next section starts.
+ * The band has no background of its own; each screen sits on the shared grey
+ * screen tile (see ScreenTile), so the inset round the screen matches every
+ * other tile on the page.
  *
  * Height is fixed with `width: auto` and object-contain, so a screen exported
  * at a different aspect ratio sits narrower or wider rather than stretching.
@@ -32,15 +33,17 @@ export default function ScreenMarquee({ screens }: { screens: CaseImage[] }) {
           key={`${duplicate ? "copy" : "orig"}-${screen.src}`}
           className="shrink-0"
         >
-          <Image
-            src={screen.src ?? ""}
-            alt={duplicate ? "" : screen.alt}
-            aria-hidden={duplicate || undefined}
-            width={screen.width}
-            height={screen.height}
-            sizes="(max-width: 640px) 200px, 260px"
-            className="h-[420px] w-auto rounded-screen border border-line object-contain sm:h-[560px]"
-          />
+          <div className={`${SCREEN_TILE} ${SCREEN_TILE_BG}`}>
+            <Image
+              src={screen.src ?? ""}
+              alt={duplicate ? "" : screen.alt}
+              aria-hidden={duplicate || undefined}
+              width={screen.width}
+              height={screen.height}
+              sizes="(max-width: 640px) 200px, 260px"
+              className={`h-[420px] w-auto object-contain sm:h-[560px] ${SCREEN_IMG}`}
+            />
+          </div>
         </li>
       ))}
     </ul>

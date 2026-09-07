@@ -429,8 +429,6 @@ export default function CaseSections({
                       <ScreenTile
                         image={section.note.image}
                         sizes="(max-width: 1024px) 100vw, 320px"
-                        fill={95}
-                        padClassName="p-2"
                       />
                     </div>
                   ) : null}
@@ -584,7 +582,6 @@ export default function CaseSections({
                           image={item.image}
                           sizes="(max-width: 1024px) 45vw, 440px"
                           bgClassName="bg-[#EFEFEF]"
-                          fill={95}
                         />
                         {item.caption ? (
                           <p className="mt-3 text-center text-micro font-medium text-ink">
