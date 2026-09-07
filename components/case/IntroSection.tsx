@@ -118,9 +118,9 @@ export default function IntroSection({
                 </li>
               ))}
             </ul>
-            {/* Same treatment as `closing` above — Msool's statement line. */}
+            {/* The reflection closer, as on Msool: 1.3x body in the ink. */}
             {intro.quotes.note ? (
-              <p className="mt-12 max-w-[720px] text-body text-[#3D3D3D]">
+              <p className="mt-12 max-w-[720px] text-reflection">
                 {intro.quotes.note}
               </p>
             ) : null}

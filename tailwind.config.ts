@@ -16,6 +16,9 @@ const config: Config = {
         subtle: "#8A8A8A",
         muted: "#9A9A9E",
         line: "#E3E3E5",
+        // Statement grey: the hero tagline and pull quotes. Darker than
+        // subtle, lighter than ink, so a supporting line reads as one.
+        statement: "#3D3D3D",
       },
       fontFamily: {
         sans: ["var(--font-kumbh)", "ui-sans-serif", "system-ui", "sans-serif"],

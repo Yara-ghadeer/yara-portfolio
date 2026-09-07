@@ -107,7 +107,7 @@ export default function CaseHero({ study }: { study: CaseStudy }) {
           </div>
 
           {/* Body size at weight 500 — a supporting line, not a second headline. */}
-          <p className="mt-4 max-w-[800px] text-bodysm font-medium text-[#3D3D3D] sm:mt-5">
+          <p className="mt-4 max-w-[800px] text-bodysm font-medium text-statement sm:mt-5">
             {study.tagline}
           </p>
 

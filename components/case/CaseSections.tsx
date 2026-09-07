@@ -38,7 +38,7 @@ const META_DARK = "text-micro text-muted";
 /** Msool: `rounded-[24px] … px-6 py-6` on its Segments cards, on the page grey. */
 const CARD_LIGHT = "rounded-[24px] bg-canvas px-6 py-6";
 /** Msool's statement line — the tagline treatment used for pull quotes. */
-const QUOTE = "text-body text-[#3D3D3D]";
+const QUOTE = "text-body text-statement";
 /** IntroSection's caption treatment. */
 const CAPTION = "mt-4 text-micro text-subtle";
 /** Msool: content sits `mt-6 sm:mt-8` under its label; blocks `mt-10 sm:mt-12`. */
