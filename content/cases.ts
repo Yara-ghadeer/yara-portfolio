@@ -1769,15 +1769,14 @@ export const cases: CaseStudy[] = [
         },
         stats: [
           {
-            value: "4.1★",
-            label: "Google Play · 67 reviews",
+            value: "100K+",
+            label: "customers",
           },
           {
-            value: "10K+",
-            label: "downloads",
+            value: "200K+",
+            label: "services delivered",
           },
         ],
-        statsNote: "Google Play, July 2026.",
         closing:
           "One rule, seven services, two apps. The system was the deliverable — the screens were just where it showed.",
       },
