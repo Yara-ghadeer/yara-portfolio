@@ -9,7 +9,7 @@ import MarkedText from "./banzeeni/MarkedText";
 import Pill from "./banzeeni/Pill";
 import ScrollyFlow from "./banzeeni/ScrollyFlow";
 import ScreenTile from "./ScreenTile";
-import ServiceRail from "./banzeeni/ServiceRail";
+import ServiceMarquee from "./banzeeni/ServiceMarquee";
 
 /** Banzeeni purple — the two dark bands and the persona initial. */
 const PURPLE = "var(--bz-purple)";
@@ -275,7 +275,7 @@ export default function CaseSections({
                     <p className={`${EYEBROW} ${BLOCK}`}>{section.eyebrow}</p>
                   ) : null}
                   <div className={section.eyebrow ? "mt-6 sm:mt-8" : BLOCK}>
-                    <ServiceRail items={section.items} />
+                    <ServiceMarquee items={section.items} />
                   </div>
                 </section>
               </Reveal>

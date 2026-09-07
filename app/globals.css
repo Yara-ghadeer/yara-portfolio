@@ -213,6 +213,13 @@
     animation: marquee-scroll 50s linear infinite;
   }
 
+  /* The services band: the other way, and slower. Same keyframes, so the
+     reduced-motion and hover rules above cover it too. */
+  .marquee-track.marquee-reverse {
+    animation-duration: 70s;
+    animation-direction: reverse;
+  }
+
   .marquee:hover .marquee-track {
     animation-play-state: paused;
   }

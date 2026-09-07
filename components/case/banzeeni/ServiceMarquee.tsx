@@ -1,0 +1,57 @@
+import Image from "next/image";
+import type { ServiceItem } from "@/content/cases";
+
+/**
+ * The seven service screens as a self-scrolling band, built the same way as
+ * the hero marquee: the track is rendered twice and translated by half its
+ * width, so the loop is seamless. It runs the opposite way to the hero and
+ * slower (see `.marquee-reverse` in globals.css), pauses on hover, and under
+ * prefers-reduced-motion stops and becomes a plain horizontal scroller.
+ *
+ * Each screen sits whole on a grey tile whose height comes from the screen,
+ * with the service name under the tile. No lightbox here — the band is a
+ * strip to read past, not a gallery to open.
+ *
+ * Bleeds to the edges of the section card that holds it, not the viewport:
+ * the card's horizontal padding is cancelled with matching negative margins.
+ */
+export default function ServiceMarquee({ items }: { items: ServiceItem[] }) {
+  const track = (duplicate: boolean) => (
+    <ul
+      className="flex shrink-0 items-start gap-6"
+      aria-hidden={duplicate || undefined}
+    >
+      {items.map((item) => (
+        <li
+          key={`${duplicate ? "copy" : "orig"}-${item.name}`}
+          className="shrink-0"
+        >
+          <div className="rounded-[20px] bg-canvas p-3">
+            {item.image.src ? (
+              <Image
+                src={item.image.src}
+                alt={duplicate ? "" : item.image.alt}
+                width={item.image.width}
+                height={item.image.height}
+                sizes="(max-width: 640px) 170px, 210px"
+                className="h-[360px] w-auto rounded-[24px] border border-line object-contain sm:h-[440px]"
+              />
+            ) : null}
+          </div>
+          <h3 className="mt-4 text-name font-bold">{item.name}</h3>
+        </li>
+      ))}
+    </ul>
+  );
+
+  return (
+    <div className="marquee relative -mx-6 sm:-mx-12">
+      <div className="marquee-viewport">
+        <div className="marquee-track marquee-reverse flex w-max gap-6">
+          {track(false)}
+          {track(true)}
+        </div>
+      </div>
+    </div>
+  );
+}
