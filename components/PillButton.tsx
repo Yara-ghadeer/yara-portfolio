@@ -5,13 +5,22 @@ type Props = {
   children: React.ReactNode;
   external?: boolean;
   className?: string;
+  /** White pill, black text — for the black footer band. */
+  inverted?: boolean;
 };
 
-/** Black pill, white text — the only button style on the site. */
-export default function PillButton({ href, children, external, className = "" }: Props) {
+/** Black pill, white text — the only button style on the site (inverted on black). */
+export default function PillButton({
+  href,
+  children,
+  external,
+  className = "",
+  inverted = false,
+}: Props) {
   // 62px tall with 26px side padding and 20px/500 text — measured off the reference.
   const classes =
-    "inline-flex h-[52px] items-center justify-center rounded-full bg-ink px-6 text-[17px] font-medium text-white sm:h-[62px] sm:px-[26px] sm:text-[20px] sm:tracking-[-0.015em] " +
+    "inline-flex h-[52px] items-center justify-center rounded-full px-6 text-[17px] font-medium sm:h-[62px] sm:px-[26px] sm:text-[20px] sm:tracking-[-0.015em] " +
+    (inverted ? "bg-white text-ink " : "bg-ink text-white ") +
     "transition-transform duration-150 ease-out hover:scale-[1.03] active:scale-[0.98] " +
     className;
 
