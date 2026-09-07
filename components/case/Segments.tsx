@@ -32,7 +32,7 @@ export default function Segments({ segments }: { segments: SegmentGroup }) {
       </div>
 
       {segments.note ? (
-        <p className="mt-5 text-bodysm text-muted sm:mt-6">{segments.note}</p>
+        <p className="mt-5 max-w-measure text-bodysm text-muted sm:mt-6">{segments.note}</p>
       ) : null}
     </div>
   );
