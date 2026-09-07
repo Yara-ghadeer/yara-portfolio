@@ -79,7 +79,8 @@ export type SolutionBlock = {
  * A row of screens under the intro body. `caption` sits above the row; each
  * item may carry its own line underneath.
  */
-export type IntroGallery = { caption?: string; items: CaptionedImage[] };
+/** `caption` renders as an eyebrow; `body` is one line under it, above the row. */
+export type IntroGallery = { caption?: string; body?: string; items: CaptionedImage[] };
 
 /** One full-width image under the intro body, with an optional caption. */
 export type IntroWide = { caption?: string; image: CaseImage };
@@ -1126,7 +1127,7 @@ export const cases: CaseStudy[] = [
     cardLabel: "From two apps to one system",
     meta: {
       role: "Senior Product Designer",
-      timeline: "Feb – Jul 2023",
+      timeline: "Feb – Oct 2023",
       platform: "iOS, Android & Web",
     },
     description:
@@ -1207,11 +1208,13 @@ export const cases: CaseStudy[] = [
     introSection: {
       label: "Where it started",
       body: [
-        "When I joined in February 2023, Banzeeni already had two live apps and a website: a customer app for ordering fuel and car services, and a driver app for the people delivering them. Both were rated poorly on the stores. The reviews said what the interviews said — flows that were hard to follow — and the drivers, often older, under time pressure and not comfortable with apps, struggled most.",
+        "When I joined in February 2023, Banzeeni already had two live apps and a website: a customer app for ordering fuel and car services, and a driver app for the people delivering them.",
+        "Interviews and store reviews said the same thing — the flows were hard to follow. The drivers struggled most: often older, under time pressure, and not comfortable with apps.",
         "I was brought in to redesign both apps and the website from the ground up. That redesign took six months. I stayed two years, through build, handoff, and the work that followed.",
       ],
       gallery: {
         caption: "The customer app when I joined",
+        body: "A map with two products floating on it, three steps stacked in one sheet, and English options inside an Arabic form.",
         items: [
           {
             image: {
@@ -1220,8 +1223,6 @@ export const cases: CaseStudy[] = [
               width: 780,
               height: 1688,
             },
-            caption:
-              "A map with two products floating on it. No clear place to start.",
           },
           {
             image: {
@@ -1230,7 +1231,6 @@ export const cases: CaseStudy[] = [
               width: 780,
               height: 1688,
             },
-            caption: "Three steps stacked in one sheet.",
           },
           {
             image: {
@@ -1239,7 +1239,6 @@ export const cases: CaseStudy[] = [
               width: 780,
               height: 1688,
             },
-            caption: "English options in an Arabic form.",
           },
         ],
       },

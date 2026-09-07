@@ -1,5 +1,6 @@
 import Reveal from "../Reveal";
 import ImageSlot from "./ImageSlot";
+import ImageCard from "./ImageCard";
 import MarkedText from "./banzeeni/MarkedText";
 import type { IntroSection as IntroSectionContent } from "@/content/cases";
 
@@ -55,23 +56,26 @@ export default function IntroSection({
         */}
         {intro.gallery ? (
           <div className="mt-12 sm:mt-14">
+            {/* Eyebrow, matching the quotes label below. */}
             {intro.gallery.caption ? (
-              <p className={`mb-5 ${CAPTION_PLAIN}`}>{intro.gallery.caption}</p>
+              <p className={LABEL}>{intro.gallery.caption}</p>
             ) : null}
-            {/* Three across from sm; below that it scrolls sideways. */}
-            <ul className="flex gap-5 overflow-x-auto pb-2 sm:grid sm:grid-cols-3 sm:gap-6 sm:overflow-visible sm:pb-0">
+            {intro.gallery.body ? (
+              <p className="mt-4 max-w-[720px] text-bodysm">{intro.gallery.body}</p>
+            ) : null}
+            {/* Three across from sm, stacked below it. Each screen sits in the
+                shared image card, so it expands like the solution screens. */}
+            <ul className="mt-6 grid grid-cols-1 gap-5 sm:mt-8 sm:grid-cols-3 sm:gap-6">
               {intro.gallery.items.map((item) => (
-                <li
-                  key={item.image.alt}
-                  className="w-[200px] shrink-0 sm:w-auto"
-                >
-                  {/* Screenshots, not transparent mockups — a hairline keeps
-                      the light UI from bleeding into the white card. */}
-                  <ImageSlot
-                    image={item.image}
-                    sizes="(max-width: 640px) 200px, 30vw"
-                    className="border border-line"
-                  />
+                <li key={item.image.alt}>
+                  {item.image.src ? (
+                    <ImageCard
+                      image={{ ...item.image, src: item.image.src }}
+                      sizes="(max-width: 640px) 100vw, 300px"
+                    />
+                  ) : (
+                    <ImageSlot image={item.image} sizes="300px" />
+                  )}
                   {item.caption ? (
                     <p className={CAPTION}>{item.caption}</p>
                   ) : null}
