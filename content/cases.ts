@@ -192,7 +192,14 @@ export type CaseSection =
     }
   | { kind: "scrolly"; heading: string; steps: FlowStep[] }
   | { kind: "steps"; heading: string; steps: FlowStep[] }
-  | { kind: "carousel"; heading: string; body?: string; items: ServiceItem[] }
+  | {
+      kind: "carousel";
+      heading: string;
+      body?: string;
+      /** Eyebrow between the lead and the screens. */
+      eyebrow?: string;
+      items: ServiceItem[];
+    }
   | {
       kind: "roles";
       heading: string;
@@ -1405,6 +1412,7 @@ export const cases: CaseStudy[] = [
         kind: "carousel",
         heading: "Same skeleton, seven services",
         body: "Once the fuel flow worked, every other service was the same pattern with different questions in the middle.",
+        eyebrow: "The one step that changes",
         items: [
           {
             name: "Fuel delivery",

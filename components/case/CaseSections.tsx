@@ -8,6 +8,7 @@ import MarkedText from "./banzeeni/MarkedText";
 import Pill from "./banzeeni/Pill";
 import ScrollyFlow from "./banzeeni/ScrollyFlow";
 import DriftingScreens from "./banzeeni/DriftingScreens";
+import ServiceRail from "./banzeeni/ServiceRail";
 
 /** Banzeeni purple — the two dark bands and the persona initial. */
 const PURPLE = "#4A1D6B";
@@ -269,26 +270,12 @@ export default function CaseSections({
               <Reveal key={key}>
                 <section className={CARD}>
                   <Head heading={section.heading} body={section.body} />
-                  <ul
-                    className={`flex snap-x snap-mandatory gap-5 overflow-x-auto pb-3 sm:gap-6 ${BLOCK}`}
-                  >
-                    {section.items.map((item) => (
-                      <li
-                        key={item.name}
-                        className="w-[200px] shrink-0 snap-start sm:w-[240px]"
-                      >
-                        {/* w-full inside the 200/240px card, so a full-size
-                            export renders at the card's width, not its own. */}
-                        <ImageSlot
-                          image={item.image}
-                          sizes="240px"
-                          className="border border-line"
-                        />
-                        <p className={`mt-4 ${H4}`}>{item.name}</p>
-                        <p className={`mt-1 ${META}`}>{item.line}</p>
-                      </li>
-                    ))}
-                  </ul>
+                  {section.eyebrow ? (
+                    <p className={`${EYEBROW} ${BLOCK}`}>{section.eyebrow}</p>
+                  ) : null}
+                  <div className={section.eyebrow ? "mt-6 sm:mt-8" : BLOCK}>
+                    <ServiceRail items={section.items} />
+                  </div>
                 </section>
               </Reveal>
             );
