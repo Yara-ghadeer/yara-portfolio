@@ -605,6 +605,7 @@ export default function CaseSections({
                         unoptimized={section.wide.image.src.endsWith(".svg")}
                         overlayClassName="bg-ink/80"
                         overlayFit="scroll"
+                        hoverScale={false}
                         className={`flex w-full flex-col text-left ${BOARD_CARD}`}
                         imageWrapperClassName="block max-h-[600px] overflow-hidden rounded-[12px] border border-line [&_img]:h-auto [&_img]:w-full"
                         after={<ExpandHint />}

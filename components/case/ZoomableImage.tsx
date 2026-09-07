@@ -28,6 +28,8 @@ type Props = {
    * vertically — for full-page captures far taller than any screen.
    */
   overlayFit?: "contain" | "scroll";
+  /** Nudge the image up by 1% on hover. Off for cards that must sit still. */
+  hoverScale?: boolean;
 };
 
 /**
@@ -48,7 +50,11 @@ export default function ZoomableImage({
   imageWrapperClassName,
   after,
   overlayFit = "contain",
+  hoverScale = true,
 }: Props) {
+  const imgClass = hoverScale
+    ? "h-auto w-full transition-transform duration-300 ease-out group-hover:scale-[1.01]"
+    : "h-auto w-full";
   const [open, setOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -133,7 +139,7 @@ export default function ZoomableImage({
               priority={priority}
               loading={priority ? undefined : "lazy"}
               unoptimized={unoptimized || image.src.endsWith(".svg")}
-              className="h-auto w-full transition-transform duration-300 ease-out group-hover:scale-[1.01]"
+              className={imgClass}
             />
           </span>
         ) : (
@@ -147,7 +153,7 @@ export default function ZoomableImage({
             priority={priority}
             loading={priority ? undefined : "lazy"}
             unoptimized={unoptimized || image.src.endsWith(".svg")}
-            className="h-auto w-full transition-transform duration-300 ease-out group-hover:scale-[1.01]"
+            className={imgClass}
           />
         )}
         {after}
@@ -208,7 +214,7 @@ export default function ZoomableImage({
             onClick={(event) => event.stopPropagation()}
             className={`cursor-default ${
               overlayFit === "scroll"
-                ? "h-auto w-full max-w-[1100px]"
+                ? "h-auto w-full max-w-[1440px]"
                 : "max-h-[90vh] max-w-[90vw] object-contain"
             } ${image.framed ? "" : "rounded-[12px]"}`}
           />
