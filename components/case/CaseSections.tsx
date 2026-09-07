@@ -46,24 +46,6 @@ const CAPTION = "mt-4 text-micro text-subtle";
 /** Msool: content sits `mt-6 sm:mt-8` under its label; blocks `mt-10 sm:mt-12`. */
 const BLOCK = "mt-10 sm:mt-12";
 
-function Caption({
-  item,
-  sizes,
-  imageClassName = "",
-}: {
-  item: CaptionedImage;
-  sizes?: string;
-  /** Extra classes on the image itself — a frame, for instance. */
-  imageClassName?: string;
-}) {
-  return (
-    <div>
-      <ImageSlot image={item.image} sizes={sizes} className={imageClassName} />
-      {item.caption ? <p className={CAPTION}>{item.caption}</p> : null}
-    </div>
-  );
-}
-
 /** A foundations board: a white card with a hairline, the artwork inside,
  *  and one micro line under the card. Fills its grid cell so paired boards
  *  share a height, with the artwork centred in whatever is left. */
