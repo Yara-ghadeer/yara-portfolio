@@ -147,7 +147,7 @@ export default function CaseSections({
                         {section.closing}
                       </p>
                       {section.closingReflection ? (
-                        <p className="mt-8 max-w-[720px] text-reflection">
+                        <p className={`mt-6 max-w-[720px] ${BODY}`}>
                           {section.closingReflection}
                         </p>
                       ) : null}

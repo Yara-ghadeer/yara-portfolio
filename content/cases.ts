@@ -169,7 +169,7 @@ export type CaseSection =
       /** Eyebrow over the closing paragraph. */
       closingLabel?: string;
       closing?: string;
-      /** A reflection-closer line under the closing paragraph. */
+      /** A second paragraph under the closing, set as body. */
       closingReflection?: string;
       /** The brief the research produced, as a dotted list under the closing. */
       brief?: { heading: string; items: string[] };

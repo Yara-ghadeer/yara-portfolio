@@ -48,7 +48,7 @@ export default function ScreenMarquee({ screens }: { screens: CaseImage[] }) {
   return (
     // Negative margins cancel the hero card's px-6 / sm:px-12, so the row of
     // screens runs edge to edge inside the card; the card's overflow-hidden
-    // clips it to the radius. The screens sit straight on the card's grey.
+    // clips it to the radius. The screens sit straight on the white card.
     <div className="marquee relative -mx-6 sm:-mx-12">
       <div className="marquee-viewport">
         <div className="marquee-track flex w-max gap-6">
