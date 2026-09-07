@@ -17,8 +17,9 @@ import type { CaseImage } from "@/content/cases";
  * Height is fixed with `width: auto` and object-contain, so a screen exported
  * at a different aspect ratio sits narrower or wider rather than stretching.
  *
- * Breaking out of the page container needs the viewport-width trick, since the
- * hero sits inside a max-width shell.
+ * The band bleeds to the edges of the hero card that holds it, not the
+ * viewport: the card's horizontal padding is cancelled with matching negative
+ * margins and the card clips the overflow to its own radius.
  */
 export default function ScreenMarquee({ screens }: { screens: CaseImage[] }) {
   const track = (duplicate: boolean) => (
@@ -45,7 +46,10 @@ export default function ScreenMarquee({ screens }: { screens: CaseImage[] }) {
   );
 
   return (
-    <div className="marquee relative ml-[calc(50%-50vw)] mr-[calc(50%-50vw)] w-screen pb-24 pt-12">
+    // Negative margins cancel the hero card's px-6 / sm:px-12, so the band
+    // runs edge to edge inside the card; the card's overflow-hidden clips it to
+    // the radius. No bottom padding — the screens sit flush on the card's foot.
+    <div className="marquee relative -mx-6 pt-12 sm:-mx-12">
       <div className="marquee-viewport">
         <div className="marquee-track flex w-max gap-6">
           {track(false)}

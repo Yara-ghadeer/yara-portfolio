@@ -40,6 +40,13 @@ export default function CaseHero({ study }: { study: CaseStudy }) {
     /** The default hero's white card, matched exactly. */
     const CARD_SURFACE =
       "rounded-card bg-white px-6 pb-12 pt-12 text-ink sm:px-12 sm:pb-16 sm:pt-16";
+    /**
+     * The same card with no bottom padding and its overflow clipped: the
+     * marquee runs edge to edge inside it and sits flush on its foot, so the
+     * card's own radius trims the band's corners.
+     */
+    const CARD_SURFACE_MARQUEE =
+      "overflow-hidden rounded-card bg-white px-6 pt-12 text-ink sm:px-12 sm:pt-16";
     const hasMarquee = Boolean(study.heroScreens?.length);
     const linkIcon = (
       <svg
@@ -71,10 +78,10 @@ export default function CaseHero({ study }: { study: CaseStudy }) {
             !hasMarquee && study.heroSurface === "card" ? CARD_SURFACE : ""
           }
         >
-          {/* With a marquee, the card holds only the title, tagline and meta:
-              the screens run full-bleed below it on the page grey. Without one,
-              the card wraps the hero image too, as before. */}
-          <div className={hasMarquee ? CARD_SURFACE : undefined}>
+          {/* With a marquee, the card holds the title, tagline, meta and the
+              band itself, which bleeds to the card's edges and sits flush on
+              its foot. Without one, the card wraps the hero image as before. */}
+          <div className={hasMarquee ? CARD_SURFACE_MARQUEE : undefined}>
           <div className="flex items-center justify-between gap-6">
             {/* -0.02em: the display token's -0.03em reads tight at 60px here. */}
             <h1 className="text-display tracking-[-0.02em]">{study.name}</h1>
@@ -114,13 +121,15 @@ export default function CaseHero({ study }: { study: CaseStudy }) {
               </div>
             ))}
           </dl>
-          </div>
 
           {hasMarquee ? (
             <div className="mt-12 sm:mt-16">
               <ScreenMarquee screens={study.heroScreens!} />
             </div>
-          ) : (
+          ) : null}
+          </div>
+
+          {hasMarquee ? null : (
             /*
               Served as exported. The mockup carries small UI text that a
               re-encode softens, and at 3x it is already larger than the slot
