@@ -315,26 +315,21 @@ export default function CaseSections({
                         ) : null}
                         <h3 className={`mt-4 ${H4}`}>{row.name}</h3>
                         <p className={`mt-1 ${META}`}>{row.body}</p>
+                        {row.addendum ? (
+                          <>
+                            <p className={`mt-3 ${META}`}>{row.addendum.body}</p>
+                            <div className="mt-4">
+                              <ScreenTile
+                                image={row.addendum.image}
+                                sizes="(max-width: 1024px) 100vw, 320px"
+                              />
+                            </div>
+                          </>
+                        ) : null}
                       </li>
                     ))}
                   </ul>
 
-                  {section.note ? (
-                    <div className="mt-12 rounded-[24px] bg-canvas p-6 sm:mt-16 sm:p-12">
-                      {/* Eyebrow, copy and tile share one 640px column, so the
-                          tile's left edge lines up with the text above it. */}
-                      <div className="max-w-[640px]">
-                        <p className={EYEBROW}>{section.note.title}</p>
-                        <p className={`mt-4 ${BODY}`}>{section.note.body}</p>
-                        <div className="mt-6">
-                          <ScreenTile
-                            image={section.note.image}
-                            sizes="(max-width: 640px) 100vw, 640px"
-                          />
-                        </div>
-                      </div>
-                    </div>
-                  ) : null}
                 </section>
               </Reveal>
             );
