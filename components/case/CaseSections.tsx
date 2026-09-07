@@ -551,15 +551,17 @@ export default function CaseSections({
                       {section.subbody}
                     </p>
                   ) : null}
-                  {/* Four screens: 2x2 below lg, one row from lg, tiles
-                      bottom-aligned so the captions share a line. */}
-                  <ul className="mt-8 grid grid-cols-2 items-end gap-5 sm:gap-6 lg:grid-cols-4">
+                  {/* Four screens in a 2x2 grid at every width: four across
+                      would leave each tile narrower than the page's other
+                      screen tiles. Bottom-aligned so captions share a line. */}
+                  <ul className="mt-8 grid grid-cols-2 items-end gap-5 sm:gap-6">
                     {section.langs.map((item) => (
                       <li key={item.image.alt}>
                         <ScreenTile
                           image={item.image}
-                          sizes="(max-width: 1024px) 45vw, 220px"
+                          sizes="(max-width: 1024px) 45vw, 440px"
                           bgClassName="bg-[#EFEFEF]"
+                          fill={95}
                         />
                         {item.caption ? (
                           <p className={CAPTION}>{item.caption}</p>

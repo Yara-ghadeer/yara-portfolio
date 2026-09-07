@@ -13,11 +13,14 @@ export default function ScreenTile({
   image,
   sizes,
   bgClassName = "bg-canvas",
+  fill = 90,
 }: {
   image: CaseImage;
   sizes: string;
   /** Tile fill. Defaults to the canvas grey. */
   bgClassName?: string;
+  /** Screen height as a share of the tile box, in percent. */
+  fill?: 90 | 95;
 }) {
   if (!image.src) {
     return (
@@ -33,7 +36,9 @@ export default function ScreenTile({
       unoptimized={image.src.endsWith(".svg")}
       overlayClassName="bg-ink/80"
       className={`flex w-full flex-col rounded-[20px] p-3 text-left ${bgClassName}`}
-      imageWrapperClassName="relative block aspect-[4/5] w-full [&_img]:absolute [&_img]:inset-0 [&_img]:m-auto [&_img]:h-[90%] [&_img]:w-auto [&_img]:rounded-[24px] [&_img]:border [&_img]:border-line [&_img]:object-contain"
+      imageWrapperClassName={`relative block aspect-[4/5] w-full [&_img]:absolute [&_img]:inset-0 [&_img]:m-auto ${
+        fill === 95 ? "[&_img]:h-[95%]" : "[&_img]:h-[90%]"
+      } [&_img]:w-auto [&_img]:rounded-[24px] [&_img]:border [&_img]:border-line [&_img]:object-contain`}
       after={<ExpandHint />}
     />
   );
