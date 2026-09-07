@@ -48,9 +48,10 @@ export default function ScreenMarquee({ screens }: { screens: CaseImage[] }) {
   return (
     // Negative margins cancel the hero card's px-6 / sm:px-12, so the band
     // runs edge to edge inside the card and flush to its foot; the card's
-    // overflow-hidden clips it to the radius. The band's own grey matches the
-    // scrolly phone panel, with padding so the screens stand off its edges.
-    <div className="marquee relative -mx-6 bg-[#F2F1F6] py-10 sm:-mx-12 sm:py-12">
+    // overflow-hidden clips it to the radius. The band is the page grey, the
+    // same as the flow's phone panel, with padding so the screens stand off
+    // its edges.
+    <div className="marquee relative -mx-6 bg-canvas py-10 sm:-mx-12 sm:py-12">
       <div className="marquee-viewport">
         <div className="marquee-track flex w-max gap-6">
           {track(false)}

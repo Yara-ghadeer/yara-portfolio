@@ -97,7 +97,7 @@ export default function ScrollyFlow({
               Opacity stays on the image: the crossfade is a `.scrolly-phone
               img` rule in globals.css.
             */}
-            <div className="scrolly-phone relative h-[calc(70vh+2rem)] w-full rounded-[24px] bg-[#F2F1F6]">
+            <div className="scrolly-phone relative h-[calc(70vh+2rem)] w-full rounded-[24px] bg-canvas">
               {steps.map((step, i) =>
                 step.image.src ? (
                   <Image
