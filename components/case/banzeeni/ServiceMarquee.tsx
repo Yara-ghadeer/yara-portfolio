@@ -16,9 +16,13 @@ import type { ServiceItem } from "@/content/cases";
  * the card's horizontal padding is cancelled with matching negative margins.
  */
 export default function ServiceMarquee({ items }: { items: ServiceItem[] }) {
+  // The inter-copy gap lives inside each copy as trailing padding, so the
+  // track is exactly two copies wide and the -50% keyframe lands on the first
+  // tile of the second copy. The band runs in reverse, so it starts at that
+  // keyframe: Fuel delivery sits at the left edge on load, the others follow.
   const track = (duplicate: boolean) => (
     <ul
-      className="flex shrink-0 items-start gap-6"
+      className="flex shrink-0 items-start gap-6 pr-6"
       aria-hidden={duplicate || undefined}
     >
       {items.map((item) => (
@@ -26,7 +30,7 @@ export default function ServiceMarquee({ items }: { items: ServiceItem[] }) {
           key={`${duplicate ? "copy" : "orig"}-${item.name}`}
           className="shrink-0"
         >
-          <div className="rounded-[20px] bg-canvas p-3">
+          <div className="rounded-[20px] bg-canvas p-3 sm:p-[13px]">
             {item.image.src ? (
               <Image
                 src={item.image.src}
@@ -34,11 +38,12 @@ export default function ServiceMarquee({ items }: { items: ServiceItem[] }) {
                 width={item.image.width}
                 height={item.image.height}
                 sizes="(max-width: 640px) 170px, 210px"
-                className="h-[360px] w-auto rounded-[24px] border border-line object-contain sm:h-[440px]"
+                // 85% of the hero marquee's 420 / 560.
+                className="h-[357px] w-auto rounded-[24px] border border-line object-contain sm:h-[476px]"
               />
             ) : null}
           </div>
-          <h3 className="mt-4 text-name font-bold">{item.name}</h3>
+          <h3 className="mt-3 text-name font-bold">{item.name}</h3>
         </li>
       ))}
     </ul>
@@ -47,7 +52,7 @@ export default function ServiceMarquee({ items }: { items: ServiceItem[] }) {
   return (
     <div className="marquee relative -mx-6 sm:-mx-12">
       <div className="marquee-viewport">
-        <div className="marquee-track marquee-reverse flex w-max gap-6">
+        <div className="marquee-track marquee-reverse flex w-max">
           {track(false)}
           {track(true)}
         </div>
