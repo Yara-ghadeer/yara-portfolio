@@ -1172,8 +1172,8 @@ export const cases: CaseStudy[] = [
     hero: {
       src: "/cases/banzeeni/cover.png",
       alt: "Banzeeni customer app and pilot app home screens, shown on two phones.",
-      width: 769,
-      height: 864,
+      width: 1200,
+      height: 922,
     },
     heroLayout: "statement",
     labelStyle: "eyebrow",
