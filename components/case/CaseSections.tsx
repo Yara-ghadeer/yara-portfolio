@@ -381,9 +381,7 @@ export default function CaseSections({
                   <Head heading={section.heading} body={section.body} />
 
                   {section.workedHeading ? (
-                    <h3 className={`${H3} ${BLOCK}`}>
-                      {section.workedHeading}
-                    </h3>
+                    <p className={`${EYEBROW} ${BLOCK}`}>{section.workedHeading}</p>
                   ) : null}
                   <ul className="mt-6 grid gap-4 sm:mt-8 sm:grid-cols-3 sm:gap-5">
                     {section.worked.map((item) => (
@@ -394,19 +392,29 @@ export default function CaseSections({
                   </ul>
 
                   {section.changedHeading ? (
-                    <h3 className="mt-12 text-subtitle sm:mt-16">
+                    <p className={`${EYEBROW} mt-12 sm:mt-16`}>
                       {section.changedHeading}
-                    </h3>
+                    </p>
                   ) : null}
                   <div className="mt-6 flex flex-col gap-10 sm:mt-8">
                     {section.groups.map((group) => (
                       <div key={group.heading}>
-                        <h4 className={H4}>{group.heading}</h4>
-                        <dl className="mt-4 flex flex-col">
+                        <h3 className={H4}>{group.heading}</h3>
+                        {/* Column labels, only once the two columns exist. */}
+                        <div
+                          aria-hidden="true"
+                          className={`mt-4 hidden pb-3 sm:grid sm:grid-cols-2 sm:gap-10 ${META}`}
+                        >
+                          <span>Found</span>
+                          <span>Changed</span>
+                        </div>
+                        <dl className="mt-4 flex flex-col sm:mt-0">
                           {group.rows.map((row) => (
                             <div
                               key={row.found}
-                              className="grid gap-2 border-t border-line py-5 sm:grid-cols-2 sm:gap-10"
+                              // Baseline-aligned, so the two first lines sit on
+                              // one line despite their different sizes.
+                              className="grid gap-2 border-t border-line py-5 sm:grid-cols-2 sm:items-baseline sm:gap-10"
                             >
                               <dt className={META}>{row.found}</dt>
                               <dd className={BODY}>{row.changed}</dd>
