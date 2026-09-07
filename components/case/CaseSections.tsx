@@ -2,7 +2,6 @@ import Image from "next/image";
 import Reveal from "../Reveal";
 import ImageSlot from "./ImageSlot";
 import ImageCard from "./ImageCard";
-import { HighlightChip } from "./Highlight";
 import StaggerReveal from "./StaggerReveal";
 import type { CaseSection, CaptionedImage } from "@/content/cases";
 import MarkedText from "./banzeeni/MarkedText";
@@ -358,9 +357,6 @@ export default function CaseSections({
                     ) : (
                       <ImageSlot image={section.wide.image} />
                     )}
-                    {section.wide.caption ? (
-                      <p className={CAPTION}>{section.wide.caption}</p>
-                    ) : null}
                   </div>
                   {section.columnsLabel ? (
                     <p className={`${EYEBROW} ${BLOCK}`}>{section.columnsLabel}</p>
@@ -372,11 +368,7 @@ export default function CaseSections({
                   >
                     {section.columns.map((column) => (
                       <div key={column.title}>
-                        <h3 className="text-bodysm font-bold">
-                          <HighlightChip bgClassName="bg-[color:var(--bz-purple)]">
-                            {column.title}
-                          </HighlightChip>
-                        </h3>
+                        <h3 className={H4}>{column.title}</h3>
                         <p className={`mt-3 ${BODY}`}>{column.body}</p>
                       </div>
                     ))}

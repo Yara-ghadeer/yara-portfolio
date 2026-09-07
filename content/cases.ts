@@ -1559,16 +1559,15 @@ export const cases: CaseStudy[] = [
             width: 2752,
             height: 1401,
           },
-          caption: "Service blueprint — fuel delivery",
         },
-        columnsLabel: "The rules behind the flow",
+        columnsLabel: "What the blueprint settled",
         columns: [
           {
             title: "Nearest certified pilot",
             body: "Orders dispatch to the closest pilot cleared for fuel handling.",
           },
           {
-            title: "Zone-based delivery fee",
+            title: "Zone-based fee",
             body: "The fee is set by delivery zone and shown before the customer confirms.",
           },
           {
