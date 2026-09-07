@@ -23,8 +23,9 @@ const PLACEMENT = [
 /**
  * Six steps read past one sticky phone.
  *
- * Desktop is a six-row grid, each row 100vh, so the wrapper is 600vh and every
- * step owns a screenful of scroll. The phone spans all six rows in the centre
+ * Desktop is a grid of six content-sized rows — five of 100vh and a last of
+ * 50vh — so every step owns a screenful of scroll and the section ends soon
+ * after the last one. The phone spans all six rows in the centre
  * column and sticks 96px from the top.
  *
  * An IntersectionObserver with a -50%/-50% rootMargin collapses the viewport to
@@ -64,7 +65,11 @@ export default function ScrollyFlow({
     <>
       <h2 className="text-title">{heading}</h2>
 
-      <div className="mt-10 lg:mt-12 lg:grid lg:grid-cols-[1fr_minmax(0,300px)_1fr] lg:grid-rows-6 lg:gap-x-12">
+      {/* Rows size to their content (no fixed six-row template): the last step
+          is half a screen tall, and a 1fr template would have stretched its
+          track back to a full screen and left the tail the change was meant
+          to remove. */}
+      <div className="mt-10 lg:mt-12 lg:grid lg:grid-cols-[1fr_minmax(0,300px)_1fr] lg:gap-x-12">
         {/* Centre column: one phone, stuck, crossfading between the six screens. */}
         <div className="hidden lg:col-start-2 lg:row-span-6 lg:row-start-1 lg:block">
           <div className="sticky top-28">
