@@ -1681,8 +1681,8 @@ export const cases: CaseStudy[] = [
             image: {
               src: "/cases/banzeeni/foundations/icons.svg",
               alt: "Banzeeni — icon set",
-              width: 1200,
-              height: 400,
+              width: 632,
+              height: 455,
             },
             caption:
               "Outline only, single weight, drawn at 24px for gloved taps in daylight.",
