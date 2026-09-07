@@ -32,6 +32,8 @@ const H4 = "text-name font-bold";
 const LEAD = "mt-6 max-w-[720px] text-bodysm sm:mt-8";
 /** Msool: `mt-4 text-bodysm` on block bodies. */
 const BODY = "text-bodysm";
+/** The small uppercase label the intro uses for WHERE IT STARTED. */
+const EYEBROW = "text-eyebrow uppercase text-subtle";
 /** Msool: `text-micro text-subtle` light / `text-micro text-muted` dark. */
 const META = "text-micro text-subtle";
 const META_DARK = "text-micro text-muted";
@@ -86,17 +88,25 @@ export default function CaseSections({
             return (
               <Reveal key={key}>
                 <section className={CARD}>
-                  <Head heading={section.heading} body={section.intro} />
+                  {/* An eyebrow, not a heading — the section reads as a run of
+                      labelled blocks, like the intro above it. */}
+                  <p className={EYEBROW}>{section.heading}</p>
+                  {section.intro ? (
+                    <p className={LEAD}>{section.intro}</p>
+                  ) : null}
 
-                  {/* Customers: the quote leads, the person follows. */}
+                  {/* Customers: the quote leads; the person is one micro line,
+                      what they want another. */}
                   <StaggerReveal
                     className={`grid gap-5 sm:gap-6 lg:grid-cols-3 ${BLOCK}`}
                   >
                     {section.cards.map((card) => (
                       <div key={card.name} className={CARD_LIGHT}>
                         <h3 className={QUOTE}>{card.quote}</h3>
-                        <p className={`mt-6 ${H4}`}>{card.name}</p>
-                        <p className={`mt-2 ${META}`}>{card.description}</p>
+                        <p className={`mt-6 ${META}`}>
+                          {card.name} · {card.role}
+                        </p>
+                        <p className={`mt-1 ${META}`}>{card.description}</p>
                       </div>
                     ))}
                   </StaggerReveal>
@@ -104,11 +114,11 @@ export default function CaseSections({
                   {section.spotlight ? (
                     <div className="mt-12 rounded-[24px] bg-canvas px-6 py-12 sm:mt-16 sm:px-12 sm:py-16">
                       <div>
-                        <p className={META}>{section.spotlight.eyebrow}</p>
+                        <p className={EYEBROW}>{section.spotlight.eyebrow}</p>
                         <h3 className={`mt-4 ${QUOTE}`}>
                           {section.spotlight.quote}
                         </h3>
-                        <p className={`mt-6 ${H4}`}>
+                        <p className={`mt-6 ${META}`}>
                           {section.spotlight.name}
                         </p>
                         <p className={`mt-4 max-w-[720px] ${BODY}`}>
@@ -124,14 +134,19 @@ export default function CaseSections({
                   ) : null}
 
                   {section.closing ? (
-                    <p className={`max-w-[720px] ${BODY} ${BLOCK}`}>
-                      {section.closing}
-                    </p>
+                    <div className={BLOCK}>
+                      {section.closingLabel ? (
+                        <p className={EYEBROW}>{section.closingLabel}</p>
+                      ) : null}
+                      <p className={`mt-4 max-w-[720px] ${BODY}`}>
+                        {section.closing}
+                      </p>
+                    </div>
                   ) : null}
 
                   {section.brief ? (
                     <div className="mt-16">
-                      <h3 className={H3}>{section.brief.heading}</h3>
+                      <p className={EYEBROW}>{section.brief.heading}</p>
                       {/* No bullet-list style exists elsewhere, so this is a
                           plain list: a teal dot, then the line. */}
                       <ul className="mt-6 flex max-w-[720px] flex-col gap-3">

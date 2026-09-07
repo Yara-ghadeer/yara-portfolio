@@ -131,10 +131,12 @@ export type SegmentGroup = {
 /** Caption-bearing image used across several section kinds. */
 export type CaptionedImage = { image: CaseImage; caption?: string };
 
-/** A customer card: the quote leads, the person follows. */
+/** A customer card: the quote leads; one micro line names the person and
+ *  their role, a second gives what they want. */
 export type PersonaCard = {
   quote: string;
   name: string;
+  role: string;
   description: string;
 };
 
@@ -165,6 +167,8 @@ export type CaseSection =
       intro?: string;
       cards: PersonaCard[];
       spotlight?: PersonaSpotlight;
+      /** Eyebrow over the closing paragraph. */
+      closingLabel?: string;
       closing?: string;
       /** The brief the research produced, as a dotted list under the closing. */
       brief?: { heading: string; items: string[] };
@@ -1264,28 +1268,31 @@ export const cases: CaseStudy[] = [
             quote:
               "Refuelling eats my morning, and ride prices jump when I need one.",
             name: "Omar, 34",
+            role: "Office worker",
             description:
-              "Office worker. Wants weekly doorstep fuel and a ride he can trust on the price.",
+              "Wants weekly doorstep fuel and a ride he can trust on the price.",
           },
           {
             quote: "I won't go to a station alone at night.",
             name: "Salma, 28",
-            description:
-              "Freelancer. Wants safe, late-night refuelling she can track live.",
+            role: "Freelancer",
+            description: "Wants safe, late-night refuelling she can track live.",
           },
           {
             quote: "I can't leave the route to fill up between runs.",
             name: "Youssef, 40",
+            role: "Delivery worker",
             description:
-              "Delivery worker. Wants fuel on the go and rides without switching apps.",
+              "Wants fuel on the go and rides without switching apps.",
           },
         ],
         spotlight: {
           eyebrow: "The other user",
-          quote: "Just tell me the next job. I'll do the rest.",
-          name: "Karwan, 45 — Pilot, fuel delivery",
-          body: "Works outdoors, under time pressure, often with gloves on, and not comfortable with apps. He doesn't want to read — he wants to see one clear next action, every time. He's the reason the driver side shows one job, one status, one button at a time.",
+          quote: "I've got gloves on and a customer waiting.",
+          name: "Karwan, 45 · Pilot, fuel delivery",
+          body: "He works outdoors, under time pressure, often with gloves on. He's the reason the driver side shows one job, one status, one button at a time.",
         },
+        closingLabel: "What I benchmarked",
         closing:
           "I benchmarked Cafu for fuel delivery, and Careem and Grab for ride-hailing. Careem is the one people in Erbil already use, so its ordering → dispatch → tracking → rating loop set the shape customers would expect. What none of them had was a driver side built for people handling fuel in the field — that became the harder half of the work.",
         brief: {
