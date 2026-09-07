@@ -38,7 +38,7 @@ export default function ScreenMarquee({ screens }: { screens: CaseImage[] }) {
             width={screen.width}
             height={screen.height}
             sizes="(max-width: 640px) 200px, 260px"
-            className="h-[420px] w-auto rounded-[24px] object-contain sm:h-[560px]"
+            className="h-[420px] w-auto rounded-[20px] border border-line object-contain sm:h-[560px]"
           />
         </li>
       ))}
@@ -47,9 +47,10 @@ export default function ScreenMarquee({ screens }: { screens: CaseImage[] }) {
 
   return (
     // Negative margins cancel the hero card's px-6 / sm:px-12, so the band
-    // runs edge to edge inside the card; the card's overflow-hidden clips it to
-    // the radius. No bottom padding — the screens sit flush on the card's foot.
-    <div className="marquee relative -mx-6 pt-12 sm:-mx-12">
+    // runs edge to edge inside the card and flush to its foot; the card's
+    // overflow-hidden clips it to the radius. The band's own grey matches the
+    // scrolly phone panel, with padding so the screens stand off its edges.
+    <div className="marquee relative -mx-6 bg-[#F2F1F6] py-10 sm:-mx-12 sm:py-12">
       <div className="marquee-viewport">
         <div className="marquee-track flex w-max gap-6">
           {track(false)}
