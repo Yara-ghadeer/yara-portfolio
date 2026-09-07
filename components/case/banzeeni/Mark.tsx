@@ -7,7 +7,7 @@
  */
 export default function Mark({ children }: { children: React.ReactNode }) {
   return (
-    <span className="box-decoration-clone rounded-[4px] bg-[color:var(--bz-teal)] px-3 py-1 text-[color:var(--bz-purple)]">
+    <span className="box-decoration-clone rounded-[4px] bg-[color:var(--bz-teal)] px-2 py-1 text-[color:var(--bz-purple)]">
       {children}
     </span>
   );
