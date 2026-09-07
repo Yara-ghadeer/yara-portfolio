@@ -140,6 +140,18 @@ function EvidenceCard({
   );
 }
 
+/** A stat figure. A trailing ★ is set at 60% of the digits, on the same
+ *  baseline, so a rating reads at the same visual width as the counts. */
+function StatValue({ value }: { value: string }) {
+  if (!value.endsWith("★")) return <>{value}</>;
+  return (
+    <>
+      {value.slice(0, -1)}
+      <span className="text-[0.6em]">★</span>
+    </>
+  );
+}
+
 function Head({ heading, body }: { heading: string; body?: string }) {
   return (
     <>
@@ -622,13 +634,15 @@ export default function CaseSections({
                       // Reversed so the figure reads first while the markup
                       // keeps term-then-definition order.
                       <div key={stat.label} className="flex flex-col-reverse">
-                        <dt className={`mt-3 ${META_DARK}`}>{stat.label}</dt>
-                        <dd className="text-stat text-white">{stat.value}</dd>
+                        <dt className="mt-3 text-micro text-white/70">{stat.label}</dt>
+                        <dd className="text-stat text-white">
+                          <StatValue value={stat.value} />
+                        </dd>
                       </div>
                     ))}
                   </StaggerReveal>
                   {section.statsNote ? (
-                    <p className="mt-4 text-micro text-white/60">{section.statsNote}</p>
+                    <p className="mt-4 text-micro text-white/70">{section.statsNote}</p>
                   ) : null}
 
                   {section.evidence ? (

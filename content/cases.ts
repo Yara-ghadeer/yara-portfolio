@@ -1759,7 +1759,7 @@ export const cases: CaseStudy[] = [
       {
         kind: "outcome",
         heading: "Outcome",
-        body: "Both apps and the website were redesigned end to end on one design system and one flow pattern, then handed off for build. The rebuilt app went live on the App Store and Google Play in July 2026, with the launch expanding service to Duhok. The targets we designed toward were fuel delivery within 25 minutes and order completion above 90%.",
+        body: "Both apps and the website were redesigned end to end on one design system and one flow pattern, then handed off for build. The rebuilt app went live on Google Play and the App Store in July 2026, with the launch expanding service to Duhok.",
         evidence: {
           href: "https://play.google.com/store/apps/details?id=iq.click.banzeeni",
           label: "Google Play · 27 Jul 2026",
@@ -1770,7 +1770,7 @@ export const cases: CaseStudy[] = [
         stats: [
           {
             value: "4.1★",
-            label: "on Google Play, from 67 reviews",
+            label: "Google Play · 67 reviews",
           },
           {
             value: "10K+",
@@ -1778,7 +1778,7 @@ export const cases: CaseStudy[] = [
           },
           {
             value: "200K+",
-            label: "services delivered",
+            label: "services delivered since 2023",
           },
         ],
         statsNote: "Google Play, July 2026. Services delivered reported by Banzeeni.",
