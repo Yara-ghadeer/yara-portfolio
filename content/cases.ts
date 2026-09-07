@@ -1277,7 +1277,7 @@ export const cases: CaseStudy[] = [
           {
             quote: "I can't leave the route to fill up between runs.",
             name: "Youssef, 40",
-            role: "Delivery worker",
+            role: "Courier",
           },
         ],
         spotlight: {

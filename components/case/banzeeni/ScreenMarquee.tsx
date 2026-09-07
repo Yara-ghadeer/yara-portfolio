@@ -28,9 +28,11 @@ export default function ScreenMarquee({ screens }: { screens: CaseImage[] }) {
       aria-hidden={duplicate || undefined}
     >
       {screens.map((screen) => (
+        // Each screen sits on its own grey tile, centred, at 90% of the
+        // tile's height: 420/467 and 560/622.
         <li
           key={`${duplicate ? "copy" : "orig"}-${screen.src}`}
-          className="shrink-0"
+          className="flex h-[467px] shrink-0 items-center justify-center rounded-[20px] bg-canvas px-6 sm:h-[622px] sm:px-8"
         >
           <Image
             src={screen.src ?? ""}
@@ -46,12 +48,10 @@ export default function ScreenMarquee({ screens }: { screens: CaseImage[] }) {
   );
 
   return (
-    // Negative margins cancel the hero card's px-6 / sm:px-12, so the band
-    // runs edge to edge inside the card and flush to its foot; the card's
-    // overflow-hidden clips it to the radius. The band is the page grey, the
-    // same as the flow's phone panel, with padding so the screens stand off
-    // its edges.
-    <div className="marquee relative -mx-6 bg-canvas py-10 sm:-mx-12 sm:py-12">
+    // Negative margins cancel the hero card's px-6 / sm:px-12, so the row of
+    // tiles runs edge to edge inside the card; the card's overflow-hidden clips
+    // it to the radius. No band behind them — the card stays white.
+    <div className="marquee relative -mx-6 sm:-mx-12">
       <div className="marquee-viewport">
         <div className="marquee-track flex w-max gap-6">
           {track(false)}

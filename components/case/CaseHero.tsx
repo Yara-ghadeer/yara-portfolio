@@ -41,12 +41,10 @@ export default function CaseHero({ study }: { study: CaseStudy }) {
     const CARD_SURFACE =
       "rounded-card bg-white px-6 pb-12 pt-12 text-ink sm:px-12 sm:pb-16 sm:pt-16";
     /**
-     * The same card with no bottom padding and its overflow clipped: the
-     * marquee runs edge to edge inside it and sits flush on its foot, so the
-     * card's own radius trims the band's corners.
+     * The same card, clipping its overflow: the marquee's row of tiles runs
+     * edge to edge inside it, so the card's own radius trims the ends.
      */
-    const CARD_SURFACE_MARQUEE =
-      "overflow-hidden rounded-card bg-white px-6 pt-12 text-ink sm:px-12 sm:pt-16";
+    const CARD_SURFACE_MARQUEE = `overflow-hidden ${CARD_SURFACE}`;
     const hasMarquee = Boolean(study.heroScreens?.length);
     const linkIcon = (
       <svg
@@ -79,8 +77,8 @@ export default function CaseHero({ study }: { study: CaseStudy }) {
           }
         >
           {/* With a marquee, the card holds the title, tagline, meta and the
-              band itself, which bleeds to the card's edges and sits flush on
-              its foot. Without one, the card wraps the hero image as before. */}
+              row of screen tiles, which bleeds to the card's edges. Without
+              one, the card wraps the hero image as before. */}
           <div className={hasMarquee ? CARD_SURFACE_MARQUEE : undefined}>
           <div className="flex items-center justify-between gap-6">
             {/* -0.02em: the display token's -0.03em reads tight at 60px here. */}
