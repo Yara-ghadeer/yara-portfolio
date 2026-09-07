@@ -93,7 +93,7 @@ const config: Config = {
       borderRadius: {
         // Corner radius of every phone-screen image on the case pages. One value,
         // so no section drifts; tiles behind the screens keep their own radius.
-        screen: "16px",
+        screen: "12px",
         card: "32px",
         hero: "40px",
       },

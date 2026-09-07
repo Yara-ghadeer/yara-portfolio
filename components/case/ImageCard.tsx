@@ -52,7 +52,7 @@ export function ExpandHint({ overlay = false }: { overlay?: boolean } = {}) {
   // white pill instead of taking a row, so a screen tile's height is just the
   // screen plus its padding. Below lg it is a row under the screen as usual.
   const placement = overlay
-    ? "lg:pointer-events-none lg:absolute lg:bottom-5 lg:right-5 lg:mt-0 lg:rounded-full lg:bg-white/90 lg:px-2.5 lg:py-1.5"
+    ? "lg:pointer-events-none lg:absolute lg:bottom-5 lg:right-5 lg:mt-0 lg:rounded-full lg:bg-ink/85 lg:px-2.5 lg:py-1.5 lg:text-white"
     : "";
   return (
     <span

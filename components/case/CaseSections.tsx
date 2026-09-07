@@ -330,19 +330,20 @@ export default function CaseSections({
                       ))}
                     </div>
                   ) : null}
-                  <ul className={`grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 ${BLOCK}`}>
+                  {/* Both screens on the shared screen tile at the same width,
+                      so they render at the same scale; the pair is capped and
+                      centred rather than stretched across the card. */}
+                  <ul className={`mx-auto grid max-w-[600px] grid-cols-2 gap-5 sm:gap-6 ${BLOCK}`}>
                     {section.items.map((item) => (
                       <li key={item.image.alt}>
-                        {item.image.src ? (
-                          <ImageCard
-                            image={{ ...item.image, src: item.image.src }}
-                            sizes="(max-width: 640px) 100vw, 420px"
-                          />
-                        ) : (
-                          <ImageSlot image={item.image} sizes="420px" />
-                        )}
+                        <ScreenTile
+                          image={item.image}
+                          sizes="(max-width: 640px) 50vw, 290px"
+                        />
                         {item.caption ? (
-                          <p className={CAPTION}>{item.caption}</p>
+                          <p className="mt-3 text-center text-micro text-ink">
+                            {item.caption}
+                          </p>
                         ) : null}
                       </li>
                     ))}
@@ -575,7 +576,7 @@ export default function CaseSections({
                   {/* Four screens: 2x2 below lg, one row of four from lg with
                       a tighter gap so the tiles sit near the services tiles'
                       width. Bottom-aligned so captions share a line. */}
-                  <ul className="mt-8 grid grid-cols-2 items-end gap-5 sm:gap-6 lg:-mx-12 lg:grid-cols-4 lg:gap-4">
+                  <ul className="mx-auto mt-8 grid grid-cols-2 gap-5 sm:gap-6 lg:grid-cols-4 lg:gap-4">
                     {section.langs.map((item) => (
                       <li key={item.image.alt}>
                         <ScreenTile
