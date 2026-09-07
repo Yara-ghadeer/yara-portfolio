@@ -39,7 +39,8 @@ const META_DARK = "text-micro text-muted";
 /** Msool: `rounded-[24px] … px-6 py-6` on its Segments cards, on the page grey. */
 const CARD_LIGHT = "rounded-[24px] bg-canvas px-6 py-6";
 /** Msool's statement line — the tagline treatment used for pull quotes. */
-const QUOTE = "text-body text-statement";
+/** Persona quotes: the 24px `name` step, regular weight, statement grey. */
+const QUOTE = "text-name text-statement";
 /** IntroSection's caption treatment. */
 const CAPTION = "mt-4 text-micro text-subtle";
 /** Msool: content sits `mt-6 sm:mt-8` under its label; blocks `mt-10 sm:mt-12`. */
@@ -154,7 +155,7 @@ export default function CaseSections({
                         key={card.name}
                         className={`${CARD_LIGHT} flex flex-col`}
                       >
-                        <h3 className={QUOTE}>{card.quote}</h3>
+                        <p className={QUOTE}>{card.quote}</p>
                         <p className={`mt-auto pt-6 ${META}`}>
                           {card.name} · {card.role}
                         </p>
@@ -167,9 +168,9 @@ export default function CaseSections({
                     <div className={`mt-12 sm:mt-16 ${CARD_LIGHT}`}>
                       <div>
                         <p className={EYEBROW}>{section.spotlight.eyebrow}</p>
-                        <h3 className={`mt-4 ${QUOTE}`}>
+                        <p className={`mt-4 ${QUOTE}`}>
                           {section.spotlight.quote}
-                        </h3>
+                        </p>
                         <p className={`mt-6 ${META}`}>
                           {section.spotlight.name}
                         </p>
