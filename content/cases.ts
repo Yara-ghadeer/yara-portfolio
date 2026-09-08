@@ -490,7 +490,7 @@ export const cases: CaseStudy[] = [
     introSection: {
       label: "Where it started",
       body: [
-        "WatPay was a money-transfer service that wanted to become a full payment platform — accounts, cards, crypto and multi-currency wallets in one place. I joined the project in October 2021 as a product designer.",
+        "WatPay is a payment app for people and small businesses moving money across borders — transfers, multi-currency accounts, cards and crypto in one place. It started as a money-transfer service and grew from there. I was on the project from the start, in October 2021, as a product designer.",
         "I worked on this as part of the product team, across research, flows, wireframes and final UI for both the mobile app and the web platform.",
       ],
     },
