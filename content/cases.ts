@@ -472,14 +472,16 @@ export const cases: CaseStudy[] = [
     hero: {
       src: "/cases/watpay.png",
       alt: "WatPay — payments platform shown on tablet and phone",
-      ...SCREEN,
+      // The 2026-09-08 export's own pixel size (was 1706 × 1311; same aspect).
+      width: 1280,
+      height: 983,
     },
     // Opens with the labelled intro block, so the label sits in the 120px
     // eyebrow column exactly as on /msool and /banzeeni.
     introSection: {
       label: "Where it started",
       body: [
-        "I joined WatPay in October 2021 as a product designer. The product was a money-transfer service, and the team was building it out into a full payment platform — accounts, cards, crypto and multi-currency wallets in one place.",
+        "WatPay came to ThirteenX as a money-transfer service and wanted to become a full payment platform — accounts, cards, crypto and multi-currency wallets in one place. I joined the project in October 2021 as a product designer.",
         "I worked on this as part of the product team, across research, flows, wireframes and final UI for both the mobile app and the web platform.",
       ],
     },
