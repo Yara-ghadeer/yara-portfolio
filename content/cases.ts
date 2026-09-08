@@ -533,6 +533,26 @@ export const cases: CaseStudy[] = [
           },
         ],
       },
+      scopeLabel: "Scope",
+      scope: [
+        "Research",
+        "Mobile app",
+        "Web platform",
+        "KYC & KYB flows",
+        "Design system",
+      ],
+    },
+    // Between The Solution and The Outcome: the same labelled block as the
+    // intro, closing on a reflection line.
+    outroSection: {
+      label: "What testing changed",
+      body: [
+        "We ran usability sessions on business onboarding with a clickable prototype. It was the longest flow in the product — seven sections and roughly forty screens — so it was the one most likely to break.",
+        "Verification lived outside the app. Someone signing up was sent to a separate identity service to prove who they were, then sent back. In testing that hand-off was where people stopped: they had left WatPay, and they were not sure they were still signing up.",
+        "We brought verification inside. Personal and business checks both became steps in onboarding rather than a detour out of it, which is what made one gate possible at all.",
+      ],
+      closing:
+        "Verify once only works if the verifying happens where the person already is.",
     },
     // The constraint band stands in for the problem card, so the card is left
     // empty and the page skips it.
