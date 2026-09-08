@@ -109,7 +109,18 @@ export default function IntroSection({
             ) : null}
             {/* items-start so each card is only as tall as its own quote —
                 a two-line quote next to a one-line one shouldn't stretch. */}
-            <ul className="mt-5 grid items-start gap-4 sm:mt-6 sm:grid-cols-2 sm:gap-5">
+            {/* Attributed quotes sit on the body measure in two columns from
+                900px (two 294px columns at 768 force every quote to three
+                lines), 48px between columns and 40px between rows so each
+                name and quote reads as one pair. Bare quotes keep the card
+                grid. */}
+            <ul
+              className={
+                typeof intro.quotes.items[0] === "string"
+                  ? "mt-5 grid items-start gap-4 sm:mt-6 sm:grid-cols-2 sm:gap-5"
+                  : "mt-5 grid max-w-measure items-start gap-y-10 sm:mt-6 min-[900px]:grid-cols-2 min-[900px]:gap-x-12"
+              }
+            >
               {intro.quotes.items.map((item) =>
                 typeof item === "string" ? (
                   <li
@@ -123,9 +134,10 @@ export default function IntroSection({
                     {item}
                   </li>
                 ) : (
-                  // Attributed: plain text, no card. Name · role on one micro
-                  // line, the quote under it at body size.
-                  <li key={item.name} className="py-1">
+                  // Attributed: plain text, no card. A 2px light rule down the
+                  // left with the name · role line and the quote indented from
+                  // it, as the quoted lines on the Banzeeni "The rule" band.
+                  <li key={item.name} className="border-l-2 border-line pl-5">
                     <p className="text-micro text-subtle">
                       {item.name} · {item.role}
                     </p>
