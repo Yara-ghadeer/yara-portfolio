@@ -634,8 +634,8 @@ export const cases: CaseStudy[] = [
         ],
       },
       {
-        title: "Crypto that feels like banking",
-        body: "Buying, selling, and holding digital assets using the same patterns as fiat — no separate “crypto app” feeling.",
+        title: "Crypto as another balance",
+        body: "Crypto is not a separate product here. It sits behind the same verification, in the same wallet, moving through the same transaction list as fiat. Buying Bitcoin uses the pattern you already learned adding dollars, so nothing new has to be explained.",
         images: [
           {
             src: "/cases/watpay/crypto.png",
