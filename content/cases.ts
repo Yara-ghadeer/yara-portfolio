@@ -298,6 +298,9 @@ export type CaseStudy = {
    *  takes the case out of /work, the route and any case-to-case links.
    *  Defaults to "live". */
   status?: "live" | "in-progress";
+  /** One line between the title and the tagline: what the product is and
+   *  where. 15px, grey, 8px under the title, 16px above the tagline. */
+  descriptor?: string;
   /** The line under the name on the case study page itself. */
   tagline: string;
   /** Label on the homepage and /work cards. Falls back to the tagline. */
@@ -483,6 +486,7 @@ export const cases: CaseStudy[] = [
   {
     slug: "watpay",
     name: "WatPay",
+    descriptor: "Digital banking app · UAE",
     tagline:
       "Four financial products in one app, behind a single identity check.",
     // The card keeps its own line — the card and the hero must not read the same.
@@ -1076,6 +1080,7 @@ export const cases: CaseStudy[] = [
   {
     slug: "msool",
     name: "Msool",
+    descriptor: "Property management SaaS · Saudi Arabia",
     tagline:
       "Owning the bet that turned a management tool into a booking business.",
     // Card length — the full tagline wraps to three lines in a card and makes
@@ -1279,6 +1284,7 @@ export const cases: CaseStudy[] = [
   {
     slug: "banzeeni",
     name: "Banzeeni",
+    descriptor: "On-demand fuel delivery · Iraq",
     tagline:
       "Two live apps in Iraq, rebuilt around one rule: one decision per screen.",
     // The full tagline runs to four lines on a card and pushes the row taller

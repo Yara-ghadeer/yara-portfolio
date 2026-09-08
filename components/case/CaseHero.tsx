@@ -10,6 +10,8 @@ const LABEL = "text-[13px] font-normal uppercase tracking-[0.08em] text-subtle";
 /** The statement hero uses the shared token. */
 const LABEL_EYEBROW = "text-eyebrow uppercase text-subtle";
 const VALUE = "text-[clamp(0.9375rem,1.1806vw,1.0625rem)] tracking-[-0.01em]";
+/** The descriptor line under the title: 15px, grey, 8px below the title. */
+const DESCRIPTOR = "mt-2 text-[15px] leading-[1.4] text-subtle";
 /** The claim line under the name: the same token and treatment as the statement
  *  hero's, so every case sits on one scale at every breakpoint. */
 const TAGLINE = "text-bodysm font-medium text-statement";
@@ -91,8 +93,17 @@ export default function CaseHero({ study }: { study: CaseStudy }) {
             ) : null}
           </div>
 
-          {/* Body size at weight 500 — a supporting line, not a second headline. */}
-          <p className="mt-4 max-w-measure text-bodysm font-medium text-statement sm:mt-5">
+          {study.descriptor ? (
+            <p className={DESCRIPTOR}>{study.descriptor}</p>
+          ) : null}
+
+          {/* Body size at weight 500 — a supporting line, not a second headline.
+              16px under the descriptor when there is one. */}
+          <p
+            className={`max-w-measure text-bodysm font-medium text-statement ${
+              study.descriptor ? "mt-4" : "mt-4 sm:mt-5"
+            }`}
+          >
             {study.tagline}
           </p>
 
@@ -150,7 +161,16 @@ export default function CaseHero({ study }: { study: CaseStudy }) {
         }`}
       >
         <h1 className="text-display">{study.name}</h1>
-        <p className={`mt-4 max-w-measure sm:mt-5 ${TAGLINE}`}>{study.tagline}</p>
+        {study.descriptor ? (
+          <p className={DESCRIPTOR}>{study.descriptor}</p>
+        ) : null}
+        <p
+          className={`max-w-measure ${
+            study.descriptor ? "mt-4" : "mt-4 sm:mt-5"
+          } ${TAGLINE}`}
+        >
+          {study.tagline}
+        </p>
 
         {/* One per row below sm, three across from sm up — the same stacking as
             the statement hero on /msool and /banzeeni. */}
