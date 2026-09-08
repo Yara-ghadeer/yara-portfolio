@@ -276,22 +276,45 @@ export default async function CaseStudyPage({
                       <h3 className="mt-3 text-name font-bold">{block.title}</h3>
                       <p className="mt-3 max-w-measure text-bodysm">{block.body}</p>
                       <div className="mt-8 flex flex-col gap-5 sm:gap-6">
-                        {block.images.map((image) =>
-                          image.src ? (
-                            <ImageCard
-                              key={image.alt}
-                              image={{ ...image, src: image.src }}
-                              variant="wide"
-                              sizes="(max-width: 1051px) 100vw, 891px"
-                            />
-                          ) : (
-                            <ImageSlot
-                              key={image.alt}
-                              image={image}
-                              sizes="(max-width: 1051px) 100vw, 891px"
-                            />
-                          ),
-                        )}
+                        {block.images.map((image, j) => {
+                          // One board, several labels: they spread under the
+                          // phones on it. Several boards: one label each.
+                          const labels =
+                            block.screenLabels &&
+                            (block.images.length === 1
+                              ? block.screenLabels
+                              : block.screenLabels[j] !== undefined
+                                ? [block.screenLabels[j]]
+                                : []);
+                          return (
+                            <div key={image.alt}>
+                              {image.src ? (
+                                <ImageCard
+                                  image={{ ...image, src: image.src }}
+                                  variant="wide"
+                                  sizes="(max-width: 1051px) 100vw, 891px"
+                                />
+                              ) : (
+                                <ImageSlot
+                                  image={image}
+                                  sizes="(max-width: 1051px) 100vw, 891px"
+                                />
+                              )}
+                              {labels?.length ? (
+                                <div
+                                  className="mt-3 grid text-center text-micro text-ink"
+                                  style={{
+                                    gridTemplateColumns: `repeat(${labels.length}, minmax(0, 1fr))`,
+                                  }}
+                                >
+                                  {labels.map((label) => (
+                                    <p key={label}>{label}</p>
+                                  ))}
+                                </div>
+                              ) : null}
+                            </div>
+                          );
+                        })}
                       </div>
                     </div>
                   ))}

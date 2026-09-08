@@ -69,6 +69,10 @@ export type SolutionBlock = {
   highlight?: string;
   /** One or more screens. Several render stacked, sharing the block's heading. */
   images: CaseImage[];
+  /** Micro labels centred under each phone, 12px below the tile. With one
+   *  board holding several phones, pass one label per phone and they spread
+   *  across the tile; with several boards, one label sits under each. */
+  screenLabels?: string[];
 };
 
 /**
@@ -611,7 +615,11 @@ export const cases: CaseStudy[] = [
     solution: [
       {
         title: "Home & navigation",
-        body: "One balance-first home screen, with accounts, crypto, and cards each a single tab away.",
+        body: "The balance leads, and the three tabs above it — accounts, crypto, cards — put every product one tap from the top of the screen. Scrolling drops the header and keeps the tab bar, so recent transactions and total wealth arrive without losing your place.",
+        // TODO: once public/cases/watpay/home.png (both phones on one board) is
+        // exported, replace the two images below with that single file; the
+        // two labels then spread under its left and right phones.
+        screenLabels: ["Home", "Home, scrolled"],
         images: [
           {
             src: "/cases/watpay/home-1.png",
