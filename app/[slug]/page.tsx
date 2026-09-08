@@ -308,7 +308,9 @@ export default async function CaseStudyPage({
             <SectionCard
               label="The Outcome"
               tone="dark"
-              labelStyle={study.labelStyle}
+              labelStyle={study.outcome.background ? "eyebrow" : study.labelStyle}
+              background={study.outcome.background}
+              labelTone={study.outcome.background ? "white" : "muted"}
             >
               {study.outcome.stats?.length ? (
                 <StatList
@@ -338,11 +340,22 @@ export default async function CaseStudyPage({
                   ))}
                 </StatList>
               ) : null}
-              <div className="flex max-w-measure flex-col gap-5 text-body">
+              {/* On a solid band the copy sits on the Banzeeni Outcome scale:
+                  small body, then the reflection closer at 1.3× body. */}
+              <div
+                className={`flex max-w-measure flex-col gap-5 ${
+                  study.outcome.background ? "text-bodysm" : "text-body"
+                }`}
+              >
                 {outcomeBody.map((paragraph) => (
                   <p key={paragraph.slice(0, 40)}>{paragraph}</p>
                 ))}
               </div>
+              {study.outcome.closing ? (
+                <p className="mt-6 max-w-measure text-reflection text-white">
+                  {study.outcome.closing}
+                </p>
+              ) : null}
             </SectionCard>
           ) : null}
         </RevealMode>

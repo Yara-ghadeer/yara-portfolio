@@ -385,6 +385,11 @@ export type CaseStudy = {
     stats?: { value: string; label: string }[];
     /** Paragraphs. A bare string stays one paragraph. */
     body: string | string[];
+    /** Solid band fill in the case's own colour. With it the section takes
+     *  the Banzeeni Outcome band's treatment: white eyebrow, small body. */
+    background?: string;
+    /** Reflection closer under the body, 1.3× body, white. */
+    closing?: string;
   };
 };
 
@@ -631,7 +636,10 @@ export const cases: CaseStudy[] = [
       },
     ],
     outcome: {
-      body: "WatPay shipped as a unified payment platform across iOS, Android, and web. The redesigned KYC flow took onboarding from a support burden to a self-serve step, and the design system carried the product through two years of feature growth without a visual rebuild.",
+      body: "WatPay shipped across iOS, Android and web. Two account types, one verification gate, and four products behind it — accounts, cards, crypto and multi-currency wallets — all built from a single component kit.",
+      closing:
+        "The verification gate was the deliverable. Everything downstream only worked because it held.",
+      background: "#3A2178",
     },
   },
   {

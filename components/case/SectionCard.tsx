@@ -14,6 +14,10 @@ type Props = {
   tone?: "white" | "dark";
   /** "eyebrow" renders the label small and uppercase instead of at body size. */
   labelStyle?: "default" | "eyebrow";
+  /** Solid fill for a dark band in a case's own colour (replaces the gradient). */
+  background?: string;
+  /** Label colour on a dark band: the muted grey (default) or white. */
+  labelTone?: "muted" | "white";
   children: React.ReactNode;
   className?: string;
 };
@@ -27,21 +31,34 @@ export default function SectionCard({
   label,
   tone = "white",
   labelStyle = "default",
+  background,
+  labelTone = "muted",
   children,
   className = "",
 }: Props) {
   const surface =
-    tone === "dark" ? "gradient-card text-white" : "bg-white text-ink";
+    tone === "dark"
+      ? background
+        ? "text-white"
+        : "gradient-card text-white"
+      : "bg-white text-ink";
+  const labelColor =
+    tone === "dark"
+      ? labelTone === "white"
+        ? "text-white"
+        : "text-muted"
+      : "text-subtle";
 
   return (
     <Reveal>
       <section
         className={`rounded-card ${SECTION_PAD} ${surface} ${className}`}
+        style={background ? { backgroundColor: background } : undefined}
       >
         <p
           className={`${
             labelStyle === "eyebrow" ? "text-eyebrow uppercase" : "text-micro"
-          } ${tone === "dark" ? "text-muted" : "text-subtle"}`}
+          } ${labelColor}`}
         >
           {label}
         </p>
