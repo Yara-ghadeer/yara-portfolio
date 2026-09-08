@@ -73,8 +73,8 @@ export type SolutionBlock = {
    *  board holding several phones, pass one label per phone and they spread
    *  across the tile; with several boards, one label sits under each. */
   screenLabels?: string[];
-  /** `pair`: two phone screens side by side on one grey tile at the same
-   *  scale, bottoms aligned, each opening its own lightbox. */
+  /** `pair`: two or three phone screens side by side on one grey tile at the
+   *  same scale, bottoms aligned, each opening its own lightbox. */
   layout?: "pair";
 };
 
@@ -648,13 +648,26 @@ export const cases: CaseStudy[] = [
       {
         title: "One gate, two paths",
         body: "Personal verification is ten screens: choose a type, pick a document, capture it, prove you are live. Business is forty across seven sections, from significant parties to uploaded certificates. Both paths end in the same verified state, and every product downstream reads only that.",
-        screenLabels: ["Personal", "Business"],
+        screenLabels: ["Choose a type", "Personal", "Business"],
+        layout: "pair",
         images: [
           {
-            src: "/cases/watpay/verification.png",
-            alt: "WatPay verification — the personal path beside the business path, both ending in one verified state",
-            width: 2400,
-            height: 1500,
+            src: "/cases/watpay/verification-choose.png",
+            alt: "WatPay verification — choosing between a personal and a business account",
+            width: 780,
+            height: 1688,
+          },
+          {
+            src: "/cases/watpay/verification-personal.png",
+            alt: "WatPay personal verification — document type, capture and liveness in ten screens",
+            width: 780,
+            height: 1688,
+          },
+          {
+            src: "/cases/watpay/verification-business.png",
+            alt: "WatPay business verification — seven sections from significant parties to uploaded certificates",
+            width: 780,
+            height: 1688,
           },
         ],
       },

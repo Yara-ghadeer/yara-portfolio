@@ -290,17 +290,17 @@ export default async function CaseStudyPage({
                         {block.body}
                       </p>
                       {block.layout === "pair" &&
-                      block.images.length === 2 &&
+                      (block.images.length === 2 ||
+                        block.images.length === 3) &&
                       block.images.every(
                         (image) => image.src && publicFileExists(image.src),
                       ) ? (
                         <div className="mt-8">
                           <ScreenPairCard
                             images={
-                              block.images as [
-                                (typeof block.images)[number] & { src: string },
-                                (typeof block.images)[number] & { src: string },
-                              ]
+                              block.images as React.ComponentProps<
+                                typeof ScreenPairCard
+                              >["images"]
                             }
                             labels={block.screenLabels}
                           />
