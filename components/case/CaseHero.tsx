@@ -150,7 +150,7 @@ export default function CaseHero({ study }: { study: CaseStudy }) {
         }`}
       >
         <h1 className="text-display">{study.name}</h1>
-        <p className={`mt-4 max-w-measure ${TAGLINE}`}>{study.tagline}</p>
+        <p className={`mt-4 max-w-measure sm:mt-5 ${TAGLINE}`}>{study.tagline}</p>
 
         {/* One per row below sm, three across from sm up — the same stacking as
             the statement hero on /msool and /banzeeni. */}
