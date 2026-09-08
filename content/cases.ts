@@ -600,9 +600,12 @@ export const cases: CaseStudy[] = [
       {
         title: "Design system",
         body: "One kit ran the whole platform. The same tab bar, cards, rows and sheets carried accounts, crypto, cards and verification, so adding a product meant assembling it rather than drawing it. That is why forty business verification screens were possible in eight months.",
-        // TODO: add the board once public/cases/watpay/design-system.png is
-        // exported — same wide card as the two above:
-        // image: { src: "/cases/watpay/design-system.png", alt: "…", width: W, height: H },
+        image: {
+          src: "/cases/watpay/design-system.png",
+          alt: "WatPay design system board — colour, type, tab bar, cards, rows and sheets shared across the app and web platform",
+          width: 2800,
+          height: 2422,
+        },
       },
     ],
     solution: [
