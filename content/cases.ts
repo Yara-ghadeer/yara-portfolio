@@ -467,7 +467,7 @@ export const cases: CaseStudy[] = [
     slug: "watpay",
     name: "WatPay",
     tagline:
-      "A transfer service rebuilt as a payment platform, on a single sign-up.",
+      "Four financial products in one app, behind a single identity check.",
     // The card keeps its own line — the card and the hero must not read the same.
     cardLabel: "From transfers to total control",
     accent: "#663FCA",
@@ -490,7 +490,7 @@ export const cases: CaseStudy[] = [
     introSection: {
       label: "Where it started",
       body: [
-        "WatPay came to ThirteenX as a money-transfer service and wanted to become a full payment platform — accounts, cards, crypto and multi-currency wallets in one place. I joined the project in October 2021 as a product designer.",
+        "WatPay was a money-transfer service that wanted to become a full payment platform — accounts, cards, crypto and multi-currency wallets in one place. I joined the project in October 2021 as a product designer.",
         "I worked on this as part of the product team, across research, flows, wireframes and final UI for both the mobile app and the web platform.",
       ],
     },
