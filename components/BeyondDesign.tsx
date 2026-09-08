@@ -12,21 +12,8 @@ export default function BeyondDesign() {
             <p className="mt-3 text-body sm:mt-4">{beyondDesign.subtext}</p>
           </div>
 
-          {/* Below lg: the drifting scroller. From lg: an even 2x2 grid, each
-              card the full width of its column. */}
-          <div className="mt-10 sm:mt-14 lg:hidden">
+          <div className="mt-10 sm:mt-14">
             <Marquee cards={beyondDesign.cards} />
-          </div>
-          <div className="hidden px-12 lg:mt-14 lg:grid lg:grid-cols-2 lg:gap-6">
-            {beyondDesign.cards.map((card) => (
-              <article
-                key={card.title}
-                className="gradient-card flex flex-col rounded-[40px] px-12 py-16 text-white"
-              >
-                <p className="text-micro text-muted">{card.title}</p>
-                <p className="mt-9 text-micro">{card.body}</p>
-              </article>
-            ))}
           </div>
         </div>
       </Reveal>

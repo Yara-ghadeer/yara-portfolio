@@ -220,8 +220,32 @@
     animation-direction: reverse;
   }
 
-  .marquee:hover .marquee-track {
+  /* Beyond Design cards: same loop, 40s. */
+  .marquee-track.marquee-cards {
+    animation-duration: 40s;
+  }
+
+  .marquee:hover .marquee-track,
+  .marquee:focus-within .marquee-track {
     animation-play-state: paused;
+  }
+
+  /* 48px fade at both edges, so cards dissolve rather than cut off. */
+  .marquee-fade {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 48px,
+      #000 calc(100% - 48px),
+      transparent
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 48px,
+      #000 calc(100% - 48px),
+      transparent
+    );
   }
 
   @keyframes marquee-scroll {
@@ -242,6 +266,11 @@
     /* No motion, so the band becomes a plain horizontal scroller instead. */
     .marquee-viewport {
       overflow-x: auto;
+    }
+
+    /* A still row shows each card once: the loop's second copy goes. */
+    .marquee [data-duplicate] {
+      display: none;
     }
   }
 }
