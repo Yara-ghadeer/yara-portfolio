@@ -32,12 +32,7 @@ function StatList({
 }
 import Segments from "@/components/case/Segments";
 import Highlight from "@/components/case/Highlight";
-import {
-  cases,
-  caseBySlug,
-  caseDescription,
-  imageShape,
-} from "@/content/cases";
+import { cases, caseBySlug, caseDescription } from "@/content/cases";
 import { profile } from "@/content/site";
 
 /** Only the four known slugs render; anything else 404s. */
@@ -265,83 +260,41 @@ export default async function CaseStudyPage({
               {study.solutionLayout === "rows" ? (
                 <SolutionRows blocks={study.solution} />
               ) : (
-                <div className="flex flex-col gap-14 sm:gap-20">
-                  {study.solution.map((block, i) => {
-                    // A block's shape comes from its first screen; stacked screens
-                    // in one block are always the same shape in practice.
-                    const shape = imageShape(block.images[0]);
-
-                    // Wide boards break out of the two-column layout entirely: the
-                    // text sits above and the image takes the full card width.
-                    if (shape === "wide") {
-                      return (
-                        <div key={block.title}>
-                          {study.accent ? (
-                            <span
-                              className="mb-3 block text-eyebrow uppercase"
-                              style={{ color: study.accent }}
-                            >
-                              {String(i + 1).padStart(2, "0")}
-                            </span>
-                          ) : null}
-                          <h3 className="text-subtitle">{block.title}</h3>
-                          <p className="mt-4 max-w-[640px] text-body">
-                            {block.body}
-                          </p>
-                          <div className="mt-8 flex flex-col gap-5 sm:gap-6">
-                            {block.images.map((image) => (
-                              <ImageSlot
-                                key={image.alt}
-                                image={image}
-                                zoomable
-                                sizes="(max-width: 1051px) 100vw, 891px"
-                              />
-                            ))}
-                          </div>
-                        </div>
-                      );
-                    }
-
-                    // Everything else alternates. The image column is the larger of
-                    // the two; a lone upright screen is capped so it isn't stretched.
-                    const imageFirst = i % 2 === 1;
-                    return (
-                      <div
-                        key={block.title}
-                        className="flex flex-col gap-8 lg:flex-row lg:items-center lg:gap-14"
+                <div className="flex flex-col gap-12 sm:gap-16">
+                  {/* Stacked like My Approach: number, heading, body, then the
+                      screens full width beneath on the shared wide card, so
+                      both sections share one tile width and no block has
+                      empty space beside its image. */}
+                  {study.solution.map((block, i) => (
+                    <div key={block.title}>
+                      <span
+                        className="text-eyebrow uppercase"
+                        style={{ color: study.accent ?? undefined }}
                       >
-                        <div
-                          className={`lg:basis-[40%] ${imageFirst ? "lg:order-2" : ""}`}
-                        >
-                          {study.accent ? (
-                            <span
-                              className="mb-3 block text-eyebrow uppercase"
-                              style={{ color: study.accent }}
-                            >
-                              {String(i + 1).padStart(2, "0")}
-                            </span>
-                          ) : null}
-                          <h3 className="text-subtitle">{block.title}</h3>
-                          <p className="mt-4 text-body">{block.body}</p>
-                        </div>
-                        <div
-                          className={`flex flex-col gap-5 lg:basis-[60%] ${imageFirst ? "lg:order-1" : ""}`}
-                        >
-                          {block.images.map((image) => (
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      <h3 className="mt-3 text-name font-bold">{block.title}</h3>
+                      <p className="mt-3 max-w-measure text-bodysm">{block.body}</p>
+                      <div className="mt-8 flex flex-col gap-5 sm:gap-6">
+                        {block.images.map((image) =>
+                          image.src ? (
+                            <ImageCard
+                              key={image.alt}
+                              image={{ ...image, src: image.src }}
+                              variant="wide"
+                              sizes="(max-width: 1051px) 100vw, 891px"
+                            />
+                          ) : (
                             <ImageSlot
                               key={image.alt}
                               image={image}
-                              zoomable
-                              className={
-                                shape === "tall" ? "mx-auto max-w-[420px]" : ""
-                              }
-                              sizes="(max-width: 1024px) 100vw, 570px"
+                              sizes="(max-width: 1051px) 100vw, 891px"
                             />
-                          ))}
-                        </div>
+                          ),
+                        )}
                       </div>
-                    );
-                  })}
+                    </div>
+                  ))}
                 </div>
               )}
             </SectionCard>
