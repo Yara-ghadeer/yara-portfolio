@@ -150,7 +150,7 @@ export default function Marquee({ cards }: { cards: Card[] }) {
           key={card.title}
           className="gradient-card flex w-[80vw] shrink-0 flex-col rounded-[40px] px-8 py-12 text-white sm:w-[380px] sm:px-12 sm:py-14 lg:py-16"
         >
-          <h3 className="text-micro text-muted">{card.title}</h3>
+          <p className="text-micro text-muted">{card.title}</p>
           <p className="mt-7 text-micro sm:mt-9">{card.body}</p>
         </article>
       ))}

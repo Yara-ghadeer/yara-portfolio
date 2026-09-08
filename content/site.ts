@@ -51,6 +51,7 @@ export const hero = {
  * gives the sentence its rhythm.
  */
 export const whatILove = {
+  heading: "How I Work",
   statement: [
     { text: "I love building products end to end", emphasis: true },
     { text: ", but even more, I love when ", emphasis: false },
@@ -81,7 +82,7 @@ export const whatILove = {
  * Case study pages get added one by one later; `href` stays "#" until then.
  */
 export const howIWork = {
-  heading: "How I Work",
+  heading: "Selected Work",
   subtext: "Selected work — design and product ownership in practice",
   /**
    * Derived from content/cases.ts, so a project's name, one-liner and image are
@@ -108,8 +109,8 @@ export const beyondDesign = {
       body: "Promoted to Product Owner after proving I could carry features from idea to release — not just design them.",
     },
     {
-      title: "Specs developers trust",
-      body: "I write tickets with clear problems, acceptance criteria, and scope boundaries — so nothing gets lost between design and build.",
+      title: "Trade-offs, decided",
+      body: "I prioritise what ships and what waits, then defend the call to the team with the reasoning written down.",
     },
     {
       title: "Decisions, documented",

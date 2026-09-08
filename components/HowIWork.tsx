@@ -19,7 +19,7 @@ export default function HowIWork() {
               <h3 className="text-subtitle">{item.name}</h3>
               {/* Two line-boxes reserved, so a one-line label and a two-line label
                   give the same card height across the grid. */}
-              <p className="mt-3 min-h-[2lh] text-xl leading-snug text-[#9A9A9A] md:text-[22px]">
+              <p className="mt-3 min-h-[2lh] text-balance text-xl leading-snug text-[#9A9A9A] md:text-[22px]">
                 {item.label}
               </p>
 
