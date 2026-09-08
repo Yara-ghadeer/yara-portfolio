@@ -298,8 +298,8 @@ export type CaseStudy = {
    *  takes the case out of /work, the route and any case-to-case links.
    *  Defaults to "live". */
   status?: "live" | "in-progress";
-  /** One line between the title and the tagline: what the product is and
-   *  where. 15px, grey, 8px under the title, 16px above the tagline. */
+  /** One eyebrow line above the title: what the product is and where.
+   *  Styled as the meta-row labels, 12px down to the H1. */
   descriptor?: string;
   /** The line under the name on the case study page itself. */
   tagline: string;
