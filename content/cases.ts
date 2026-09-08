@@ -189,6 +189,11 @@ export type CaseSection =
       accent?: string;
       /** Render the eyebrow in white rather than the muted grey. */
       eyebrowWhite?: boolean;
+      /** Phrase in `statement` to wrap in a highlight chip. */
+      statementMark?: string;
+      /** Chip fill and text colour for `statementMark` and `mark`. Default to the Banzeeni teal / purple. */
+      markFill?: string;
+      markInk?: string;
     }
   | {
       kind: "beforeAfter";
@@ -285,6 +290,9 @@ export type CaseStudy = {
   tagline: string;
   /** Label on the homepage and /work cards. Falls back to the tagline. */
   cardLabel?: string;
+  /** Colour of the numbered markers on the Solution section's blocks. Text only,
+   *  never a surface fill. Blocks are unnumbered when unset. */
+  accent?: string;
   meta: { role: string; timeline: string; platform: string };
   /** Meta description for this page. Falls back to a line built from the tagline. */
   description?: string;
@@ -462,6 +470,7 @@ export const cases: CaseStudy[] = [
       "A transfer service rebuilt as a payment platform, without turning onboarding into paperwork.",
     // The card keeps its own line — the card and the hero must not read the same.
     cardLabel: "From transfers to total control",
+    accent: "#663FCA",
     meta: {
       role: "Product Designer",
       timeline: "Oct 2021 – May 2022",
@@ -500,6 +509,9 @@ export const cases: CaseStudy[] = [
         background: "#3A2178",
         accent: "#C4B5FD",
         eyebrowWhite: true,
+        statementMark: "Verify once",
+        markFill: "#E2FF85",
+        markInk: "#241147",
       },
     ],
     problem: { statement: "", support: "" },

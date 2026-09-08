@@ -263,6 +263,14 @@ export default async function CaseStudyPage({
                     if (shape === "wide") {
                       return (
                         <div key={block.title}>
+                          {study.accent ? (
+                            <span
+                              className="mb-3 block text-eyebrow uppercase"
+                              style={{ color: study.accent }}
+                            >
+                              {String(i + 1).padStart(2, "0")}
+                            </span>
+                          ) : null}
                           <h3 className="text-subtitle">{block.title}</h3>
                           <p className="mt-4 max-w-[640px] text-body">
                             {block.body}
@@ -292,6 +300,14 @@ export default async function CaseStudyPage({
                         <div
                           className={`lg:basis-[40%] ${imageFirst ? "lg:order-2" : ""}`}
                         >
+                          {study.accent ? (
+                            <span
+                              className="mb-3 block text-eyebrow uppercase"
+                              style={{ color: study.accent }}
+                            >
+                              {String(i + 1).padStart(2, "0")}
+                            </span>
+                          ) : null}
                           <h3 className="text-subtitle">{block.title}</h3>
                           <p className="mt-4 text-body">{block.body}</p>
                         </div>

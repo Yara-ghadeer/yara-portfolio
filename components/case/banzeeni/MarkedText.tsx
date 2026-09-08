@@ -7,9 +7,13 @@ import Mark from "./Mark";
 export default function MarkedText({
   text,
   phrase,
+  fill,
+  ink,
 }: {
   text: string;
   phrase?: string;
+  fill?: string;
+  ink?: string;
 }) {
   if (!phrase) return <>{text}</>;
   const at = text.indexOf(phrase);
@@ -18,7 +22,9 @@ export default function MarkedText({
   return (
     <>
       {text.slice(0, at)}
-      <Mark>{phrase}</Mark>
+      <Mark fill={fill} ink={ink}>
+        {phrase}
+      </Mark>
       {text.slice(at + phrase.length)}
     </>
   );

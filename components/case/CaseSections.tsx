@@ -293,7 +293,12 @@ export default function CaseSections({
                   {/* The statement is the section's heading. 700px, not the
                       usual 860, so it breaks after the first sentence. */}
                   <h2 className="mt-6 max-w-[700px] text-title sm:mt-8">
-                    {section.statement}
+                    <MarkedText
+                      text={section.statement}
+                      phrase={section.statementMark}
+                      fill={section.markFill}
+                      ink={section.markInk}
+                    />
                   </h2>
                   <p className={`mt-8 max-w-measure ${BODY} sm:mt-10`}>
                     {section.body}
@@ -308,6 +313,8 @@ export default function CaseSections({
                       <MarkedText
                         text={section.bodyAfter}
                         phrase={section.mark}
+                        fill={section.markFill}
+                        ink={section.markInk}
                       />
                     </p>
                   ) : null}
