@@ -490,7 +490,8 @@ export const cases: CaseStudy[] = [
     introSection: {
       label: "Where it started",
       body: [
-        "WatPay is a payment app for people and small businesses moving money across borders — transfers, multi-currency accounts, cards and crypto in one place. It started as a money-transfer service and grew from there. I was on the project from the start, in October 2021, as a product designer.",
+        "WatPay is a payment app for people and small businesses moving money across borders — transfers, multi-currency accounts, cards and crypto in one place.",
+        "It started as a money-transfer service and grew from there. I was on the project from the start, in October 2021, as a product designer.",
         "I worked on this as part of the product team, across research, flows, wireframes and final UI for both the mobile app and the web platform.",
       ],
     },
@@ -504,12 +505,12 @@ export const cases: CaseStudy[] = [
         body: "Each product WatPay added arrived with its own sign-up.",
         pill: ["Do I have to send my ID again?", "Why is this a different form?"],
         bodyAfter:
-          "Accounts, cards, crypto and multi-currency wallets each carry their own regulatory checks. We built one verification path that individuals and businesses both enter, then opened products against what had already been proven — so breadth cost the user nothing after the first form.",
+          "Accounts, cards, crypto and multi-currency wallets each carry their own regulatory checks. We built one verification path that individuals and businesses both enter, and opened each product against what had already been proven rather than asking again.",
         // WatPay's own dark, sampled from the product's footer and closing CTA.
         background: "#1E1736",
         accent: "#D6CCFF",
         eyebrowWhite: true,
-        statementMark: "Verify once",
+        statementMark: "Verify once.",
         markFill: "#E2FF85",
         markInk: "#241147",
       },
