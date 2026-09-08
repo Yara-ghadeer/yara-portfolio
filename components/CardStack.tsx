@@ -78,13 +78,26 @@ export default function CardStack({ cards }: { cards: Card[] }) {
     };
   }, []);
 
+  // Below lg each card sticks a little lower than the one before, so they
+  // stack over each other under the sticky white card (which sits at top-20
+  // and stays under 150px tall). Under reduced motion they scroll normally.
+  // Literal strings so Tailwind can see every arbitrary value.
+  const MOBILE_STICKY = [
+    "sticky top-[248px]",
+    "sticky top-[262px]",
+    "sticky top-[276px]",
+    "sticky top-[290px]",
+  ];
+
   return (
     <div ref={ref} className="flex flex-col gap-5 lg:gap-6">
       {cards.map((card, i) => (
         <article
           key={card.title}
-          style={{ zIndex: i + 1 }}
-          className="gradient-card stack-card rounded-[40px] px-8 py-12 text-white sm:px-12 sm:py-14 lg:sticky lg:top-16 lg:min-h-[460px] lg:py-16"
+          style={{ zIndex: 20 + i }}
+          className={`gradient-card stack-card rounded-[40px] px-8 py-12 text-white sm:px-12 sm:py-14 motion-reduce:max-lg:static lg:sticky lg:top-16 lg:min-h-[460px] lg:py-16 ${
+            MOBILE_STICKY[i] ?? "sticky top-[290px]"
+          }`}
         >
           <h3 className="text-title">{card.title}</h3>
           <p className="mt-7 max-w-md text-body sm:mt-9">{card.body}</p>
