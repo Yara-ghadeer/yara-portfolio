@@ -475,6 +475,8 @@ export const cases: CaseStudy[] = [
     // The card keeps its own line — the card and the hero must not read the same.
     cardLabel: "From transfers to total control",
     accent: "#663FCA",
+    // Section labels as eyebrows, as on /msool and /banzeeni.
+    labelStyle: "eyebrow",
     meta: {
       role: "Product Designer",
       timeline: "Oct 2021 – May 2022",
@@ -551,28 +553,24 @@ export const cases: CaseStudy[] = [
     approach: [
       {
         title: "Core structure",
-        body: "Before drawing screens I mapped the whole platform: sign-up, verification, then the five sections that open behind it. Putting verification in the tree rather than inside a flow made it obvious that every product depended on one gate, and that the gate had to come early.",
+        body: "Sign-up forks in two. A personal account needs ten screens; a business account needs forty across seven sections. Mapping it showed both paths had to land on one verified state, or every product downstream would ask again.",
         image: {
           src: "/cases/watpay/sitemap.png",
           alt: "WatPay site map — accounts, crypto, transactions, cards and vaults, each branching into detail and creation screens",
-          // The 2026-09-08 export's own pixel size (was 2560 × 1224).
-          width: 2192,
-          height: 1176,
+          // The current export's own pixel size.
+          width: 2112,
+          height: 1428,
         },
       },
       {
         title: "Sketching first",
-        body: "Rough flows on paper first, so the structure could be argued over and thrown away cheaply. Some of what we sketched never shipped — Stocks and Spaces were explored and dropped — and finding that out on paper cost an afternoon instead of a sprint.",
+        body: "Rough flows on paper first, so structure could be argued over and thrown away cheaply. The sketches carry an early navigation that later changed — cheaper to find on paper than in build.",
         image: {
           src: "/cases/watpay/sketches.png",
           alt: "Hand-drawn wireframe sketches of the home, cards, stocks and spaces screens",
           width: 2272,
           height: 1761,
         },
-      },
-      {
-        title: "Design system",
-        body: "Components shared across the app and the web platform, so a card row or a transaction item looked the same wherever it appeared. It meant new products could be added without redrawing what already existed, which mattered because the roadmap kept adding them.",
       },
     ],
     solution: [
