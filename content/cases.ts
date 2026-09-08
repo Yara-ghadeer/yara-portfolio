@@ -308,9 +308,6 @@ export type CaseStudy = {
   tagline: string;
   /** Label on the homepage and /work cards. Falls back to the tagline. */
   cardLabel?: string;
-  /** Colour of the numbered markers on the Solution section's blocks. Text only,
-   *  never a surface fill. Blocks are unnumbered when unset. */
-  accent?: string;
   meta: { role: string; timeline: string; platform: string };
   /** Meta description for this page. Falls back to a line built from the tagline. */
   description?: string;
@@ -494,7 +491,6 @@ export const cases: CaseStudy[] = [
       "Four financial products in one app, behind a single identity check.",
     // The card keeps its own line — the card and the hero must not read the same.
     cardLabel: "From transfers to total control",
-    accent: "#663FCA",
     // Section labels as eyebrows, as on /msool and /banzeeni.
     labelStyle: "eyebrow",
     meta: {

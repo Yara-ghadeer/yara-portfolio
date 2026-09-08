@@ -280,10 +280,7 @@ export default async function CaseStudyPage({
                       empty space beside its image. */}
                   {study.solution.map((block, i) => (
                     <div key={block.title}>
-                      <span
-                        className="text-eyebrow uppercase"
-                        style={{ color: study.accent ?? undefined }}
-                      >
+                      <span className="text-eyebrow uppercase text-subtle">
                         {String(i + 1).padStart(2, "0")}
                       </span>
                       <h3 className="mt-3 text-name font-bold">
