@@ -103,7 +103,14 @@ export default function IntroSection({
         ) : null}
 
         {intro.quotes?.items.length ? (
-          <div className="mt-12 sm:mt-14">
+          // Attributed quotes use the label / body row like the copy above,
+          // so the grid sits in the body column and can never run wider than
+          // the paragraphs. Bare quotes keep the full-width card grid.
+          <div
+            className={`mt-12 sm:mt-14 ${
+              typeof intro.quotes.items[0] === "string" ? "" : ROW
+            }`}
+          >
             {intro.quotes.label ? (
               <p className={LABEL}>{intro.quotes.label}</p>
             ) : null}
@@ -112,13 +119,12 @@ export default function IntroSection({
             {/* Attributed quotes sit on the body measure in two columns from
                 900px (two 294px columns at 768 force every quote to three
                 lines), 48px between columns and 40px between rows so each
-                name and quote reads as one pair. Bare quotes keep the card
-                grid. */}
+                name and quote reads as one pair. */}
             <ul
               className={
                 typeof intro.quotes.items[0] === "string"
                   ? "mt-5 grid items-start gap-4 sm:mt-6 sm:grid-cols-2 sm:gap-5"
-                  : "mt-5 grid max-w-measure items-start gap-y-10 sm:mt-6 min-[900px]:grid-cols-2 min-[900px]:gap-x-12"
+                  : "mt-3 grid max-w-measure items-start gap-y-10 min-[900px]:grid-cols-2 min-[900px]:gap-x-12 lg:mt-0"
               }
             >
               {intro.quotes.items.map((item) =>
