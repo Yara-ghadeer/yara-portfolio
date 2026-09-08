@@ -279,11 +279,15 @@ export default function CaseSections({
                   // little copy, so it would otherwise sit far shorter than
                   // its neighbours.
                   className={`rounded-card py-16 text-white sm:py-24 ${SECTION_PAD_X}`}
-                  style={{ backgroundColor: PURPLE }}
+                  style={{ backgroundColor: section.background ?? PURPLE }}
                 >
                   {/* Msool's dark section labels its statement with an eyebrow
                       (SectionCard, labelStyle "eyebrow"), not a heading. */}
-                  <p className="text-eyebrow uppercase text-muted">
+                  <p
+                    className={`text-eyebrow uppercase ${
+                      section.eyebrowWhite ? "text-white" : "text-muted"
+                    }`}
+                  >
                     {section.heading}
                   </p>
                   {/* The statement is the section's heading. 700px, not the
@@ -296,7 +300,7 @@ export default function CaseSections({
                   </p>
                   {section.pill ? (
                     <div className="mt-6">
-                      <Pill lines={section.pill} />
+                      <Pill lines={section.pill} accent={section.accent} />
                     </div>
                   ) : null}
                   {section.bodyAfter ? (

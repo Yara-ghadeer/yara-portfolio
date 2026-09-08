@@ -183,6 +183,12 @@ export type CaseSection =
       pill?: string[];
       bodyAfter?: string;
       mark?: string;
+      /** Band fill. Defaults to the Banzeeni purple. */
+      background?: string;
+      /** Colour of the quoted lines and their left rule. Defaults to the Banzeeni teal. */
+      accent?: string;
+      /** Render the eyebrow in white rather than the muted grey. */
+      eyebrowWhite?: boolean;
     }
   | {
       kind: "beforeAfter";
@@ -477,12 +483,24 @@ export const cases: CaseStudy[] = [
         "I worked on this as part of the product team, across research, flows, wireframes and final UI for both the mobile app and the web platform.",
       ],
     },
-    problem: {
-      statement:
-        "Managing money across transfers, cards, and crypto meant juggling separate apps — and signing up for each one meant fighting through heavy KYC.",
-      support:
-        "WatPay needed to unify these into one product without making onboarding feel like paperwork — for both individual users (KYC) and businesses (KYB).",
-    },
+    // The constraint band stands in for the problem card, so the card is left
+    // empty and the page skips it.
+    sections: [
+      {
+        kind: "thesis",
+        heading: "The constraint",
+        statement:
+          "Verify once. Every product after that opens without asking again.",
+        body: "Each product WatPay added arrived with its own sign-up.",
+        pill: ["Do I have to send my ID again?", "Why is this a different form?"],
+        bodyAfter:
+          "Accounts, cards, crypto and multi-currency wallets each carry their own regulatory checks. We built one verification path that individuals and businesses both enter, then opened products against what had already been proven — so breadth cost the user nothing after the first form.",
+        background: "#3A2178",
+        accent: "#C4B5FD",
+        eyebrowWhite: true,
+      },
+    ],
+    problem: { statement: "", support: "" },
     approach: [
       {
         title: "Research & inspiration",
