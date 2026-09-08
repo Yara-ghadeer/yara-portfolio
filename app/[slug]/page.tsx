@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { existsSync } from "node:fs";
+import path from "node:path";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import CaseHero from "@/components/case/CaseHero";
 import RevealMode from "@/components/RevealMode";
 import SectionCard from "@/components/case/SectionCard";
 import ImageSlot from "@/components/case/ImageSlot";
-import ImageCard from "@/components/case/ImageCard";
+import ImageCard, { CARD_WIDE } from "@/components/case/ImageCard";
 import IntroSection from "@/components/case/IntroSection";
 import CaseSections from "@/components/case/CaseSections";
 import SolutionRows from "@/components/case/SolutionRows";
@@ -34,6 +36,13 @@ import Segments from "@/components/case/Segments";
 import Highlight from "@/components/case/Highlight";
 import { cases, caseBySlug, caseDescription } from "@/content/cases";
 import { profile } from "@/content/site";
+
+/** True when a `/public` asset is on disk at build time, so a block whose
+ *  board has not been exported yet shows an empty tile instead of a broken
+ *  image. Runs on the server only. */
+function publicFileExists(src: string) {
+  return existsSync(path.join(process.cwd(), "public", src));
+}
 
 /** Only live cases render; anything else, including a case still in
  *  progress, 404s. */
@@ -291,17 +300,23 @@ export default async function CaseStudyPage({
                                 : []);
                           return (
                             <div key={image.alt}>
-                              {image.src ? (
+                              {image.src && publicFileExists(image.src) ? (
                                 <ImageCard
                                   image={{ ...image, src: image.src }}
                                   variant="wide"
                                   sizes="(max-width: 1051px) 100vw, 891px"
                                 />
                               ) : (
-                                <ImageSlot
-                                  image={image}
-                                  sizes="(max-width: 1051px) 100vw, 891px"
-                                />
+                                // Board not exported yet: the same grey card
+                                // at the same width, empty, so the block keeps
+                                // its shape and labels.
+                                <div
+                                  data-placeholder="true"
+                                  aria-hidden="true"
+                                  className={CARD_WIDE}
+                                >
+                                  <div className="aspect-[16/10] w-full" />
+                                </div>
                               )}
                               {labels?.length ? (
                                 <div

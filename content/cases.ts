@@ -620,43 +620,35 @@ export const cases: CaseStudy[] = [
         },
       },
     ],
+    // Each block reads one board. Until the file exists under /public the
+    // page renders an empty tile of the same width in its place (see the
+    // existence check in app/[slug]/page.tsx). The declared sizes are 16:10
+    // placeholders — TODO: set each to the export's real pixel size once it
+    // lands.
     solution: [
       {
         title: "Home & navigation",
         body: "The balance leads, and the three tabs above it — accounts, crypto, cards — put every product one tap from the top of the screen. Scrolling drops the header and keeps the tab bar, so recent transactions and total wealth arrive without losing your place.",
-        // TODO: once public/cases/watpay/home.png (both phones on one board) is
-        // exported, replace the two images below with that single file; the
-        // two labels then spread under its left and right phones.
         screenLabels: ["Home", "Home, scrolled"],
         images: [
           {
-            src: "/cases/watpay/home-1.png",
-            alt: "WatPay home screen — balance-first account card with the tab bar and header icons annotated",
-            width: 599,
-            height: 1152,
-          },
-          {
-            src: "/cases/watpay/home-2.png",
-            alt: "WatPay home screen — transactions list and total wealth annotated",
-            width: 599,
-            height: 1152,
+            src: "/cases/watpay/home.png",
+            alt: "WatPay home screen at rest and scrolled — balance-first account card, tab bar, transactions and total wealth",
+            width: 2400,
+            height: 1500,
           },
         ],
       },
       {
         title: "One gate, two paths",
-        // TODO: placeholder copy — replace with the final 40–55 words.
-        body: "Sign-up forks after the first screen. A personal account needs ten screens and an ID check; a business account needs forty across seven sections, from directors to source of funds. Both paths land on the same verified state, so every product downstream opens the same way for either.",
-        // TODO: once public/cases/watpay/verification.png (personal and
-        // business side by side) is exported, point src at it and add
-        // screenLabels: ["Personal", "Business"]. The current board stacks the
-        // two flows top and bottom, so side-by-side labels would mislead.
+        body: "Personal verification is ten screens: choose a type, pick a document, capture it, prove you are live. Business is forty across seven sections, from significant parties to uploaded certificates. Both paths end in the same verified state, and every product downstream reads only that.",
+        screenLabels: ["Personal", "Business"],
         images: [
           {
-            src: "/cases/watpay/kyc-kyb-flow.png",
-            alt: "WatPay verification — the personal KYC steps above the business KYB steps",
-            width: 2272,
-            height: 3068,
+            src: "/cases/watpay/verification.png",
+            alt: "WatPay verification — the personal path beside the business path, both ending in one verified state",
+            width: 2400,
+            height: 1500,
           },
         ],
       },
@@ -667,23 +659,22 @@ export const cases: CaseStudy[] = [
         images: [
           {
             src: "/cases/watpay/crypto.png",
-            alt: "WatPay crypto screens — portfolio balance, asset detail with price history, and a buy flow",
-            width: 2272,
-            height: 2720,
+            alt: "WatPay crypto screens — portfolio, coin detail with price history, and the buy flow",
+            width: 2400,
+            height: 1500,
           },
         ],
       },
       {
         title: "Cards, virtual and physical",
-        // TODO: placeholder copy — replace with the final 40–55 words.
-        body: "Cards issue instantly: a virtual card is ready the moment the account is verified, and a physical one follows by post. Spending limits, freezing and termination sit on the card itself rather than in settings, so the states a customer reaches for most are one tap from the card in front of them.",
+        body: "Virtual, physical or single-use, issued from the same sheet. Spending limits, PIN, freeze and terminate all sit in one settings screen rather than scattered through menus, so a card can be stopped in two taps from the card itself.",
         screenLabels: ["Choose a card", "Card detail", "Spending limit", "Freeze or terminate"],
         images: [
           {
             src: "/cases/watpay/cards.png",
-            alt: "WatPay card screens — card overview, spending limit, card settings and delivery tracking",
-            width: 2272,
-            height: 2729,
+            alt: "WatPay card screens — choosing a card, card detail, spending limit, and freeze or terminate",
+            width: 2400,
+            height: 1500,
           },
         ],
       },
