@@ -10,8 +10,9 @@ const LABEL = "text-[13px] font-normal uppercase tracking-[0.08em] text-subtle";
 /** The statement hero uses the shared token. */
 const LABEL_EYEBROW = "text-eyebrow uppercase text-subtle";
 const VALUE = "text-[clamp(0.9375rem,1.1806vw,1.0625rem)] tracking-[-0.01em]";
-const TAGLINE =
-  "text-[clamp(1rem,1.3889vw,1.25rem)] leading-[1.5] tracking-[-0.01em] text-subtle";
+/** The claim line under the name: the same token and treatment as the statement
+ *  hero's, so every case sits on one scale at every breakpoint. */
+const TAGLINE = "text-bodysm font-medium text-statement";
 
 function metaOf(study: CaseStudy) {
   return [

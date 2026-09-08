@@ -467,7 +467,7 @@ export const cases: CaseStudy[] = [
     slug: "watpay",
     name: "WatPay",
     tagline:
-      "A transfer service rebuilt as a payment platform, without turning onboarding into paperwork.",
+      "A transfer service rebuilt as a payment platform, on a single sign-up.",
     // The card keeps its own line — the card and the hero must not read the same.
     cardLabel: "From transfers to total control",
     accent: "#663FCA",
