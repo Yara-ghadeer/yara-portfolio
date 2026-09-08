@@ -644,12 +644,17 @@ export const cases: CaseStudy[] = [
         ],
       },
       {
-        title: "KYC & KYB without the pain",
-        body: "Step-by-step verification split into small, clear stages with visible progress — for individuals and for businesses.",
+        title: "One gate, two paths",
+        // TODO: placeholder copy — replace with the final 40–55 words.
+        body: "Sign-up forks after the first screen. A personal account needs ten screens and an ID check; a business account needs forty across seven sections, from directors to source of funds. Both paths land on the same verified state, so every product downstream opens the same way for either.",
+        // TODO: once public/cases/watpay/verification.png (personal and
+        // business side by side) is exported, point src at it and add
+        // screenLabels: ["Personal", "Business"]. The current board stacks the
+        // two flows top and bottom, so side-by-side labels would mislead.
         images: [
           {
             src: "/cases/watpay/kyc-kyb-flow.png",
-            alt: "KYC identity verification screens above KYB business verification screens, each a short sequence of steps",
+            alt: "WatPay verification — the personal KYC steps above the business KYB steps",
             width: 2272,
             height: 3068,
           },
@@ -658,6 +663,7 @@ export const cases: CaseStudy[] = [
       {
         title: "Crypto as another balance",
         body: "Crypto is not a separate product here. It sits behind the same verification, in the same wallet, moving through the same transaction list as fiat. Buying Bitcoin uses the pattern you already learned adding dollars, so nothing new has to be explained.",
+        screenLabels: ["Portfolio", "Coin detail", "Buy"],
         images: [
           {
             src: "/cases/watpay/crypto.png",
@@ -669,7 +675,9 @@ export const cases: CaseStudy[] = [
       },
       {
         title: "Cards, virtual and physical",
-        body: "Instant card creation, spending controls, and a clear view of where the money went.",
+        // TODO: placeholder copy — replace with the final 40–55 words.
+        body: "Cards issue instantly: a virtual card is ready the moment the account is verified, and a physical one follows by post. Spending limits, freezing and termination sit on the card itself rather than in settings, so the states a customer reaches for most are one tap from the card in front of them.",
+        screenLabels: ["Choose a card", "Card detail", "Spending limit", "Freeze or terminate"],
         images: [
           {
             src: "/cases/watpay/cards.png",
