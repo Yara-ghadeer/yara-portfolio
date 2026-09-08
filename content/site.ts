@@ -35,7 +35,7 @@ export const nav = [
 
 export const work = {
   heading: "Selected work",
-  subtext: "Four projects, from research through to shipped product",
+  subtext: "Three projects, from research through to shipped product",
 };
 
 export const hero = {
@@ -95,6 +95,7 @@ export const howIWork = {
     image: study.hero,
     fit: study.cardImageFit,
     cta: "Read case",
+    status: study.status ?? "live",
   })),
 };
 

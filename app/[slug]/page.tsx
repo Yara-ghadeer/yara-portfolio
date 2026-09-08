@@ -35,11 +35,14 @@ import Highlight from "@/components/case/Highlight";
 import { cases, caseBySlug, caseDescription } from "@/content/cases";
 import { profile } from "@/content/site";
 
-/** Only the four known slugs render; anything else 404s. */
+/** Only live cases render; anything else, including a case still in
+ *  progress, 404s. */
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return cases.map(({ slug }) => ({ slug }));
+  return cases
+    .filter((study) => study.status !== "in-progress")
+    .map(({ slug }) => ({ slug }));
 }
 
 export async function generateMetadata({
@@ -49,7 +52,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const study = caseBySlug(slug);
-  if (!study) return {};
+  if (!study || study.status === "in-progress") return {};
 
   const title = `${profile.name} — ${study.name} Case Study`;
   const description = caseDescription(study);
@@ -106,7 +109,7 @@ export default async function CaseStudyPage({
 }) {
   const { slug } = await params;
   const study = caseBySlug(slug);
-  if (!study) notFound();
+  if (!study || study.status === "in-progress") notFound();
 
   const support = Array.isArray(study.problem.support)
     ? study.problem.support

@@ -294,6 +294,10 @@ export type CaseSection =
 export type CaseStudy = {
   slug: string;
   name: string;
+  /** "in-progress" keeps the card on the homepage with a disabled pill and
+   *  takes the case out of /work, the route and any case-to-case links.
+   *  Defaults to "live". */
+  status?: "live" | "in-progress";
   /** The line under the name on the case study page itself. */
   tagline: string;
   /** Label on the homepage and /work cards. Falls back to the tagline. */
@@ -682,6 +686,7 @@ export const cases: CaseStudy[] = [
   {
     slug: "aesthetic-me",
     name: "Aesthetic Me",
+    status: "in-progress",
     tagline: "From classic to cutting-edge beauty commerce",
     meta: {
       role: "Product Designer",
@@ -1923,6 +1928,11 @@ export const listedCases: CaseStudy[] = LISTED.map((slug) => {
   if (!study) throw new Error(`Listed case "${slug}" is not in cases`);
   return study;
 });
+
+/** Listed cases that are live: the ones with a reachable page. */
+export const publishedCases: CaseStudy[] = listedCases.filter(
+  (study) => study.status !== "in-progress",
+);
 
 export function caseBySlug(slug: string) {
   return cases.find((item) => item.slug === slug);

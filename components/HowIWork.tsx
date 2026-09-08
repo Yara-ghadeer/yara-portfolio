@@ -36,7 +36,18 @@ export default function HowIWork() {
               {/* mt-auto pins the button to the bottom, so the buttons line up
                   even when the taglines wrap to different depths. */}
               <div className="mt-auto pt-8">
-                <PillButton href={item.href}>{item.cta}</PillButton>
+                {item.status === "in-progress" ? (
+                  // Same pill geometry as PillButton, but inert: light grey,
+                  // grey text, no hover, default cursor. The card is not a link.
+                  <span
+                    aria-disabled="true"
+                    className="inline-flex h-[52px] cursor-default select-none items-center justify-center rounded-full bg-[#E5E5EA] px-6 text-[17px] font-medium text-subtle sm:h-[62px] sm:px-[26px] sm:text-[20px] sm:tracking-[-0.015em]"
+                  >
+                    In progress
+                  </span>
+                ) : (
+                  <PillButton href={item.href}>{item.cta}</PillButton>
+                )}
               </div>
             </article>
           </Reveal>
