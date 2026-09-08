@@ -189,11 +189,13 @@ export default async function CaseStudyPage({
                 <ol className="flex flex-col gap-12 sm:gap-16">
                   {study.approach.map((step, i) => (
                     <li key={step.title}>
-                      <span className="text-[13px] font-normal uppercase tracking-[0.08em] text-subtle">
+                      {/* Same tokens as ApproachGrid (Msool): eyebrow number,
+                          name-size bold heading, small body. */}
+                      <span className="text-eyebrow uppercase text-subtle">
                         {String(i + 1).padStart(2, "0")}
                       </span>
-                      <h3 className="mt-3 text-subtitle">{step.title}</h3>
-                      <p className="mt-3 max-w-measure text-body">
+                      <h3 className="mt-3 text-name font-bold">{step.title}</h3>
+                      <p className="mt-3 max-w-measure text-bodysm">
                         {step.body}
                       </p>
                       {step.personas ? (
