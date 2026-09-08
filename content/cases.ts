@@ -500,14 +500,14 @@ export const cases: CaseStudy[] = [
       {
         kind: "thesis",
         heading: "The constraint",
-        statement:
-          "Verify once. Every product after that opens without asking again.",
+        statement: "Verify once. Every product after that just opens.",
         body: "Each product WatPay added arrived with its own sign-up.",
         pill: ["Do I have to send my ID again?", "Why is this a different form?"],
         bodyAfter:
           "Accounts, cards, crypto and multi-currency wallets each carry their own regulatory checks. We built one verification path that individuals and businesses both enter, then opened products against what had already been proven — so breadth cost the user nothing after the first form.",
-        background: "#3A2178",
-        accent: "#C4B5FD",
+        // WatPay's own dark, sampled from the product's footer and closing CTA.
+        background: "#1E1736",
+        accent: "#D6CCFF",
         eyebrowWhite: true,
         statementMark: "Verify once",
         markFill: "#E2FF85",
