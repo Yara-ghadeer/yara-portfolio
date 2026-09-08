@@ -151,8 +151,9 @@ export default function CaseHero({ study }: { study: CaseStudy }) {
         <h1 className="text-display">{study.name}</h1>
         <p className={`mt-4 max-w-measure ${TAGLINE}`}>{study.tagline}</p>
 
-        {/* Wraps to 2 + 1 on narrow screens, three across from sm up. */}
-        <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-line pt-8 sm:mt-12 sm:grid-cols-3">
+        {/* One per row below sm, three across from sm up — the same stacking as
+            the statement hero on /msool and /banzeeni. */}
+        <dl className="mt-10 grid grid-cols-1 gap-y-6 border-t border-line pt-8 sm:mt-12 sm:grid-cols-3 sm:gap-x-6 sm:gap-y-0">
           {meta.map((item) => (
             <div key={item.label}>
               <dt className={LABEL}>{item.label}</dt>
