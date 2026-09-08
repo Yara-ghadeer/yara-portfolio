@@ -458,7 +458,7 @@ export const cases: CaseStudy[] = [
     cardLabel: "From transfers to total control",
     meta: {
       role: "Product Designer",
-      timeline: "2021 – 2023",
+      timeline: "Oct 2021 – May 2022",
       platform: "Web & Mobile",
     },
     description:
@@ -473,7 +473,7 @@ export const cases: CaseStudy[] = [
     introSection: {
       label: "Where it started",
       body: [
-        "WatPay started as a money-transfer service. I joined as the product designer to help turn it into a full payment platform — accounts, cards, crypto, and multi-currency wallets in one place.",
+        "I joined WatPay in October 2021 as a product designer. The product was a money-transfer service, and the team was building it out into a full payment platform — accounts, cards, crypto and multi-currency wallets in one place.",
         "I worked on this as part of the product team, across research, flows, wireframes and final UI for both the mobile app and the web platform.",
       ],
     },
