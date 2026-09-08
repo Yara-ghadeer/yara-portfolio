@@ -230,24 +230,6 @@
     animation-play-state: paused;
   }
 
-  /* 48px fade at both edges, so cards dissolve rather than cut off. */
-  .marquee-fade {
-    -webkit-mask-image: linear-gradient(
-      to right,
-      transparent,
-      #000 48px,
-      #000 calc(100% - 48px),
-      transparent
-    );
-    mask-image: linear-gradient(
-      to right,
-      transparent,
-      #000 48px,
-      #000 calc(100% - 48px),
-      transparent
-    );
-  }
-
   @keyframes marquee-scroll {
     from {
       transform: translateX(0);

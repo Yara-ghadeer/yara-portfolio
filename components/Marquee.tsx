@@ -6,8 +6,7 @@ type Card = { title: string; body: string };
  * linear 40s loop (see `.marquee-track.marquee-cards` in globals.css), so the
  * second copy lands exactly where the first started. Pauses on hover and on
  * focus within. Under prefers-reduced-motion the animation is off, the
- * duplicate set is hidden, and the row is a plain horizontal scroller. The
- * container fades 48px at each edge so cards dissolve rather than cut off.
+ * duplicate set is hidden, and the row is a plain horizontal scroller.
  */
 export default function Marquee({ cards }: { cards: Card[] }) {
   // The inter-copy gap lives inside each copy as trailing padding, so the
@@ -31,7 +30,7 @@ export default function Marquee({ cards }: { cards: Card[] }) {
   );
 
   return (
-    <div className="marquee marquee-fade marquee-viewport no-scrollbar overflow-x-auto">
+    <div className="marquee marquee-viewport no-scrollbar overflow-x-auto">
       <div className="marquee-track marquee-cards flex w-max">
         {set(false)}
         {set(true)}
