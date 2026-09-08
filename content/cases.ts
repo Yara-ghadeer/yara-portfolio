@@ -614,10 +614,16 @@ export const cases: CaseStudy[] = [
         body: "One balance-first home screen, with accounts, crypto, and cards each a single tab away.",
         images: [
           {
-            src: "/cases/watpay/home-annotated.png",
-            alt: "Annotated WatPay home screens showing the tab bar, header icons, account card, transactions list and total wealth",
-            width: 2272,
-            height: 2911,
+            src: "/cases/watpay/home-1.png",
+            alt: "WatPay home screen — balance-first account card with the tab bar and header icons annotated",
+            width: 599,
+            height: 1152,
+          },
+          {
+            src: "/cases/watpay/home-2.png",
+            alt: "WatPay home screen — transactions list and total wealth annotated",
+            width: 599,
+            height: 1152,
           },
         ],
       },
