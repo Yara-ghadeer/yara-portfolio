@@ -73,6 +73,9 @@ export type SolutionBlock = {
    *  board holding several phones, pass one label per phone and they spread
    *  across the tile; with several boards, one label sits under each. */
   screenLabels?: string[];
+  /** `pair`: two phone screens side by side on one grey tile at the same
+   *  scale, bottoms aligned, each opening its own lightbox. */
+  layout?: "pair";
 };
 
 /**
@@ -630,12 +633,19 @@ export const cases: CaseStudy[] = [
         title: "Home & navigation",
         body: "The balance leads, and the three tabs above it — accounts, crypto, cards — put every product one tap from the top of the screen. Scrolling drops the header and keeps the tab bar, so recent transactions and total wealth arrive without losing your place.",
         screenLabels: ["Home", "Home, scrolled"],
+        layout: "pair",
         images: [
           {
-            src: "/cases/watpay/home.png",
-            alt: "WatPay home screen at rest and scrolled — balance-first account card, tab bar, transactions and total wealth",
-            width: 2400,
-            height: 1500,
+            src: "/cases/watpay/home-1.png",
+            alt: "WatPay home screen — balance-first account card with the accounts, crypto and cards tabs above it",
+            width: 780,
+            height: 1688,
+          },
+          {
+            src: "/cases/watpay/home-2.png",
+            alt: "WatPay home screen scrolled — header dropped, tab bar kept, recent transactions and total wealth",
+            width: 780,
+            height: 1688,
           },
         ],
       },

@@ -47,7 +47,10 @@ export function ExpandIcon() {
  * from lg up it appears only while the trigger is hovered or focused, and it
  * keeps its row either way so nothing shifts.
  */
-export function ExpandHint({ overlay = false }: { overlay?: boolean } = {}) {
+export function ExpandHint({
+  overlay = false,
+  className = "",
+}: { overlay?: boolean; className?: string } = {}) {
   // `overlay`: from lg the hint floats in the tile's bottom-right corner on a
   // white pill instead of taking a row, so a screen tile's height is just the
   // screen plus its padding. Below lg it is a row under the screen as usual.
@@ -57,7 +60,7 @@ export function ExpandHint({ overlay = false }: { overlay?: boolean } = {}) {
   return (
     <span
       aria-hidden="true"
-      className={`mt-1 flex items-center justify-end gap-1.5 text-[13px] leading-none text-subtle lg:opacity-0 lg:transition-opacity lg:duration-200 lg:group-hover:opacity-100 lg:group-focus-visible:opacity-100 ${placement}`}
+      className={`mt-1 flex items-center justify-end gap-1.5 text-[13px] leading-none text-subtle lg:opacity-0 lg:transition-opacity lg:duration-200 lg:group-hover:opacity-100 lg:group-focus-visible:opacity-100 ${placement} ${className}`}
     >
       <ExpandIcon />
       Click to expand

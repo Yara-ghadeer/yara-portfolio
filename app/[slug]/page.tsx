@@ -9,6 +9,7 @@ import RevealMode from "@/components/RevealMode";
 import SectionCard from "@/components/case/SectionCard";
 import ImageSlot from "@/components/case/ImageSlot";
 import ImageCard, { CARD_WIDE } from "@/components/case/ImageCard";
+import ScreenPairCard from "@/components/case/ScreenPairCard";
 import IntroSection from "@/components/case/IntroSection";
 import CaseSections from "@/components/case/CaseSections";
 import SolutionRows from "@/components/case/SolutionRows";
@@ -285,55 +286,77 @@ export default async function CaseStudyPage({
                       >
                         {String(i + 1).padStart(2, "0")}
                       </span>
-                      <h3 className="mt-3 text-name font-bold">{block.title}</h3>
-                      <p className="mt-3 max-w-measure text-bodysm">{block.body}</p>
-                      <div className="mt-8 flex flex-col gap-5 sm:gap-6">
-                        {block.images.map((image, j) => {
-                          // One board, several labels: they spread under the
-                          // phones on it. Several boards: one label each.
-                          const labels =
-                            block.screenLabels &&
-                            (block.images.length === 1
-                              ? block.screenLabels
-                              : block.screenLabels[j] !== undefined
-                                ? [block.screenLabels[j]]
-                                : []);
-                          return (
-                            <div key={image.alt}>
-                              {image.src && publicFileExists(image.src) ? (
-                                <ImageCard
-                                  image={{ ...image, src: image.src }}
-                                  variant="wide"
-                                  sizes="(max-width: 1051px) 100vw, 891px"
-                                />
-                              ) : (
-                                // Board not exported yet: the same grey card
-                                // at the same width, empty, so the block keeps
-                                // its shape and labels.
-                                <div
-                                  data-placeholder="true"
-                                  aria-hidden="true"
-                                  className={CARD_WIDE}
-                                >
-                                  <div className="aspect-[16/10] w-full" />
-                                </div>
-                              )}
-                              {labels?.length ? (
-                                <div
-                                  className="mt-3 grid text-center text-micro text-ink"
-                                  style={{
-                                    gridTemplateColumns: `repeat(${labels.length}, minmax(0, 1fr))`,
-                                  }}
-                                >
-                                  {labels.map((label) => (
-                                    <p key={label}>{label}</p>
-                                  ))}
-                                </div>
-                              ) : null}
-                            </div>
-                          );
-                        })}
-                      </div>
+                      <h3 className="mt-3 text-name font-bold">
+                        {block.title}
+                      </h3>
+                      <p className="mt-3 max-w-measure text-bodysm">
+                        {block.body}
+                      </p>
+                      {block.layout === "pair" &&
+                      block.images.length === 2 &&
+                      block.images.every(
+                        (image) => image.src && publicFileExists(image.src),
+                      ) ? (
+                        <div className="mt-8">
+                          <ScreenPairCard
+                            images={
+                              block.images as [
+                                (typeof block.images)[number] & { src: string },
+                                (typeof block.images)[number] & { src: string },
+                              ]
+                            }
+                            labels={block.screenLabels}
+                          />
+                        </div>
+                      ) : (
+                        <div className="mt-8 flex flex-col gap-5 sm:gap-6">
+                          {block.images.map((image, j) => {
+                            // One board, several labels: they spread under the
+                            // phones on it. Several boards: one label each.
+                            const labels =
+                              block.screenLabels &&
+                              (block.images.length === 1
+                                ? block.screenLabels
+                                : block.screenLabels[j] !== undefined
+                                  ? [block.screenLabels[j]]
+                                  : []);
+                            return (
+                              <div key={image.alt}>
+                                {image.src && publicFileExists(image.src) ? (
+                                  <ImageCard
+                                    image={{ ...image, src: image.src }}
+                                    variant="wide"
+                                    sizes="(max-width: 1051px) 100vw, 891px"
+                                  />
+                                ) : (
+                                  // Board not exported yet: the same grey card
+                                  // at the same width, empty, so the block keeps
+                                  // its shape and labels.
+                                  <div
+                                    data-placeholder="true"
+                                    aria-hidden="true"
+                                    className={CARD_WIDE}
+                                  >
+                                    <div className="aspect-[16/10] w-full" />
+                                  </div>
+                                )}
+                                {labels?.length ? (
+                                  <div
+                                    className="mt-3 grid text-center text-micro text-ink"
+                                    style={{
+                                      gridTemplateColumns: `repeat(${labels.length}, minmax(0, 1fr))`,
+                                    }}
+                                  >
+                                    {labels.map((label) => (
+                                      <p key={label}>{label}</p>
+                                    ))}
+                                  </div>
+                                ) : null}
+                              </div>
+                            );
+                          })}
+                        </div>
+                      )}
                     </div>
                   ))}
                 </div>
@@ -349,7 +372,9 @@ export default async function CaseStudyPage({
             <SectionCard
               label="The Outcome"
               tone="dark"
-              labelStyle={study.outcome.background ? "eyebrow" : study.labelStyle}
+              labelStyle={
+                study.outcome.background ? "eyebrow" : study.labelStyle
+              }
               background={study.outcome.background}
               labelTone={study.outcome.background ? "white" : "muted"}
             >
