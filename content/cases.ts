@@ -468,10 +468,15 @@ export const cases: CaseStudy[] = [
       alt: "WatPay — payments platform shown on tablet and phone",
       ...SCREEN,
     },
-    overview: [
-      "WatPay started as a money-transfer service. I joined as the product designer to help turn it into a full payment platform — accounts, cards, crypto, and multi-currency wallets in one place.",
-      "I owned the end-to-end design: research, flows, wireframes, and the final UI for both the mobile app and the web platform.",
-    ],
+    // Opens with the labelled intro block, so the label sits in the 120px
+    // eyebrow column exactly as on /msool and /banzeeni.
+    introSection: {
+      label: "Where it started",
+      body: [
+        "WatPay started as a money-transfer service. I joined as the product designer to help turn it into a full payment platform — accounts, cards, crypto, and multi-currency wallets in one place.",
+        "I owned the end-to-end design: research, flows, wireframes, and the final UI for both the mobile app and the web platform.",
+      ],
+    },
     problem: {
       statement:
         "Managing money across transfers, cards, and crypto meant juggling separate apps — and signing up for each one meant fighting through heavy KYC.",
