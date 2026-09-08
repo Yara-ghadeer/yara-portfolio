@@ -474,7 +474,7 @@ export const cases: CaseStudy[] = [
       label: "Where it started",
       body: [
         "WatPay started as a money-transfer service. I joined as the product designer to help turn it into a full payment platform — accounts, cards, crypto, and multi-currency wallets in one place.",
-        "I owned the end-to-end design: research, flows, wireframes, and the final UI for both the mobile app and the web platform.",
+        "I worked on this as part of the product team, across research, flows, wireframes and final UI for both the mobile app and the web platform.",
       ],
     },
     problem: {
