@@ -9,8 +9,7 @@ function opensNewTab(href: string, external?: boolean) {
 
 /**
  * Minimal sticky nav. Quiet by design — 400 weight, muted until hovered.
- * On mobile only Work drops away; Resume and Contact are the two that
- * matter on a phone, so they stay.
+ * All three links show at every width.
  */
 export default function Nav() {
   return (
@@ -32,8 +31,7 @@ export default function Nav() {
 
         <ul className="flex items-center gap-5 text-[15px] font-normal tracking-[-0.01em] sm:gap-7">
           {nav.map((item) => {
-            // Only Contact survives on mobile; the rest are desktop-only.
-            const mobileHidden = item.label === "Work" ? "hidden sm:block" : "";
+            const mobileHidden = item.label === "Work" ? "block" : "";
             const className =
               "rounded-sm text-ink/60 transition-colors duration-150 hover:text-ink";
             const isRoute = item.href.startsWith("/") && !item.href.endsWith(".pdf");
