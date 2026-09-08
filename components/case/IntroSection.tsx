@@ -110,18 +110,29 @@ export default function IntroSection({
             {/* items-start so each card is only as tall as its own quote —
                 a two-line quote next to a one-line one shouldn't stretch. */}
             <ul className="mt-5 grid items-start gap-4 sm:mt-6 sm:grid-cols-2 sm:gap-5">
-              {intro.quotes.items.map((quote) => (
-                <li
-                  key={quote}
-                  className="rounded-[24px] px-6 py-5 text-bodysm"
-                  style={{
-                    backgroundColor:
-                      "color-mix(in srgb, var(--bz-teal) 15%, transparent)",
-                  }}
-                >
-                  {quote}
-                </li>
-              ))}
+              {intro.quotes.items.map((item) =>
+                typeof item === "string" ? (
+                  <li
+                    key={item}
+                    className="rounded-[24px] px-6 py-5 text-bodysm"
+                    style={{
+                      backgroundColor:
+                        "color-mix(in srgb, var(--bz-teal) 15%, transparent)",
+                    }}
+                  >
+                    {item}
+                  </li>
+                ) : (
+                  // Attributed: plain text, no card. Name · role on one micro
+                  // line, the quote under it at body size.
+                  <li key={item.name} className="py-1">
+                    <p className="text-micro text-subtle">
+                      {item.name} · {item.role}
+                    </p>
+                    <p className="mt-2 text-bodysm">&ldquo;{item.quote}&rdquo;</p>
+                  </li>
+                ),
+              )}
             </ul>
             {/* The reflection closer, as on Msool: 1.3x body in the ink. */}
             {intro.quotes.note ? (

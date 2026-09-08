@@ -6,6 +6,7 @@ import CaseHero from "@/components/case/CaseHero";
 import RevealMode from "@/components/RevealMode";
 import SectionCard from "@/components/case/SectionCard";
 import ImageSlot from "@/components/case/ImageSlot";
+import ImageCard from "@/components/case/ImageCard";
 import IntroSection from "@/components/case/IntroSection";
 import CaseSections from "@/components/case/CaseSections";
 import SolutionRows from "@/components/case/SolutionRows";
@@ -192,7 +193,7 @@ export default async function CaseStudyPage({
                         {String(i + 1).padStart(2, "0")}
                       </span>
                       <h3 className="mt-3 text-subtitle">{step.title}</h3>
-                      <p className="mt-3 max-w-[560px] text-body">
+                      <p className="mt-3 max-w-measure text-body">
                         {step.body}
                       </p>
                       {step.personas ? (
@@ -227,10 +228,20 @@ export default async function CaseStudyPage({
                           ))}
                         </div>
                       ) : null}
-                      {step.image ? (
+                      {/* Boards on the shared wide card (grey, 12px, hover
+                          hint, lightbox), as on /banzeeni. Every card is the
+                          full content width, so the tiles share one width. */}
+                      {step.image?.src ? (
+                        <div className="mt-8">
+                          <ImageCard
+                            image={{ ...step.image, src: step.image.src }}
+                            variant="wide"
+                            sizes="(max-width: 1051px) 100vw, 891px"
+                          />
+                        </div>
+                      ) : step.image ? (
                         <ImageSlot
                           image={step.image}
-                          zoomable
                           className="mt-8"
                           sizes="(max-width: 1051px) 100vw, 891px"
                         />

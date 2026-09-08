@@ -85,10 +85,14 @@ export type IntroGallery = { caption?: string; body?: string; items: CaptionedIm
 /** One full-width image under the intro body, with an optional caption. */
 export type IntroWide = { caption?: string; image: CaseImage };
 
-/** Short verbatim quotes in a grid. No attribution by design. */
+/** A short verbatim quote with who said it. */
+export type AttributedQuote = { name: string; role: string; quote: string };
+
+/** Short verbatim quotes in a grid: bare strings sit on tinted cards with no
+ *  attribution; attributed quotes render as plain text, name · role above. */
 export type IntroQuotes = {
   label?: string;
-  items: string[];
+  items: (string | AttributedQuote)[];
   /** One paragraph under the grid, reading the quotes together. */
   note?: string;
 };
@@ -494,6 +498,34 @@ export const cases: CaseStudy[] = [
         "It started as a money-transfer service and grew from there. I was on the project from the start, in October 2021, as a product designer.",
         "I worked on this as part of the product team, across research, flows, wireframes and final UI for both the mobile app and the web platform.",
       ],
+      // TODO: the four quotes are placeholders — replace with the real
+      // interview quotes before this page is shared. Names and roles are
+      // from the original research.
+      quotes: {
+        label: "What people told us",
+        items: [
+          {
+            name: "Naya Thompson",
+            role: "Freelancer, paid in two currencies",
+            quote: "I gave them my passport when I opened the account. Why again for a card?",
+          },
+          {
+            name: "Liam Carter",
+            role: "Frequent remitter",
+            quote: "I have three apps for money and none of them talk to each other.",
+          },
+          {
+            name: "Michael Al-Mansoori",
+            role: "Small business owner",
+            quote: "I started the business account and gave up halfway.",
+          },
+          {
+            name: "Adam Sinclair",
+            role: "First-time crypto buyer",
+            quote: "I didn't know if it was approved or still waiting.",
+          },
+        ],
+      },
     },
     // The constraint band stands in for the problem card, so the card is left
     // empty and the page skips it.
@@ -518,22 +550,19 @@ export const cases: CaseStudy[] = [
     problem: { statement: "", support: "" },
     approach: [
       {
-        title: "Research & inspiration",
-        body: "I studied how leading fintech products handle multi-asset accounts and onboarding, and where they lose people along the way.",
-      },
-      {
         title: "Core structure",
-        body: "I mapped the platform's architecture before drawing any screens: accounts, cards, crypto, and transactions, and how each one leads into the next.",
+        body: "Before drawing screens I mapped the whole platform: sign-up, verification, then the five sections that open behind it. Putting verification in the tree rather than inside a flow made it obvious that every product depended on one gate, and that the gate had to come early.",
         image: {
           src: "/cases/watpay/sitemap.png",
           alt: "WatPay site map — accounts, crypto, transactions, cards and vaults, each branching into detail and creation screens",
-          width: 2560,
-          height: 1224,
+          // The 2026-09-08 export's own pixel size (was 2560 × 1224).
+          width: 2192,
+          height: 1176,
         },
       },
       {
         title: "Sketching first",
-        body: "Rough flows on paper, so the structure could be tested and thrown away cheaply before anything reached high fidelity.",
+        body: "Rough flows on paper first, so the structure could be argued over and thrown away cheaply. Some of what we sketched never shipped — Stocks and Spaces were explored and dropped — and finding that out on paper cost an afternoon instead of a sprint.",
         image: {
           src: "/cases/watpay/sketches.png",
           alt: "Hand-drawn wireframe sketches of the home, cards, stocks and spaces screens",
@@ -543,7 +572,7 @@ export const cases: CaseStudy[] = [
       },
       {
         title: "Design system",
-        body: "Consistent components across app and web, so the product could keep adding features without needing a redesign.",
+        body: "Components shared across the app and the web platform, so a card row or a transaction item looked the same wherever it appeared. It meant new products could be added without redrawing what already existed, which mattered because the roadmap kept adding them.",
       },
     ],
     solution: [
