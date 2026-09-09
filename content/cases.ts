@@ -617,8 +617,8 @@ export const cases: CaseStudy[] = [
         image: {
           src: "/cases/watpay/design-system.png",
           alt: "WatPay design system board — colour, type, tab bar, cards, rows and sheets shared across the app and web platform",
-          width: 2800,
-          height: 2422,
+          width: 3564,
+          height: 1970,
         },
       },
     ],
