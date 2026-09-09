@@ -407,6 +407,10 @@ export type CaseStudy = {
 /** The mockups are all exported at this size; screens will be too. */
 const SCREEN = { width: 1706, height: 1311 };
 
+/** WatPay's dark band fill, sampled from the product's footer and closing CTA.
+ *  Shared by The Constraint and The Outcome so the two bands always match. */
+const WATPAY_DARK = "#1E1736";
+
 const PLACEHOLDER_META = {
   role: "Product Designer",
   timeline: "2023",
@@ -576,8 +580,7 @@ export const cases: CaseStudy[] = [
         pill: ["Do I have to send my ID again?", "Why is this a different form?"],
         bodyAfter:
           "Accounts, cards, crypto and multi-currency wallets each carry their own regulatory checks. We built one verification path that individuals and businesses both enter, and opened each product against what had already been proven rather than asking again.",
-        // WatPay's own dark, sampled from the product's footer and closing CTA.
-        background: "#1E1736",
+        background: WATPAY_DARK,
         accent: "#D6CCFF",
         eyebrowWhite: true,
         statementMark: "Verify once.",
@@ -715,7 +718,7 @@ export const cases: CaseStudy[] = [
       body: "WatPay went live on iOS, Android and web: two account types, one verification gate, and four products behind it — accounts, cards, crypto and multi-currency wallets — all built from a single component kit. The product has since been paused, which is why there are no numbers on this page.",
       closing:
         "Four products, one identity. The hard part was never the four.",
-      background: "#3A2178",
+      background: WATPAY_DARK,
     },
   },
   {
