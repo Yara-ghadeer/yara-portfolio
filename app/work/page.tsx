@@ -43,25 +43,21 @@ export default function WorkPage() {
               >
                 <article className="grid items-center gap-10 lg:grid-cols-[2fr_3fr] lg:gap-14">
                   <div className="self-center">
-                    <h2 className="text-subtitle">
-                      {study.name}
-                      <span
-                        aria-hidden="true"
-                        className="ml-2 inline-block transition-transform duration-300 ease-out group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
-                      >
-                        →
-                      </span>
-                    </h2>
+                    <h2 className="text-cardtitle">{study.name}</h2>
                     <p className="mt-2 min-h-[2lh] text-balance text-cardtag text-muted">
                       {study.cardLabel ?? study.tagline}
                     </p>
                     <p className="mt-5 text-cardmeta text-subtle">
-                      {[
-                        study.meta.role,
-                        study.meta.timeline,
-                        study.meta.platform,
-                      ].join(" · ")}
+                      {[study.meta.role, study.meta.timeline].join(" · ")}
                     </p>
+                    {/* The arrow is the card's one affordance: its own line
+                        under the meta, sliding right as the card lifts. */}
+                    <span
+                      aria-hidden="true"
+                      className="mt-8 block w-fit text-[24px] leading-none transition-transform duration-300 ease-out group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
+                    >
+                      →
+                    </span>
                   </div>
                   <CardImage
                     image={study.hero}

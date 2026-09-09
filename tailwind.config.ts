@@ -84,6 +84,12 @@ const config: Config = {
           "clamp(1.21875rem,1.8958vw,1.70625rem)",
           { lineHeight: "1.35", letterSpacing: "-0.01em", fontWeight: "400" },
         ],
+        // /work card title: 40px at the 1440 reference, the subtitle's own
+        // leading and tracking, so it scales the way the subtitle does.
+        cardtitle: [
+          "clamp(1.75rem,2.7778vw,2.5rem)",
+          { lineHeight: "1.15", letterSpacing: "-0.03em", fontWeight: "700" },
+        ],
         // /work card tagline under the title: fixed 18px, open leading.
         cardtag: ["1.125rem", { lineHeight: "1.5", fontWeight: "400" }],
         // /work card meta line: role, timeline, platform at 13px, a touch of
