@@ -50,7 +50,7 @@ export default function CardImage({
 
   return (
     <div
-      className={`${box} flex items-center justify-center bg-canvas p-4 sm:p-5 [&_img]:h-auto [&_img]:max-h-full [&_img]:w-auto [&_img]:max-w-full [&_img]:rounded-[8px] ${className}`}
+      className={`${box} flex items-center justify-center bg-canvas p-4 sm:p-5 [&_img]:h-auto [&_img]:max-h-full [&_img]:w-auto [&_img]:max-w-full [&_img]:rounded-[8px] [&_img]:object-contain ${className}`}
     >
       <ImageSlot
         image={image}

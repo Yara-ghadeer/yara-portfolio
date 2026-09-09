@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
+import Link from "next/link";
 import CardImage from "@/components/case/CardImage";
-import PillButton from "@/components/PillButton";
 import Reveal from "@/components/Reveal";
 import { publishedCases } from "@/content/cases";
 import { profile, work } from "@/content/site";
@@ -30,33 +30,42 @@ export default function WorkPage() {
           <p className="mt-3 text-body sm:mt-4">{work.subtext}</p>
         </Reveal>
 
-        {/* One full-width card per project, stacked. */}
+        {/* One full-width card per project, stacked. The whole card is the
+            link: it lifts on hover, the arrow after the title slides right,
+            and the keyboard ring follows the card's own corners. */}
         <div className="mt-10 flex flex-col gap-5 sm:mt-14 sm:gap-6">
           {publishedCases.map((study) => (
             <Reveal key={study.slug}>
-              <article className="rounded-card bg-white px-6 py-10 sm:px-12 sm:py-14">
-                <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-14">
-                  <div>
-                    <h2 className="text-subtitle">{study.name}</h2>
+              <Link
+                href={`/${study.slug}`}
+                aria-label={`${study.name} — read the case study`}
+                className="group block rounded-card bg-white px-6 py-10 transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_12px_32px_rgba(23,23,23,0.08)] focus-visible:rounded-card motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:px-12 sm:py-14"
+              >
+                <article className="grid items-center gap-10 lg:grid-cols-[2fr_3fr] lg:gap-14">
+                  <div className="self-center">
+                    <h2 className="text-subtitle">
+                      {study.name}
+                      <span
+                        aria-hidden="true"
+                        className="ml-2 inline-block transition-transform duration-300 ease-out group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
+                      >
+                        →
+                      </span>
+                    </h2>
                     <p className="mt-2 min-h-[2lh] text-body text-muted">
                       {study.cardLabel ?? study.tagline}
                     </p>
                     <p className="mt-6 text-micro text-subtle">
-                      {study.meta.timeline} · {study.meta.platform}
+                      {study.meta.role} · {study.meta.timeline} ·{" "}
+                      {study.meta.platform}
                     </p>
                   </div>
                   <CardImage
                     image={study.hero}
-                    sizes="(max-width: 1024px) 100vw, 420px"
+                    sizes="(max-width: 1024px) 100vw, 520px"
                   />
-                </div>
-
-                {/* Below the image rather than beside the copy, so it sits in
-                    the same place here as it does on the homepage grid. */}
-                <div className="mt-8 sm:mt-10">
-                  <PillButton href={`/${study.slug}`}>Read case</PillButton>
-                </div>
-              </article>
+                </article>
+              </Link>
             </Reveal>
           ))}
         </div>
