@@ -734,7 +734,7 @@ export const cases: CaseStudy[] = [
       },
     ],
     outcome: {
-      body: "WatPay went live on iOS, Android and web: two account types, one verification gate, and four products behind it — accounts, cards, crypto and multi-currency wallets — all built from a single component kit. The product has since been paused, which is why there are no numbers on this page.",
+      body: "Two account types, one verification gate, and four products behind it — accounts, cards, crypto and multi-currency wallets — designed for iOS, Android and web from a single component kit. Every product opened against the same verified state, so nothing downstream asked a person to prove themselves twice.",
       closing:
         "Four products, one identity. The hard part was never the four.",
       background: WATPAY_DARK,
