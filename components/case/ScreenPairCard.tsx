@@ -60,6 +60,22 @@ function Labels({
   );
 }
 
+/** Where a row wraps to two columns. Three screens wrap below `sm`, where a
+ *  single row would put each under 90px; four wrap below `lg`, where a single
+ *  row would put each under 150px. Literal strings so Tailwind sees them. */
+const WRAP = {
+  3: {
+    oneRow: "hidden sm:grid",
+    wrapped: "grid sm:hidden",
+    labels: "hidden sm:block",
+  },
+  4: {
+    oneRow: "hidden lg:grid",
+    wrapped: "grid lg:hidden",
+    labels: "hidden lg:block",
+  },
+} as const;
+
 /**
  * Two to four phone screens side by side on one grey tile — the wide Solution
  * card, same fill, radius and width as the boards around it. The screens share
@@ -67,11 +83,11 @@ function Labels({
  * Each screen is its own lightbox trigger; the hint at the foot reveals on
  * hover or focus anywhere in the tile, like the single-board card.
  *
- * Four screens wrap to two rows of two between `sm` and `lg`, where a single
- * row would put each screen under 150px. In that band the labels sit under
- * their own row inside the tile, since a label row below the card could only
- * caption the bottom row. Below `sm` and from `lg` up the four sit in one row
- * with the labels beneath the card, like the pair and the trio.
+ * Three and four screens wrap to two columns below their breakpoint (2+1 and
+ * 2x2). In the wrapped layout the labels sit under their own row inside the
+ * tile, since a label row below the card could only caption the bottom row.
+ * Above the breakpoint they sit in one row with the labels beneath the card,
+ * like the pair, which never wraps.
  */
 export default function ScreenPairCard({
   images,
@@ -85,19 +101,18 @@ export default function ScreenPairCard({
   const row = ROW[count];
   const sizes =
     count === 4
-      ? "(max-width: 640px) 22vw, (max-width: 1024px) 45vw, 190px"
+      ? "(max-width: 1024px) 45vw, 190px"
       : count === 3
-        ? "(max-width: 640px) 30vw, 270px"
+        ? "(max-width: 640px) 45vw, 270px"
         : "(max-width: 640px) 45vw, 290px";
-  const wraps = count === 4;
-  // The one-row layout hides in the wrap band; the two-row layout shows only there.
-  const oneRow = wraps ? "sm:hidden lg:grid" : "";
-  const outsideLabels = wraps ? "sm:hidden lg:block" : "";
+  const wrap = count === 2 ? null : WRAP[count];
+  // Rows of two for the wrapped layout: [0,1] then [2] or [2,3].
+  const pairs = [images.slice(0, 2), images.slice(2)];
 
   return (
     <div>
       <div className={`group ${CARD_WIDE}`}>
-        <div className={`${row} items-end ${oneRow}`}>
+        <div className={`${row} items-end ${wrap?.oneRow ?? ""}`}>
           {images.map((image, i) => (
             <Screen
               key={image.src ?? `slot-${i}`}
@@ -106,14 +121,14 @@ export default function ScreenPairCard({
             />
           ))}
         </div>
-        {wraps ? (
-          <div className={`hidden ${GAP} sm:grid lg:hidden`}>
-            {[0, 2].map((start) => (
-              <div key={start}>
+        {wrap ? (
+          <div className={`${wrap.wrapped} ${GAP}`}>
+            {pairs.map((pair, r) => (
+              <div key={r}>
                 <div className={`grid grid-cols-2 items-end ${GAP}`}>
-                  {images.slice(start, start + 2).map((image, i) => (
+                  {pair.map((image, i) => (
                     <Screen
-                      key={image.src ?? `slot-${start + i}`}
+                      key={image.src ?? `slot-${r * 2 + i}`}
                       image={image}
                       sizes={sizes}
                     />
@@ -121,7 +136,7 @@ export default function ScreenPairCard({
                 </div>
                 {labels?.length ? (
                   <Labels
-                    labels={labels.slice(start, start + 2)}
+                    labels={labels.slice(r * 2, r * 2 + 2)}
                     className={`mt-3 grid grid-cols-2 ${GAP} ${LABELS}`}
                   />
                 ) : null}
@@ -134,7 +149,7 @@ export default function ScreenPairCard({
       {labels?.length ? (
         // Same padding as the card and the same column grid, so the label
         // columns match the screen columns edge for edge.
-        <div className={`mt-3 px-4 sm:px-5 ${LABELS} ${outsideLabels}`}>
+        <div className={`mt-3 px-4 sm:px-5 ${LABELS} ${wrap?.labels ?? ""}`}>
           <Labels labels={labels} className={row} />
         </div>
       ) : null}
