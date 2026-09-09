@@ -116,9 +116,10 @@ function EvidenceCard({
   );
   // Bleeds into the section's side padding by its own horizontal padding, so
   // the text inside starts on the section's text edge. Shallow vertically so
-  // the card is no taller than the copy around it.
+  // the card is no taller than the copy around it, and on the 12px screen
+  // radius so it reads as an inset panel, not a card floating in a card.
   const surface =
-    "relative mt-6 -mx-6 block rounded-[24px] bg-white/[0.08] px-6 py-3 sm:-mx-8 sm:px-8";
+    "relative mt-6 -mx-6 block rounded-screen bg-white/[0.08] px-6 py-3 sm:-mx-8 sm:px-8";
   return evidence.href ? (
     // The whole card is the link; the circle is the visible affordance, a
     // 44px tap target inset from the corner, darkening when the card is

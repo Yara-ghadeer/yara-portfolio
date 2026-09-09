@@ -1942,8 +1942,8 @@ export const cases: CaseStudy[] = [
       },
       {
         kind: "outcome",
-        heading: "Outcome",
-        body: "Both apps and the website were redesigned end to end on one design system and one flow pattern, then handed off for build. The rebuilt app went live on Google Play and the App Store in July 2026, with the launch expanding service to Duhok.",
+        heading: "The Outcome",
+        body: "Both apps and the website were redesigned end to end on one design system and one flow pattern, then handed off for build. The rebuilt app went live on Google Play and the App Store in July 2026.",
         evidence: {
           href: "https://play.google.com/store/apps/details?id=iq.click.banzeeni",
           label: "Google Play · 27 Jul 2026",
