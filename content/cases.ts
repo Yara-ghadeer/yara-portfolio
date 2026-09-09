@@ -558,9 +558,9 @@ export const cases: CaseStudy[] = [
     outroSection: {
       label: "What testing changed",
       body: [
-        "We ran usability sessions on business onboarding with a clickable prototype. It was the longest flow in the product — seven sections and roughly forty screens — so it was the one most likely to break.",
+        "We ran usability sessions on business onboarding with a clickable prototype, watching participants attempt the flow end to end. It was the longest flow in the product — seven sections and roughly forty screens — so it was the one most likely to break, and the one most worth testing first.",
         "Verification lived outside the app. Someone signing up was sent to a separate identity service to prove who they were, then sent back. In testing that hand-off was where people stopped: they had left WatPay, and they were not sure they were still signing up.",
-        "We brought verification inside. Personal and business checks both became steps in onboarding rather than a detour out of it, which is what made one gate possible at all.",
+        "I brought verification inside. Personal and business checks became steps in onboarding rather than a detour out of it: the same header, the same progress dots, the same Save & Exit. That continuity is what made a single gate possible at all.",
       ],
       closing:
         "Verify once only works if the verifying happens where the person already is.",
@@ -712,9 +712,9 @@ export const cases: CaseStudy[] = [
       },
     ],
     outcome: {
-      body: "WatPay shipped across iOS, Android and web. Two account types, one verification gate, and four products behind it — accounts, cards, crypto and multi-currency wallets — all built from a single component kit.",
+      body: "WatPay went live on iOS, Android and web: two account types, one verification gate, and four products behind it — accounts, cards, crypto and multi-currency wallets — all built from a single component kit. The product has since been paused, which is why there are no numbers on this page.",
       closing:
-        "The verification gate was the deliverable. Everything downstream only worked because it held.",
+        "Four products, one identity. The hard part was never the four.",
       background: "#3A2178",
     },
   },
