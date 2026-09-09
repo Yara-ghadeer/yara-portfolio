@@ -290,18 +290,17 @@ export default async function CaseStudyPage({
                         {block.body}
                       </p>
                       {block.layout === "pair" &&
-                      (block.images.length === 2 ||
-                        block.images.length === 3) &&
-                      block.images.every(
-                        (image) => image.src && publicFileExists(image.src),
-                      ) ? (
+                      block.images.length >= 2 &&
+                      block.images.length <= 4 ? (
                         <div className="mt-8">
+                          {/* A screen whose export is not on disk yet keeps
+                              its column as an empty outline. */}
                           <ScreenPairCard
-                            images={
-                              block.images as React.ComponentProps<
-                                typeof ScreenPairCard
-                              >["images"]
-                            }
+                            images={block.images.map((image) =>
+                              image.src && publicFileExists(image.src)
+                                ? image
+                                : { ...image, src: null },
+                            )}
                             labels={block.screenLabels}
                           />
                         </div>

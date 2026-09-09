@@ -73,7 +73,7 @@ export type SolutionBlock = {
    *  board holding several phones, pass one label per phone and they spread
    *  across the tile; with several boards, one label sits under each. */
   screenLabels?: string[];
-  /** `pair`: two or three phone screens side by side on one grey tile at the
+  /** `pair`: two to four phone screens side by side on one grey tile at the
    *  same scale, bottoms aligned, each opening its own lightbox. */
   layout?: "pair";
 };
@@ -704,12 +704,31 @@ export const cases: CaseStudy[] = [
         title: "Cards, virtual and physical",
         body: "Virtual, physical or single-use, issued from the same sheet. Spending limits, PIN, freeze and terminate all sit in one settings screen rather than scattered through menus, so a card can be stopped in two taps from the card itself.",
         screenLabels: ["Choose a card", "Card detail", "Spending limit", "Freeze or terminate"],
+        layout: "pair",
         images: [
           {
-            src: "/cases/watpay/cards.png",
-            alt: "WatPay card screens — choosing a card, card detail, spending limit, and freeze or terminate",
-            width: 2400,
-            height: 1500,
+            src: "/cases/watpay/cards-choose.png",
+            alt: "WatPay card sheet — choosing a virtual, physical or single-use card",
+            width: 780,
+            height: 1688,
+          },
+          {
+            src: "/cases/watpay/cards-detail.png",
+            alt: "WatPay card detail — the card with its settings in one place",
+            width: 780,
+            height: 1688,
+          },
+          {
+            src: "/cases/watpay/cards-limit.png",
+            alt: "WatPay spending limit — setting a limit on the card itself",
+            width: 780,
+            height: 1688,
+          },
+          {
+            src: "/cases/watpay/cards-terminate.png",
+            alt: "WatPay freeze or terminate — stopping a card in two taps",
+            width: 780,
+            height: 1712,
           },
         ],
       },
