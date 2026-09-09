@@ -84,6 +84,14 @@ const config: Config = {
           "clamp(1.21875rem,1.8958vw,1.70625rem)",
           { lineHeight: "1.35", letterSpacing: "-0.01em", fontWeight: "400" },
         ],
+        // /work card tagline under the title: fixed 18px, open leading.
+        cardtag: ["1.125rem", { lineHeight: "1.5", fontWeight: "400" }],
+        // /work card meta line: role, timeline, platform at 13px, a touch of
+        // tracking so the middots and dashes breathe.
+        cardmeta: [
+          "0.8125rem",
+          { lineHeight: "1.5", letterSpacing: "0.01em", fontWeight: "400" },
+        ],
         // Footer line under the name. Stays inside 14-15px at every width.
         tagline: [
           "clamp(0.875rem,1.0417vw,0.9375rem)",

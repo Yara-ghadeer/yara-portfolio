@@ -52,12 +52,15 @@ export default function WorkPage() {
                         →
                       </span>
                     </h2>
-                    <p className="mt-2 min-h-[2lh] text-body text-muted">
+                    <p className="mt-2 min-h-[2lh] text-balance text-cardtag text-muted">
                       {study.cardLabel ?? study.tagline}
                     </p>
-                    <p className="mt-6 text-micro text-subtle">
-                      {study.meta.role} · {study.meta.timeline} ·{" "}
-                      {study.meta.platform}
+                    <p className="mt-5 text-cardmeta text-subtle">
+                      {[
+                        study.meta.role,
+                        study.meta.timeline,
+                        study.meta.platform,
+                      ].join(" · ")}
                     </p>
                   </div>
                   <CardImage
