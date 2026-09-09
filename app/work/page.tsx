@@ -44,24 +44,33 @@ export default function WorkPage() {
                 <article className="grid items-center gap-10 lg:grid-cols-[2fr_3fr] lg:gap-14">
                   <div className="self-center">
                     <h2 className="text-cardtitle">{study.name}</h2>
-                    <p className="mt-2 min-h-[2lh] text-balance text-cardtag text-muted">
+                    <p className="mt-3 min-h-[2lh] text-balance text-cardtag text-muted">
                       {study.cardLabel ?? study.tagline}
                     </p>
-                    <p className="mt-5 text-cardmeta text-subtle">
+                    <p className="mt-7 text-cardmeta text-subtle">
                       {[study.meta.role, study.meta.timeline].join(" · ")}
                     </p>
-                    {/* The arrow is the card's one affordance: its own line
-                        under the meta, sliding right as the card lifts. */}
-                    <span
-                      aria-hidden="true"
-                      className="mt-8 block w-fit text-[24px] leading-none transition-transform duration-300 ease-out group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
-                    >
-                      →
+                    {/* The card's one affordance, a plain text link: the label
+                        underlines and the arrow slides right as the card lifts.
+                        Presentational only — the whole card is already the link. */}
+                    <span className="mt-5 inline-flex items-center gap-2 text-[16px] font-medium leading-none text-ink">
+                      <span className="underline-offset-4 group-hover:underline group-focus-visible:underline">
+                        Read case
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        className="text-[18px] transition-transform duration-300 ease-out group-hover:translate-x-1 group-focus-visible:translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
+                      >
+                        →
+                      </span>
                     </span>
                   </div>
+                  {/* Capped at 460px tall on desktop (4:3 of 613px) and centred
+                      in its column, so a wide shell does not grow the card. */}
                   <CardImage
                     image={study.hero}
-                    sizes="(max-width: 1024px) 100vw, 520px"
+                    sizes="(max-width: 1024px) 100vw, 613px"
+                    className="lg:max-w-[613px] lg:justify-self-center"
                   />
                 </article>
               </Link>
