@@ -801,6 +801,7 @@ export const cases: CaseStudy[] = [
     heroLayout: "statement",
     heroSurface: "card",
     labelStyle: "eyebrow",
+    statScale: "large",
     // The sections after this one are still empty, so each one's own gate
     // skips it. The written sections that used to sit here are in git, f64a845.
     // The Msool "The bet" card exactly: dark surface, statement, chip, support
@@ -939,7 +940,17 @@ export const cases: CaseStudy[] = [
       ],
       closing: "A result is only useful if it tells you what to do next.",
     },
-    outcome: { body: "" },
+    outcome: {
+      stats: [
+        { value: "3", label: "surfaces designed" },
+        { value: "4", label: "role dashboards" },
+        { value: "1", label: "design system" },
+      ],
+      body: [
+        "A beauty marketplace, a skin test and clinic bookings, designed as one journey across a web store, a mobile app and four role dashboards, all from a single design system. A shopper could find out what suits their skin, buy it, and book the doctor who applies it, without ever leaving the platform.",
+        "Every screen answered the same question first: will this suit me?",
+      ],
+    },
   },
   {
     slug: "payflex",
