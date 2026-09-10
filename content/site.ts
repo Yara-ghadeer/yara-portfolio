@@ -35,7 +35,7 @@ export const nav = [
 
 export const work = {
   heading: "Selected work",
-  subtext: "Three projects, from research through to shipped product",
+  subtext: "Four projects, from research through to shipped product",
 };
 
 export const hero = {

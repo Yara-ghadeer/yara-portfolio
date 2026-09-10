@@ -756,9 +756,7 @@ export const cases: CaseStudy[] = [
   {
     slug: "aesthetic-me",
     name: "Aesthetic Me",
-    // Renders at its own URL for review, but stays out of search and off the
-    // homepage card, which shows an inert "In progress" pill instead of a link.
-    status: "in-progress",
+    status: "live",
     descriptor: "Beauty marketplace & clinics · UAE",
     tagline:
       "Shopping, skin analysis and doctor bookings, designed as one journey.",
@@ -799,9 +797,9 @@ export const cases: CaseStudy[] = [
     heroLayout: "statement",
     heroSurface: "card",
     labelStyle: "eyebrow",
-    // Hero and the intro only. Every section below is empty, so each one's own
-    // gate skips it. The written sections that used to sit here are in git —
-    // see f64a845.
+    // Hero and the intro only for now. Every section below is empty, so each
+    // one's own gate skips it. The written sections that used to sit here are
+    // in git — see f64a845.
     problem: { statement: "", support: "" },
     approach: [],
     solution: [],
