@@ -10,7 +10,12 @@ import { footer, profile } from "@/content/site";
  */
 export default function Footer() {
   return (
-    <footer className="mt-16 sm:mt-24">
+    <footer
+      // The nav's Contact link scrolls here. scroll-mt keeps the block clear of
+      // the sticky header once it lands.
+      id="contact"
+      className="mt-16 scroll-mt-24 sm:mt-24"
+    >
       <div className="mx-auto max-w-shell px-5 pb-14 sm:px-8 sm:pb-20">
         <div className="flex flex-col items-start justify-between gap-8 sm:flex-row sm:items-center">
           <div className="flex items-center gap-3.5">
@@ -28,7 +33,9 @@ export default function Footer() {
               <PillButton
                 key={action.label}
                 href={action.href}
-                external={"external" in action ? Boolean(action.external) : false}
+                external={
+                  "external" in action ? Boolean(action.external) : false
+                }
               >
                 {action.label}
               </PillButton>
@@ -36,7 +43,9 @@ export default function Footer() {
           </div>
         </div>
 
-        <p className="mt-10 text-[14px] text-muted sm:mt-12">{footer.copyright}</p>
+        <p className="mt-10 text-[14px] text-muted sm:mt-12">
+          {footer.copyright}
+        </p>
       </div>
     </footer>
   );

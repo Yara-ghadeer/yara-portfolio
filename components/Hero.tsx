@@ -33,8 +33,22 @@ export default function Hero() {
             {hero.subtext}
           </p>
 
-          <div className="mt-8 sm:mt-12">
-            <PillButton href={hero.cta.href}>{hero.cta.label}</PillButton>
+          {/* Button first, then the quieter mailto beside it. Below sm the
+              button takes the full width and the text link centres under it. */}
+          <div className="mt-8 flex flex-col items-center gap-4 sm:mt-12 sm:flex-row sm:justify-center sm:gap-5">
+            <PillButton
+              href={hero.cta.href}
+              external={hero.cta.external}
+              className="w-full sm:w-auto"
+            >
+              {hero.cta.label}
+            </PillButton>
+            <a
+              href={hero.altCta.href}
+              className="text-[17px] text-muted underline-offset-4 hover:underline sm:text-[20px]"
+            >
+              {hero.altCta.label}
+            </a>
           </div>
         </div>
       </Reveal>

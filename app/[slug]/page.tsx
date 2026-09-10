@@ -13,6 +13,7 @@ import ScreenPairCard from "@/components/case/ScreenPairCard";
 import IntroSection from "@/components/case/IntroSection";
 import CaseSections from "@/components/case/CaseSections";
 import SolutionRows from "@/components/case/SolutionRows";
+import NextCase from "@/components/case/NextCase";
 import ApproachGrid from "@/components/case/ApproachGrid";
 import StaggerReveal from "@/components/case/StaggerReveal";
 
@@ -428,6 +429,10 @@ export default async function CaseStudyPage({
             </SectionCard>
           ) : null}
         </RevealMode>
+
+        {/* Outside RevealMode: the next-case card is navigation, not part of
+            the story, so it is visible without scrolling into it. */}
+        <NextCase slug={slug} />
       </main>
       <Footer />
     </>

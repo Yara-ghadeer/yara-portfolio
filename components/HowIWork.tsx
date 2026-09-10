@@ -5,7 +5,10 @@ import { howIWork } from "@/content/site";
 
 export default function HowIWork() {
   return (
-    <section id="work" className="mx-auto max-w-shell px-5 pb-24 sm:px-8 sm:pb-32">
+    <section
+      id="work"
+      className="mx-auto max-w-shell px-5 pb-24 sm:px-8 sm:pb-32"
+    >
       <Reveal>
         <h2 className="text-display">{howIWork.heading}</h2>
         <p className="mt-3 text-body sm:mt-4">{howIWork.subtext}</p>
@@ -22,6 +25,10 @@ export default function HowIWork() {
               <p className="mt-3 min-h-[2lh] text-balance text-xl leading-snug text-[#9A9A9A] md:text-[22px]">
                 {item.label}
               </p>
+
+              {/* The same role and timeline line /work carries, on the shared
+                  card tokens so the two pages read identically. */}
+              <p className="mt-4 text-cardmeta text-subtle">{item.meta}</p>
 
               {/* Optimised, but at full quality: these are mockups with legible
                   UI text, and the default 75 blurs it. */}

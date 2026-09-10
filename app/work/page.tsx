@@ -13,6 +13,8 @@ export const metadata: Metadata = {
   description:
     "Case studies in property SaaS, on-demand logistics, fintech, and commerce — from research and structure through to shipped product.",
   alternates: { canonical: "/work" },
+  // The og image comes from app/work/opengraph-image.png, the same artwork the
+  // home page uses — a nested route does not inherit the root one.
   openGraph: {
     url: "/work",
     title: `${profile.name} — Work`,

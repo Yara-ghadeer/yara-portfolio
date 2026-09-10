@@ -2031,7 +2031,7 @@ const rawCases: CaseStudy[] = [
  * case — page, card, metadata — gets it without having to remember.
  */
 const NBSP = "\u00A0";
-function tieDashes<T>(value: T): T {
+export function tieDashes<T>(value: T): T {
   if (typeof value === "string") return value.replace(/ +—/g, NBSP + "—") as T;
   if (Array.isArray(value)) return value.map(tieDashes) as unknown as T;
   if (value && typeof value === "object") {

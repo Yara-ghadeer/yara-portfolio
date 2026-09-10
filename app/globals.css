@@ -189,8 +189,8 @@
 @layer base {
   :root {
     /* Banzeeni brand colours. */
-    --bz-teal: #1CB09C;
-    --bz-purple: #500A5C;
+    --bz-teal: #1cb09c;
+    --bz-purple: #500a5c;
   }
 }
 
@@ -271,19 +271,19 @@
 }
 
 /*
- * Case study text wrapping. `pretty` keeps a paragraph from ending on a single
- * short word; `balance` evens the lines of a heading so a title never leaves
- * one word stranded. Scoped to the case pages so nothing else shifts, and set
- * here rather than on each component so every section inherits it.
+ * Text wrapping, site wide. `pretty` stops a paragraph ending on a lone short
+ * word; `balance` evens a heading's lines so a title never strands one word.
+ * The eyebrow and the dark-card headline carry their size tokens as classes,
+ * so one selector each reaches them wherever they are used.
  */
-.case-page p {
+p {
   text-wrap: pretty;
 }
 
-.case-page h1,
-.case-page h3,
-/* The dark-card headline: an h2 on the thesis band, a p.text-title on the
-   problem card. Both carry the token, so one selector covers them. */
-.case-page .text-title {
+h1,
+h2,
+h3,
+.text-eyebrow,
+.text-title {
   text-wrap: balance;
 }

@@ -3,7 +3,7 @@
  * Edit text here — layout lives in /components.
  */
 
-import { listedCases } from "./cases";
+import { listedCases, tieDashes } from "./cases";
 
 export const profile = {
   name: "Yara Ghadeer",
@@ -30,27 +30,33 @@ export const nav = [
     external: true,
     ariaLabel: "Yara Ghadeer resume, opens in a new tab",
   },
-  { label: "Contact", href: `mailto:${profile.email}` },
+  { label: "Contact", href: "#contact" },
 ];
 
-export const work = {
-  heading: "Selected work",
+export const work = tieDashes({
+  heading: "Selected Work",
   subtext: "Four projects, from research through to shipped product",
-};
+});
 
-export const hero = {
+export const hero = tieDashes({
   headline: ["Designing products", "Owning outcomes"],
   subtext:
-    "6+ years in the game — designing products, then owning them. Still obsessed with turning messy problems into simple flows.",
-  cta: { label: "Contact me", href: `mailto:${profile.email}` },
-};
+    "7+ years in the game — designing products, then owning them. Still obsessed with turning messy problems into simple flows.",
+  cta: {
+    label: "Connect on LinkedIn",
+    href: profile.linkedin,
+    external: true,
+  },
+  /** The quieter second option beside the button. */
+  altCta: { label: "or email me", href: `mailto:${profile.email}` },
+});
 
 /**
  * Section 2 — the sticky statement.
  * `emphasis: true` renders black, `false` renders grey. That contrast is what
  * gives the sentence its rhythm.
  */
-export const whatILove = {
+export const whatILove = tieDashes({
   heading: "How I Work",
   statement: [
     { text: "I love building products end to end", emphasis: true },
@@ -75,15 +81,15 @@ export const whatILove = {
       body: "I run UAT against the requirements I wrote, so what reaches users matches what we promised.",
     },
   ],
-};
+});
 
 /**
  * Section 3 — case studies.
  * Case study pages get added one by one later; `href` stays "#" until then.
  */
-export const howIWork = {
+export const howIWork = tieDashes({
   heading: "Selected Work",
-  subtext: "Selected work — design and product ownership in practice",
+  subtext: "Design and product ownership, in practice",
   /**
    * Derived from content/cases.ts, so a project's name, one-liner and image are
    * defined once and cannot drift between the homepage and its case study.
@@ -97,10 +103,12 @@ export const howIWork = {
     fit: study.cardImageFit,
     cta: "Read case",
     status: study.status ?? "live",
+    // The same line /work shows under the tagline.
+    meta: `${study.meta.role} · ${study.meta.timeline}`,
   })),
-};
+});
 
-export const beyondDesign = {
+export const beyondDesign = tieDashes({
   heading: "Beyond Design",
   subtext: "Where product ownership meets design",
   cards: [
@@ -121,12 +129,12 @@ export const beyondDesign = {
       body: "I sit between business vision and engineering reality — and translate both directions.",
     },
   ],
-};
+});
 
-export const footer = {
+export const footer = tieDashes({
   copyright: "© 2026 — Yara Ghadeer",
   actions: [
     { label: "Email me", href: `mailto:${profile.email}` },
     { label: "LinkedIn", href: profile.linkedin, external: true },
   ],
-};
+});
