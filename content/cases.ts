@@ -878,11 +878,22 @@ export const cases: CaseStudy[] = [
         highlightFill: "#6967E8",
         images: [
           {
-            // TODO: solution-02.png is not in /public yet, so this renders the
-            // shared "to be added" slot at the block's own size. Set the src to
-            // "/cases/aesthetic-me/solution-02.png" once the export lands.
-            src: null,
+            src: "/cases/aesthetic-me/solution-02.png",
             alt: "Aesthetic Me web search results for \u201Cpalette with light colours\u201D: eye shadow palettes filtered by type, price in AED and brand, with the AI Assistant suggesting palettes in lighter shades.",
+            width: 2880,
+            height: 2048,
+          },
+        ],
+      },
+      {
+        title: "A product page that settles doubt",
+        body: "Doubt shows up on the product page, so the answers sit there too: recent reviews right under the description, and one tap away, a rating breakdown that shows more than an average and reviews other shoppers have marked as helpful.",
+        highlight: "Read what buyers said first.",
+        highlightFill: "#6967E8",
+        images: [
+          {
+            src: "/cases/aesthetic-me/solution-03.png",
+            alt: "Aesthetic Me product page for U Beauty The SUPER Intensive Face Oil, priced in AED with recent reviews under the description, next to the full reviews panel with a rating breakdown and a helpful vote.",
             width: 2880,
             height: 2048,
           },
