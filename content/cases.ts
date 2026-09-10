@@ -899,6 +899,20 @@ export const cases: CaseStudy[] = [
           },
         ],
       },
+      {
+        title: "Treatments that come with a doctor",
+        body: "Fillers can't be sold like lipstick. On a treatment product, the shopper chooses between buying it and booking an appointment, then picks a verified doctor or clinic on a map — and the product ships straight to them, not to the shopper's door.",
+        highlight: "The filler ships to the doctor.",
+        highlightFill: "#6967E8",
+        images: [
+          {
+            src: "/cases/aesthetic-me/solution-04.png",
+            alt: "Aesthetic Me filler product page for Profhilo H+L with the Make an appointment option selected, next to the Select a doctor screen with a map, a list of verified doctors and Dr. Robert Fox selected.",
+            width: 2880,
+            height: 2048,
+          },
+        ],
+      },
     ],
     outcome: { body: "" },
   },
