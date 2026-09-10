@@ -928,6 +928,17 @@ export const cases: CaseStudy[] = [
         ],
       },
     ],
+    // The Msool closer: same labelled block as the intro, with a reflection
+    // line at 1.3x body under the paragraphs.
+    outroSection: {
+      label: "What testing changed",
+      body: [
+        "We tested the online skin test with real users before it was built. It had to be right first, because everything after it — the routine, the products, the booking — started from its result.",
+        "Three things went wrong. Selfies came back dark or tilted, so the analysis couldn't be trusted. Some people didn't want to use the camera at all. And people who got a result stopped there, with no idea what to do next.",
+        "The selfie screen now checks lighting, angle and face position live, before the photo is taken. A seven-question quiz became the way in for anyone who'd rather skip the camera. Every result now ends with a next step: a routine, matching products or a consultation with a doctor.",
+      ],
+      closing: "A result is only useful if it tells you what to do next.",
+    },
     outcome: { body: "" },
   },
   {
