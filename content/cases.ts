@@ -376,6 +376,8 @@ export type CaseStudy = {
     support: string | string[];
     /** One marker-pen line, between the statement and its support. */
     highlight?: string;
+    /** Chip fill for `highlight`. Without one the chip keeps Msool's purple. */
+    highlightFill?: string;
     /** Small cards at the foot of the section. */
     segments?: SegmentGroup;
   };
@@ -797,10 +799,31 @@ export const cases: CaseStudy[] = [
     heroLayout: "statement",
     heroSurface: "card",
     labelStyle: "eyebrow",
-    // Hero and the intro only for now. Every section below is empty, so each
-    // one's own gate skips it. The written sections that used to sit here are
-    // in git — see f64a845.
-    problem: { statement: "", support: "" },
+    // The sections after this one are still empty, so each one's own gate
+    // skips it. The written sections that used to sit here are in git, f64a845.
+    // The Msool "The bet" card exactly: dark surface, statement, chip, support
+    // paragraphs, then the segments row under its own eyebrow.
+    problem: {
+      label: "The rule",
+      statement:
+        "First answer \u201Cwill this suit me?\u201D Then let people buy.",
+      highlight: "Advice first. Basket second.",
+      // Aesthetic Me's own violet, not a token.
+      highlightFill: "#7C58E8",
+      support: [
+        "Shoppers weren't short of products. They were short of answers — and the people who could give them, doctors and clinics, usually sat outside the store.",
+        "So we designed every part of the platform to answer before it sells — skin analysis, search in plain words, photo reviews, and doctors you can book next to the product.",
+      ],
+      segments: {
+        heading: "Who it's for",
+        items: [
+          { label: "Shopper", line: "Unsure what suits their skin." },
+          { label: "Seller", line: "Brands listing their products." },
+          { label: "Clinic & doctor", line: "Treatments and bookings." },
+        ],
+        note: "One platform for all three. What changes is what each one sees.",
+      },
+    },
     approach: [],
     solution: [],
     outcome: { body: "" },

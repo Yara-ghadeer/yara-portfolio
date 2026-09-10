@@ -23,11 +23,23 @@ export function HighlightChip({
 }
 
 /** The Msool solution-row form: a paragraph holding one chip, kept on one line
- *  from md up. */
-export default function Highlight({ text }: { text: string }) {
+ *  from md up. `fill` is a case's own brand colour; without one the chip keeps
+ *  Msool's purple. */
+export default function Highlight({
+  text,
+  fill,
+}: {
+  text: string;
+  fill?: string;
+}) {
   return (
     <p className="mt-8 sm:mt-10">
-      <span className={`${CHIP} ${MSOOL_FILL} md:whitespace-nowrap`}>{text}</span>
+      <span
+        className={`${CHIP} ${fill ? "" : MSOOL_FILL} md:whitespace-nowrap`}
+        style={fill ? { backgroundColor: fill } : undefined}
+      >
+        {text}
+      </span>
     </p>
   );
 }

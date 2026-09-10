@@ -169,7 +169,10 @@ export default async function CaseStudyPage({
                 {study.problem.statement}
               </p>
               {study.problem.highlight ? (
-                <Highlight text={study.problem.highlight} />
+                <Highlight
+                  text={study.problem.highlight}
+                  fill={study.problem.highlightFill}
+                />
               ) : null}
               <div className="mt-8 flex max-w-measure flex-col gap-5 text-body sm:mt-10">
                 {support.map((paragraph) => (
