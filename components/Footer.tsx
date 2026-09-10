@@ -24,7 +24,7 @@ export default function Footer() {
                 is just the leading rather than the avatar's extra height. */}
             <div>
               <p className="text-name">{profile.name}</p>
-              <p className="text-tagline text-subtle">{profile.title}</p>
+              <p className="text-tagline text-subtle">{footer.subtitle}</p>
             </div>
           </div>
 

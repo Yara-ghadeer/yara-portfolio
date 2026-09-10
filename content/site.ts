@@ -128,6 +128,9 @@ export const beyondDesign = tieDashes({
 });
 
 export const footer = tieDashes({
+  /** The line under the name in the footer. Shorter than `profile.title`,
+   *  which still carries both roles for the page title and the share cards. */
+  subtitle: "Senior Product Designer",
   copyright: "© 2026 — Yara Ghadeer",
   actions: [
     { label: "Email me", href: `mailto:${profile.email}` },
