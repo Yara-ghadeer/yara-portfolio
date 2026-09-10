@@ -759,20 +759,20 @@ export const cases: CaseStudy[] = [
     // Renders at its own URL for review, but stays out of search and off the
     // homepage card, which shows an inert "In progress" pill instead of a link.
     status: "in-progress",
-    descriptor: "Beauty commerce · UAE",
-    tagline: "A beauty store that stops making you guess what suits your skin.",
+    descriptor: "Beauty marketplace & clinics · UAE",
+    tagline:
+      "Shopping, skin analysis and doctor bookings, designed as one journey.",
     cardLabel: "From online shop to beauty advisor",
     meta: {
       role: "Product Designer",
-      // TODO: real dates before this case is linked or indexed.
-      timeline: "[Mon YYYY – Mon YYYY]",
+      timeline: "Oct 2021 – Jun 2022",
       platform: "Web, Mobile & Dashboards",
     },
     description:
-      "Aesthetic Me case study — redesigning a beauty e-commerce site into an AI-powered wellness platform with AR try-on and role-based dashboards.",
+      "Aesthetic Me case study — designing a UAE beauty marketplace where shoppers analyse their skin, buy products and book clinic treatments, across web, mobile and four role dashboards.",
     hero: {
       src: "/cases/aesthetic-me.png",
-      alt: "Aesthetic Me storefront and app home, shown on tablet and phone.",
+      alt: "Aesthetic Me web storefront with AI search, and the app home, shown on tablet and phone.",
       width: 1707,
       height: 1311,
     },
