@@ -87,7 +87,11 @@ export type SolutionBlock = {
  * item may carry its own line underneath.
  */
 /** `caption` renders as an eyebrow; `body` is one line under it, above the row. */
-export type IntroGallery = { caption?: string; body?: string; items: CaptionedImage[] };
+export type IntroGallery = {
+  caption?: string;
+  body?: string;
+  items: CaptionedImage[];
+};
 
 /** One full-width image under the intro body, with an optional caption. */
 export type IntroWide = { caption?: string; image: CaseImage };
@@ -529,12 +533,14 @@ export const cases: CaseStudy[] = [
           {
             name: "Naya Thompson",
             role: "Freelancer, paid in two currencies",
-            quote: "I gave them my passport when I opened the account. Why again for a card?",
+            quote:
+              "I gave them my passport when I opened the account. Why again for a card?",
           },
           {
             name: "Liam Carter",
             role: "Frequent remitter",
-            quote: "I have three apps for money and none of them talk to each other.",
+            quote:
+              "I have three apps for money and none of them talk to each other.",
           },
           {
             name: "Michael Al-Mansoori",
@@ -577,7 +583,10 @@ export const cases: CaseStudy[] = [
         heading: "The constraint",
         statement: "Verify once. Every product after that just opens.",
         body: "Each product WatPay added arrived with its own sign-up.",
-        pill: ["Do I have to send my ID again?", "Why is this a different form?"],
+        pill: [
+          "Do I have to send my ID again?",
+          "Why is this a different form?",
+        ],
         bodyAfter:
           "Accounts, cards, crypto and multi-currency wallets each carry their own regulatory checks. We built one verification path that individuals and businesses both enter, and opened each product against what had already been proven rather than asking again.",
         background: WATPAY_DARK,
@@ -703,7 +712,12 @@ export const cases: CaseStudy[] = [
       {
         title: "Cards, virtual and physical",
         body: "Virtual, physical or single-use, issued from the same sheet. Spending limits, PIN, freeze and terminate all sit in one settings screen rather than scattered through menus, so a card can be stopped in two taps from the card itself.",
-        screenLabels: ["Choose a card", "Card detail", "Spending limit", "Freeze or terminate"],
+        screenLabels: [
+          "Choose a card",
+          "Card detail",
+          "Spending limit",
+          "Freeze or terminate",
+        ],
         layout: "pair",
         images: [
           {
@@ -735,171 +749,44 @@ export const cases: CaseStudy[] = [
     ],
     outcome: {
       body: "Two account types, one verification gate, and four products behind it — accounts, cards, crypto and multi-currency wallets — designed for iOS, Android and web from a single component kit. Every product opened against the same verified state, so nothing downstream asked a person to prove themselves twice.",
-      closing:
-        "Four products, one identity. The hard part was never the four.",
+      closing: "Four products, one identity. The hard part was never the four.",
       background: WATPAY_DARK,
     },
   },
   {
     slug: "aesthetic-me",
     name: "Aesthetic Me",
-    status: "live",
-    tagline: "From classic to cutting-edge beauty commerce",
+    // Renders at its own URL for review, but stays out of search and off the
+    // homepage card, which shows an inert "In progress" pill instead of a link.
+    status: "in-progress",
+    descriptor: "Beauty commerce · UAE",
+    tagline: "A beauty store that stops making you guess what suits your skin.",
+    cardLabel: "From online shop to beauty advisor",
     meta: {
       role: "Product Designer",
-      timeline: "2023",
+      // TODO: real dates before this case is linked or indexed.
+      timeline: "[Mon YYYY – Mon YYYY]",
       platform: "Web, Mobile & Dashboards",
     },
     description:
       "Aesthetic Me case study — redesigning a beauty e-commerce site into an AI-powered wellness platform with AR try-on and role-based dashboards.",
     hero: {
       src: "/cases/aesthetic-me.png",
-      alt: "Aesthetic Me — storefront on tablet and phone",
-      ...SCREEN,
+      alt: "Aesthetic Me storefront and app home, shown on tablet and phone.",
+      width: 1707,
+      height: 1311,
     },
-    overview: [
-      "Aesthetic Me began as a straightforward beauty e-commerce site. I led its redesign into a full beauty and wellness platform — AI skin analysis, AR try-on, expert guidance, and role-based dashboards — working with a product manager and two engineers over roughly nine months.",
-    ],
-    problem: {
-      statement:
-        "Endless product choices, no trusted guidance, and a clunky checkout — users browsed but didn't commit.",
-      support:
-        "The original platform lacked personalization, expert support, and modern discovery tools, leaving users unsure they were buying the right product for their skin.",
-    },
-    approach: [
-      {
-        title: "Research first",
-        body: "Qualitative and quantitative insights surfaced three core issues: decision fatigue from too many choices, low trust in product information, and no access to reliable expert advice.",
-      },
-      {
-        title: "Two very different users",
-        body: "I mapped the platform around two people with almost nothing in common: the beauty enthusiast exploring products, and the clinic owner running a business on the platform.",
-        personas: [
-          {
-            name: "The beauty enthusiast",
-            type: "Shopper",
-            summary:
-              "Browses often, buys rarely — enjoys discovering products but rarely feels certain enough to commit.",
-            wants: "products that suit her skin, chosen without guesswork.",
-            struggles:
-              "too many near-identical options and no way to tell which one is right for her.",
-          },
-          {
-            name: "The clinic owner",
-            type: "Business owner",
-            summary:
-              "Runs a beauty or skincare practice and uses the platform to reach clients and sell treatments.",
-            wants:
-              "to manage her services, listings, and clients in one place.",
-            struggles:
-              "an interface built for shoppers, with nothing for running a business.",
-          },
-        ],
-      },
-      {
-        title: "Fix the journey, not the pages",
-        body: "Each identified problem got a targeted product answer rather than a cosmetic redesign.",
-      },
-    ],
-    solution: [
-      {
-        title: "Smarter discovery",
-        body: "AI-powered search and smart filters, to cut decision fatigue and personalize what each person sees.",
-        images: [
-          {
-            src: "/cases/aesthetic-me/discovery.png",
-            alt: "Product listing narrowing to filtered results, with an AI assistant suggesting alternatives",
-            width: 2272,
-            height: 832,
-          },
-        ],
-      },
-      {
-        title: "Information users can trust",
-        body: "Reviews and expert insight added directly to the product page, so a decision can be made without leaving it.",
-        images: [
-          {
-            src: "/cases/aesthetic-me/reviews.png",
-            alt: "Product detail page expanding to show full description and customer reviews",
-            width: 2272,
-            height: 694,
-          },
-        ],
-      },
-      {
-        title: "Try before you buy",
-        body: "AR try-on, so users see a product on their own skin in real time — less uncertainty, fewer returns.",
-        images: [
-          {
-            src: "/cases/aesthetic-me/ar-try-on.png",
-            alt: "Virtual beauty tools — makeup and hair colour tried on live through the phone camera",
-            width: 2272,
-            height: 1003,
-          },
-        ],
-      },
-      {
-        title: "Personal by analysis",
-        body: "AI skin analysis that scans for the user's concerns and recommends a routine tailored to them.",
-        images: [
-          {
-            src: "/cases/aesthetic-me/skin-analysis.png",
-            alt: "Virtual skincare analytics — selfie capture, facial scan, and a breakdown of skin concerns with recommendations",
-            width: 2251,
-            height: 757,
-          },
-        ],
-      },
-      {
-        title: "Checkout without friction",
-        body: "Multi-address shipping and gift options, for faster and more flexible purchases.",
-        images: [
-          {
-            src: "/cases/aesthetic-me/checkout.png",
-            alt: "Checkout with per-item recipients, multiple delivery addresses, and payment summary",
-            width: 2272,
-            height: 802,
-          },
-        ],
-      },
-      {
-        title: "Beauty at your fingertips",
-        body: "The full platform rethought as an on-the-go app experience rather than a shrunken website.",
-        images: [
-          {
-            src: "/cases/aesthetic-me/mobile-app.png",
-            alt: "Annotated mobile app screens — curated home feed, AI-powered search, order tracking and returns",
-            width: 2560,
-            height: 3320,
-            // Portrait, but a 2560px-wide board of many screens — needs full width.
-            display: "wide",
-          },
-        ],
-      },
-      {
-        title: "One platform, every role",
-        body: "Dedicated dashboards for admins, clinics, doctors, and sellers, each built around its own workflow.",
-        images: [
-          {
-            src: "/cases/aesthetic-me/dashboards.png",
-            alt: "Role-based dashboard screens for admins, clinics, doctors and sellers",
-            width: 2560,
-            height: 800,
-          },
-        ],
-      },
-    ],
-    outcome: {
-      stats: [
-        { value: "+25%", label: "increase in account creations" },
-        { value: "+15%", label: "increase in quality lead capture" },
-        {
-          value: "MQL tracking",
-          label: "marketing finally able to measure qualified leads",
-        },
-      ],
-      body: "The upgrade turned Aesthetic Me from an online shop into a go-to destination for personalized beauty and wellness.",
-    },
+    // The Msool hero exactly: white card, statement layout, eyebrow labels.
+    heroLayout: "statement",
+    heroSurface: "card",
+    labelStyle: "eyebrow",
+    // Hero only. Every section below is empty, so each one's own gate skips it
+    // and the shared footer follows the hero directly. The written sections
+    // that used to sit here are in git — see the commit that added this note.
+    problem: { statement: "", support: "" },
+    approach: [],
+    solution: [],
+    outcome: { body: "" },
   },
   {
     slug: "payflex",

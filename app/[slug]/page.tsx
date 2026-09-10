@@ -45,14 +45,13 @@ function publicFileExists(src: string) {
   return existsSync(path.join(process.cwd(), "public", src));
 }
 
-/** Only live cases render; anything else, including a case still in
- *  progress, 404s. */
+/** Every case in the content file gets a route; nothing else resolves. A case
+ *  still in progress renders so it can be reviewed at its own URL, but it is
+ *  marked noindex below and the homepage card does not link to it. */
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return cases
-    .filter((study) => study.status !== "in-progress")
-    .map(({ slug }) => ({ slug }));
+  return cases.map(({ slug }) => ({ slug }));
 }
 
 export async function generateMetadata({
@@ -62,7 +61,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const study = caseBySlug(slug);
-  if (!study || study.status === "in-progress") return {};
+  if (!study) return {};
 
   const title = `${profile.name} — ${study.name} Case Study`;
   const description = caseDescription(study);
@@ -70,6 +69,11 @@ export async function generateMetadata({
   return {
     title,
     description,
+    // A case still in progress is shareable by URL but kept out of search and
+    // out of the crawl, since nothing on the site links to it yet.
+    ...(study.status === "in-progress"
+      ? { robots: { index: false, follow: false } }
+      : {}),
     // Each case study is canonical to its own URL, not the homepage it would
     // otherwise inherit from the root layout.
     alternates: { canonical: `/${slug}` },
@@ -119,7 +123,7 @@ export default async function CaseStudyPage({
 }) {
   const { slug } = await params;
   const study = caseBySlug(slug);
-  if (!study || study.status === "in-progress") notFound();
+  if (!study) notFound();
 
   const support = Array.isArray(study.problem.support)
     ? study.problem.support
