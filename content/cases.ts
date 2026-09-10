@@ -824,7 +824,30 @@ export const cases: CaseStudy[] = [
         note: "One platform for all three. What changes is what each one sees.",
       },
     },
-    approach: [],
+    approach: [
+      {
+        title: "Mapping every side",
+        body: "The shopper side and four dashboards had to share one structure. Mapping every section showed where they meet — a shopper's booking lands with the clinic and the doctor — and that hand-off set the order of both medical dashboards.",
+        image: {
+          src: "/cases/aesthetic-me/structure.png",
+          alt: "Aesthetic Me structure map: the shopper side, clinic, doctor, seller and admin dashboards, with one consultation booking highlighted across shopper, clinic and doctor.",
+          width: 2112,
+          height: 1428,
+        },
+      },
+      {
+        title: "One kit, three surfaces",
+        body: "One kit ran the web store, the app and the dashboards — the same palette, black primary button, inputs and status pills — so a clinic dashboard feels like part of the store a shopper uses, not a separate tool.",
+        image: {
+          src: "/cases/aesthetic-me/design-system.png",
+          // TODO: the brief's alt text was cut off mid-sentence. This stands in
+          // until the real line lands.
+          alt: "Aesthetic Me design system board — palette, type, black primary button, inputs and status pills, shared across the web store, the app and the dashboards.",
+          width: 3564,
+          height: 1900,
+        },
+      },
+    ],
     solution: [],
     outcome: { body: "" },
   },
