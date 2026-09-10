@@ -164,27 +164,27 @@ export default function ZoomableImage({
       {open
         ? createPortal(
             <div
-          ref={dialogRef}
-          role="dialog"
-          aria-modal="true"
-          aria-label={image.alt}
-          onClick={close}
-          className={`fixed inset-0 z-[100] flex cursor-zoom-out justify-center p-4 pt-[calc(4.75rem+env(safe-area-inset-top))] sm:p-10 ${
-            overlayFit === "scroll"
-              ? "items-start overflow-y-auto overscroll-contain"
-              : "items-center"
-          } ${overlayClassName}`}
-        >
-          <button
-            ref={closeRef}
-            type="button"
-            onClick={close}
-            aria-label="Close"
-            // Fixed to the viewport corner at 24px, the same at every size, so
-            // the aspect ratio of the image below never moves it.
-            className="fixed right-[max(1.5rem,env(safe-area-inset-right))] top-[max(1.5rem,env(safe-area-inset-top))] z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white text-ink shadow-[0_2px_10px_rgba(0,0,0,0.25)] transition-colors hover:bg-[#E9E4EA] focus-visible:rounded-full focus-visible:outline-white"
-          >
-            {/*
+              ref={dialogRef}
+              role="dialog"
+              aria-modal="true"
+              aria-label={image.alt}
+              onClick={close}
+              className={`fixed inset-0 z-[100] flex cursor-zoom-out justify-center p-4 pt-[calc(4.75rem+env(safe-area-inset-top))] sm:p-10 ${
+                overlayFit === "scroll"
+                  ? "items-start overflow-y-auto overscroll-contain"
+                  : "items-center"
+              } ${overlayClassName}`}
+            >
+              <button
+                ref={closeRef}
+                type="button"
+                onClick={close}
+                aria-label="Close"
+                // Fixed to the viewport corner at 24px, the same at every size, so
+                // the aspect ratio of the image below never moves it.
+                className="fixed right-[max(1.5rem,env(safe-area-inset-right))] top-[max(1.5rem,env(safe-area-inset-top))] z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white text-ink shadow-[0_2px_10px_rgba(0,0,0,0.25)] transition-colors hover:bg-[#E9E4EA] focus-visible:rounded-full focus-visible:outline-white"
+              >
+                {/*
               Drawn rather than typed. A "×" character is centred by its font's
               metrics, not by its ink: in Kumbh Sans it lands 2.65px below the
               middle of a 44px button, which no amount of flex centring fixes
@@ -192,33 +192,49 @@ export default function ZoomableImage({
               strokes are symmetric about the viewBox centre, so the icon is
               centred by construction.
             */}
-            <svg
-              width="15"
-              height="15"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              aria-hidden="true"
-            >
-              <path d="M6 6l12 12" />
-              <path d="M18 6L6 18" />
-            </svg>
-          </button>
-          {/* The original file, not an optimised copy — the point is the detail. */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={image.src}
-            alt={image.alt}
-            onClick={(event) => event.stopPropagation()}
-            className={`cursor-default ${
-              overlayFit === "scroll"
-                ? "h-auto w-full max-w-[1440px]"
-                : "max-h-[90vh] max-w-[90vw] object-contain"
-            } ${image.framed ? "" : "rounded-[12px]"}`}
-          />
-        </div>,
+                <svg
+                  width="15"
+                  height="15"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  aria-hidden="true"
+                >
+                  <path d="M6 6l12 12" />
+                  <path d="M18 6L6 18" />
+                </svg>
+              </button>
+              {/*
+            The image sits on its own padded board rather than straight on the
+            overlay. Most case exports are transparent PNGs, so without a fill
+            the dark wash showed through the artwork. The board carries the
+            size limit, so it is the padded box that fits the viewport, not the
+            bare image — hence the calc: 90vh/90vw less the 24px inset either
+            side. Clicks on the board are inert; the overlay around it closes.
+          */}
+              <div
+                onClick={(event) => event.stopPropagation()}
+                className={`cursor-default rounded-[12px] bg-[#F4F4F6] p-6 ${
+                  overlayFit === "scroll"
+                    ? "w-full max-w-[1440px]"
+                    : "flex max-h-[90vh] max-w-[90vw] items-center justify-center"
+                }`}
+              >
+                {/* The original file, not an optimised copy — the point is the detail. */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={image.src}
+                  alt={image.alt}
+                  className={`${
+                    overlayFit === "scroll"
+                      ? "h-auto w-full"
+                      : "max-h-[calc(90vh-3rem)] max-w-[calc(90vw-3rem)] object-contain"
+                  } ${image.framed ? "" : "rounded-[12px]"}`}
+                />
+              </div>
+            </div>,
             document.body,
           )
         : null}
