@@ -42,13 +42,7 @@ export const hero = tieDashes({
   headline: ["Designing products", "Owning outcomes"],
   subtext:
     "7+ years in the game — designing products, then owning them. Still obsessed with turning messy problems into simple flows.",
-  cta: {
-    label: "Connect on LinkedIn",
-    href: profile.linkedin,
-    external: true,
-  },
-  /** The quieter second option beside the button. */
-  altCta: { label: "or email me", href: `mailto:${profile.email}` },
+  cta: { label: "Contact me", href: profile.linkedin, external: true },
 });
 
 /**
