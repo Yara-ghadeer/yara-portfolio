@@ -2,9 +2,12 @@ import Link from "next/link";
 import Avatar from "./Avatar";
 import { nav, profile } from "@/content/site";
 
-/** Opens in a new tab for real URLs and for the resume PDF, not for routes. */
+/** Opens in a new tab for real URLs and for the resume PDF, not for routes.
+ *  The path is matched before any query string, so a cache-busting ?v= on the
+ *  PDF does not quietly turn the new tab off. */
 function opensNewTab(href: string, external?: boolean) {
-  return Boolean(external) && (/^https?:/.test(href) || href.endsWith(".pdf"));
+  const path = href.split(/[?#]/)[0];
+  return Boolean(external) && (/^https?:/.test(path) || path.endsWith(".pdf"));
 }
 
 /**
