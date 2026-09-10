@@ -921,8 +921,8 @@ const rawCases: CaseStudy[] = [
         highlightFill: "#6967E8",
         images: [
           {
-            src: "/cases/aesthetic-me/solution-05-v2.png",
-            alt: "Aesthetic Me clinic dashboard for March 2022: doctors, upcoming appointments, patients and revenue, a patients chart, and today's appointment list starting with Mariam K. and Dr. Robert Fox for dermal fillers.",
+            src: "/cases/aesthetic-me/solution-05-v3.png",
+            alt: "Aesthetic Me clinic and doctor dashboards for March 2022: the clinic sees every doctor's appointments, and Dr. Robert Fox sees his own day, both starting with Mariam K. at 10:00 for dermal fillers.",
             width: 2880,
             height: 2048,
           },

@@ -7,10 +7,12 @@ import { listedCases, tieDashes } from "./cases";
 
 export const profile = {
   name: "Yara Ghadeer",
-  title: "Product Owner & Senior Product Designer",
+  title: "Senior Product Designer & Product Owner",
   email: "yaraghadeer846@gmail.com",
   linkedin: "https://www.linkedin.com/in/yara-ghadeer/",
-  resume: "/Yara-Ghadeer.pdf",
+  // ?v bumps when the file is replaced, so a browser holding the old copy
+  // fetches the new one instead of serving it from cache.
+  resume: "/Yara-Ghadeer.pdf?v=2",
 
   /**
    * Avatar, shown in the header and footer.
