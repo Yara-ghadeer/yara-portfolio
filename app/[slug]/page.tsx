@@ -135,7 +135,7 @@ export default async function CaseStudyPage({
   return (
     <>
       <Nav />
-      <main className="mx-auto flex max-w-shell flex-col gap-5 px-5 pt-8 sm:gap-6 sm:px-8 sm:pt-12">
+      <main className="case-page mx-auto flex max-w-shell flex-col gap-5 px-5 pt-8 sm:gap-6 sm:px-8 sm:pt-12">
         <RevealMode
           mode={study.revealStyle === "sections" ? "section" : "scroll"}
         >

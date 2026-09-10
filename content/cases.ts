@@ -494,7 +494,7 @@ function placeholderBody(
 }
 
 /** Display order, and the order "Next case" loops through. */
-export const cases: CaseStudy[] = [
+const rawCases: CaseStudy[] = [
   {
     slug: "watpay",
     name: "WatPay",
@@ -1415,55 +1415,55 @@ export const cases: CaseStudy[] = [
     heroScreens: [
       {
         src: "/cases/banzeeni/hero/customer-home-v2.png",
-        alt: "Customer home",
+        alt: "Banzeeni customer home screen",
         width: 780,
         height: 1688,
       },
       {
         src: "/cases/banzeeni/hero/pilot-home.png",
-        alt: "Pilot home",
+        alt: "Banzeeni pilot home screen",
         width: 780,
         height: 1688,
       },
       {
         src: "/cases/banzeeni/hero/fuel-amount.png",
-        alt: "Fuel type and amount",
+        alt: "Banzeeni fuel type and amount screen",
         width: 780,
         height: 1688,
       },
       {
         src: "/cases/banzeeni/hero/pilot-track.png",
-        alt: "Pilot on the way",
+        alt: "Banzeeni pilot on the way screen",
         width: 780,
         height: 1688,
       },
       {
         src: "/cases/banzeeni/hero/customer-track.png",
-        alt: "Customer tracking the pilot",
+        alt: "Banzeeni customer tracking the pilot screen",
         width: 780,
         height: 1688,
       },
       {
         src: "/cases/banzeeni/hero/transport.png",
-        alt: "Choose your ride",
+        alt: "Banzeeni choose your ride screen",
         width: 780,
         height: 1688,
       },
       {
         src: "/cases/banzeeni/hero/qr-code.png",
-        alt: "Customer QR code",
+        alt: "Banzeeni customer QR code screen",
         width: 780,
         height: 1688,
       },
       {
         src: "/cases/banzeeni/hero/mechanic-home.png",
-        alt: "Mechanic home",
+        alt: "Banzeeni mechanic home screen",
         width: 780,
         height: 1688,
       },
       {
         src: "/cases/banzeeni/hero/wallet.png",
-        alt: "Pay wallet",
+        alt: "Banzeeni wallet payment screen",
         width: 780,
         height: 1688,
       },
@@ -2023,6 +2023,27 @@ export const cases: CaseStudy[] = [
     outcome: { body: "" },
   },
 ];
+
+/**
+ * A line should never open with a dash. Every regular space before an em dash
+ * becomes a non-breaking one, so the dash always wraps with the word in front
+ * of it. Done once here rather than in each component, so every consumer of a
+ * case — page, card, metadata — gets it without having to remember.
+ */
+const NBSP = "\u00A0";
+function tieDashes<T>(value: T): T {
+  if (typeof value === "string") return value.replace(/ +—/g, NBSP + "—") as T;
+  if (Array.isArray(value)) return value.map(tieDashes) as unknown as T;
+  if (value && typeof value === "object") {
+    return Object.fromEntries(
+      Object.entries(value).map(([k, v]) => [k, tieDashes(v)]),
+    ) as T;
+  }
+  return value;
+}
+
+export const cases: CaseStudy[] = rawCases.map(tieDashes);
+
 /**
  * Order and membership of the work listings, on /work and the homepage grid.
  *

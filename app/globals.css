@@ -269,3 +269,21 @@
     }
   }
 }
+
+/*
+ * Case study text wrapping. `pretty` keeps a paragraph from ending on a single
+ * short word; `balance` evens the lines of a heading so a title never leaves
+ * one word stranded. Scoped to the case pages so nothing else shifts, and set
+ * here rather than on each component so every section inherits it.
+ */
+.case-page p {
+  text-wrap: pretty;
+}
+
+.case-page h1,
+.case-page h3,
+/* The dark-card headline: an h2 on the thesis band, a p.text-title on the
+   problem card. Both carry the token, so one selector covers them. */
+.case-page .text-title {
+  text-wrap: balance;
+}
