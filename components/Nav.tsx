@@ -37,7 +37,10 @@ export default function Nav() {
             const mobileHidden = item.label === "Work" ? "block" : "";
             const className =
               "rounded-sm text-ink/60 transition-colors duration-150 hover:text-ink";
-            const isRoute = item.href.startsWith("/") && !item.href.endsWith(".pdf");
+            // The path decides, not the whole href: a static file keeps its
+            // plain anchor even when a cache-busting ?v= is appended.
+            const path = item.href.split(/[?#]/)[0];
+            const isRoute = path.startsWith("/") && !path.endsWith(".pdf");
 
             return (
               <li key={item.label} className={mobileHidden}>
