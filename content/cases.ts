@@ -743,7 +743,7 @@ export const cases: CaseStudy[] = [
   {
     slug: "aesthetic-me",
     name: "Aesthetic Me",
-    status: "in-progress",
+    status: "live",
     tagline: "From classic to cutting-edge beauty commerce",
     meta: {
       role: "Product Designer",
