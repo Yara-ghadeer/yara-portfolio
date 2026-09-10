@@ -871,6 +871,23 @@ export const cases: CaseStudy[] = [
           },
         ],
       },
+      {
+        title: "Search in your own words",
+        body: "The search bar takes the way people actually talk: \u201CI have greasy hair\u201D, \u201Cpalette with light colours\u201D. On the results page, an assistant answers follow-up questions, such as showing alternatives to a product, so a shopper can narrow down without starting a new search.",
+        highlight: "Ask it the way you'd ask a friend.",
+        highlightFill: "#6967E8",
+        images: [
+          {
+            // TODO: solution-02.png is not in /public yet, so this renders the
+            // shared "to be added" slot at the block's own size. Set the src to
+            // "/cases/aesthetic-me/solution-02.png" once the export lands.
+            src: null,
+            alt: "Aesthetic Me web search results for \u201Cpalette with light colours\u201D: eye shadow palettes filtered by type, price in AED and brand, with the AI Assistant suggesting palettes in lighter shades.",
+            width: 2880,
+            height: 2048,
+          },
+        ],
+      },
     ],
     outcome: { body: "" },
   },
