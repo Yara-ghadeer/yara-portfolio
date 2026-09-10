@@ -51,8 +51,7 @@ const BLOCK = "mt-10 sm:mt-12";
 /** A foundations board: a white card with a hairline, the artwork inside,
  *  and one micro line under the card. Fills its grid cell so paired boards
  *  share a height, with the artwork centred in whatever is left. */
-const BOARD_CARD =
-  "rounded-[20px] border border-line bg-white p-4 sm:p-6";
+const BOARD_CARD = "rounded-[20px] border border-line bg-white p-4 sm:p-6";
 
 /** A board that opens full size: the whole card is the trigger, with the
  *  same hover-revealed hint as the other image cards. Sized by its content. */
@@ -73,7 +72,9 @@ function ZoomBoard({ item, sizes }: { item: CaptionedImage; sizes: string }) {
         after={<ExpandHint />}
       />
       {item.caption ? (
-        <figcaption className={`mt-auto pt-4 ${META}`}>{item.caption}</figcaption>
+        <figcaption className={`mt-auto pt-4 ${META}`}>
+          {item.caption}
+        </figcaption>
       ) : null}
     </figure>
   );
@@ -336,7 +337,9 @@ export default function CaseSections({
                       width, then the screens in the shared card below. */}
                   <p className={EYEBROW}>{section.heading}</p>
                   {body.length ? (
-                    <div className={`mt-4 flex max-w-measure flex-col gap-4 ${BODY}`}>
+                    <div
+                      className={`mt-4 flex max-w-measure flex-col gap-4 ${BODY}`}
+                    >
                       {body.map((paragraph) => (
                         <p key={paragraph.slice(0, 40)}>{paragraph}</p>
                       ))}
@@ -345,12 +348,17 @@ export default function CaseSections({
                   {/* Both screens on the shared screen tile at the same width,
                       so they render at the same scale; the pair is capped and
                       centred rather than stretched across the card. */}
-                  <ul className={`mx-auto grid max-w-[600px] grid-cols-2 gap-5 sm:gap-6 ${BLOCK}`}>
+                  {/* Side by side from sm, where each screen still reads at
+                      roughly 260px. Below that two columns put them at ~117px,
+                      too small to make out, so they stack full width instead. */}
+                  <ul
+                    className={`mx-auto grid max-w-[320px] grid-cols-1 gap-8 sm:max-w-[600px] sm:grid-cols-2 sm:gap-6 ${BLOCK}`}
+                  >
                     {section.items.map((item) => (
                       <li key={item.image.alt}>
                         <ScreenTile
                           image={item.image}
-                          sizes="(max-width: 640px) 50vw, 290px"
+                          sizes="(max-width: 640px) 90vw, 290px"
                         />
                         {item.caption ? (
                           <p className="mt-3 text-center text-micro text-ink">
@@ -403,7 +411,9 @@ export default function CaseSections({
                     </p>
                   ) : null}
                   {section.fanHeading ? (
-                    <p className={`${EYEBROW} ${BLOCK}`}>{section.fanHeading}</p>
+                    <p className={`${EYEBROW} ${BLOCK}`}>
+                      {section.fanHeading}
+                    </p>
                   ) : null}
                   {section.fanBody ? (
                     <p className={`mt-4 max-w-measure ${BODY}`}>
@@ -414,7 +424,9 @@ export default function CaseSections({
                       Stacks full width below lg. */}
                   <ul
                     className={`grid grid-cols-1 gap-8 lg:grid-cols-3 lg:gap-6 ${
-                      section.fanHeading || section.fanBody ? "mt-6 sm:mt-8" : BLOCK
+                      section.fanHeading || section.fanBody
+                        ? "mt-6 sm:mt-8"
+                        : BLOCK
                     }`}
                   >
                     {section.rows.map((row) => (
@@ -445,7 +457,6 @@ export default function CaseSections({
                       />
                     </div>
                   ) : null}
-
                 </section>
               </Reveal>
             );
@@ -456,12 +467,17 @@ export default function CaseSections({
                 <section className={CARD}>
                   <Head heading={section.heading} body={section.body} />
                   {section.lead ? (
-                    <p className={`mt-4 max-w-measure ${BODY}`}>{section.lead}</p>
+                    <p className={`mt-4 max-w-measure ${BODY}`}>
+                      {section.lead}
+                    </p>
                   ) : null}
                   <div className={BLOCK}>
                     {section.wide.image.src ? (
                       <ImageCard
-                        image={{ ...section.wide.image, src: section.wide.image.src }}
+                        image={{
+                          ...section.wide.image,
+                          src: section.wide.image.src,
+                        }}
                         sizes="(max-width: 1051px) 90vw, 800px"
                         variant="wide"
                       />
@@ -470,7 +486,9 @@ export default function CaseSections({
                     )}
                   </div>
                   {section.columnsLabel ? (
-                    <p className={`${EYEBROW} ${BLOCK}`}>{section.columnsLabel}</p>
+                    <p className={`${EYEBROW} ${BLOCK}`}>
+                      {section.columnsLabel}
+                    </p>
                   ) : null}
                   <div
                     // From sm each column is a subgrid spanning two rows, so
@@ -501,7 +519,9 @@ export default function CaseSections({
                   <Head heading={section.heading} body={section.body} />
 
                   {section.workedHeading ? (
-                    <p className={`${EYEBROW} ${BLOCK}`}>{section.workedHeading}</p>
+                    <p className={`${EYEBROW} ${BLOCK}`}>
+                      {section.workedHeading}
+                    </p>
                   ) : null}
                   <ul className="mt-6 grid gap-4 sm:mt-8 sm:grid-cols-3 sm:gap-5">
                     {section.worked.map((item) => (
@@ -554,14 +574,19 @@ export default function CaseSections({
                 <section className={CARD}>
                   <p className={EYEBROW}>{section.heading}</p>
                   {section.body ? (
-                    <p className={`mt-4 max-w-measure ${BODY}`}>{section.body}</p>
+                    <p className={`mt-4 max-w-measure ${BODY}`}>
+                      {section.body}
+                    </p>
                   ) : null}
                   {/* Each board is its own white card on the section, with one
                       line under it. The wide board first, then the pair side
                       by side from lg, stretched to one height. */}
                   <div className={`flex flex-col gap-8 ${BLOCK}`}>
                     {section.wide?.image.src ? (
-                      <Board item={section.wide} sizes="(max-width: 1051px) 100vw, 891px" />
+                      <Board
+                        item={section.wide}
+                        sizes="(max-width: 1051px) 100vw, 891px"
+                      />
                     ) : null}
                     <div className="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-6">
                       {section.pair
@@ -614,7 +639,9 @@ export default function CaseSections({
                 <section className={CARD}>
                   <p className={EYEBROW}>{section.heading}</p>
                   {section.body ? (
-                    <p className={`mt-4 max-w-measure ${BODY}`}>{section.body}</p>
+                    <p className={`mt-4 max-w-measure ${BODY}`}>
+                      {section.body}
+                    </p>
                   ) : null}
                   {/* A full-page capture, far taller than the card. The frame
                       caps the visible height so the top of the page shows and
@@ -623,7 +650,10 @@ export default function CaseSections({
                   <figure className={BLOCK}>
                     {section.wide.image.src ? (
                       <ZoomableImage
-                        image={{ ...section.wide.image, src: section.wide.image.src }}
+                        image={{
+                          ...section.wide.image,
+                          src: section.wide.image.src,
+                        }}
                         sizes="(max-width: 1051px) 100vw, 891px"
                         unoptimized={section.wide.image.src.endsWith(".svg")}
                         overlayClassName="bg-ink/80"
@@ -658,7 +688,9 @@ export default function CaseSections({
                   className={`relative ${DARK}`}
                   style={{ backgroundColor: PURPLE }}
                 >
-                  <p className="text-eyebrow uppercase text-muted">{section.heading}</p>
+                  <p className="text-eyebrow uppercase text-muted">
+                    {section.heading}
+                  </p>
                   {section.body ? (
                     <p className={`mt-6 max-w-measure ${BODY} sm:mt-8`}>
                       <MarkedText text={section.body} phrase={section.mark} />
@@ -672,7 +704,9 @@ export default function CaseSections({
                       // Reversed so the figure reads first while the markup
                       // keeps term-then-definition order.
                       <div key={stat.label} className="flex flex-col-reverse">
-                        <dt className="mt-3 text-micro text-white/70">{stat.label}</dt>
+                        <dt className="mt-3 text-micro text-white/70">
+                          {stat.label}
+                        </dt>
                         <dd className="text-stat text-white">
                           <StatValue value={stat.value} />
                         </dd>
@@ -680,7 +714,9 @@ export default function CaseSections({
                     ))}
                   </StaggerReveal>
                   {section.statsNote ? (
-                    <p className="mt-4 text-micro text-white/70">{section.statsNote}</p>
+                    <p className="mt-4 text-micro text-white/70">
+                      {section.statsNote}
+                    </p>
                   ) : null}
 
                   {section.evidence ? (
