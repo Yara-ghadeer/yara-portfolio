@@ -762,7 +762,7 @@ export const cases: CaseStudy[] = [
     descriptor: "Beauty marketplace & clinics · UAE",
     tagline:
       "Shopping, skin analysis and doctor bookings, designed as one journey.",
-    cardLabel: "From online shop to beauty advisor",
+    cardLabel: "From guesswork to the right fit",
     meta: {
       role: "Product Designer",
       timeline: "Oct 2021 – Jun 2022",
@@ -776,13 +776,32 @@ export const cases: CaseStudy[] = [
       width: 1707,
       height: 1311,
     },
+    // The WatPay opener: white card, 120px eyebrow column, one Scope row under
+    // a divider. No quote block on this case.
+    introSection: {
+      label: "Where it started",
+      body: [
+        "Aesthetic Me is a UAE beauty marketplace — skincare and makeup from brands and independent sellers, plus clinics and doctors offering treatments like fillers.",
+        "It was built from scratch. Early research into how people buy beauty online pointed to three problems: too many choices, little trust in product information, and no easy way to reach expert advice.",
+        "Inside the product team, I worked across research, flows, final UI and usability testing — for the web platform, the mobile app and four role dashboards.",
+      ],
+      scopeLabel: "Scope",
+      scope: [
+        "Research",
+        "Web platform",
+        "Mobile app",
+        "Role dashboards",
+        "AI & booking flows",
+        "Design system",
+      ],
+    },
     // The Msool hero exactly: white card, statement layout, eyebrow labels.
     heroLayout: "statement",
     heroSurface: "card",
     labelStyle: "eyebrow",
-    // Hero only. Every section below is empty, so each one's own gate skips it
-    // and the shared footer follows the hero directly. The written sections
-    // that used to sit here are in git — see the commit that added this note.
+    // Hero and the intro only. Every section below is empty, so each one's own
+    // gate skips it. The written sections that used to sit here are in git —
+    // see f64a845.
     problem: { statement: "", support: "" },
     approach: [],
     solution: [],
