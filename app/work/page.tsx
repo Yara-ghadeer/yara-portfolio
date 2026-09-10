@@ -58,7 +58,17 @@ export default function WorkPage() {
                           fill
                           sizes="(max-width: 1024px) 100vw, 600px"
                           quality={100}
-                          className="object-contain"
+                          // Banzeeni's cover carries empty pixels down its
+                          // right side, so its phones stop short of where the
+                          // other three end. Nudging the artwork right lines
+                          // that edge up; only the transparent margin leaves
+                          // the box, and only from lg, where the image sits
+                          // beside the text. Centred as before on mobile.
+                          className={`object-contain ${
+                            study.slug === "banzeeni"
+                              ? "lg:translate-x-[17.5%]"
+                              : ""
+                          }`}
                         />
                       ) : (
                         <ImageSlot
