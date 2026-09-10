@@ -913,6 +913,20 @@ export const cases: CaseStudy[] = [
           },
         ],
       },
+      {
+        title: "One booking, every side",
+        body: "The same appointment shows up wherever it matters. The clinic sees patient, doctor and time together; the doctor sees their own day on a calendar. Every role gets the same frame with only its own content inside, so nobody works in a dashboard built for someone else.",
+        highlight: "One frame, each role's own view.",
+        highlightFill: "#6967E8",
+        images: [
+          {
+            src: "/cases/aesthetic-me/solution-05.png",
+            alt: "Aesthetic Me clinic dashboard for March 2022: doctors, upcoming appointments, patients and revenue, a patients chart, and today's appointment list starting with Mariam K. and Dr. Robert Fox for dermal fillers.",
+            width: 2880,
+            height: 2048,
+          },
+        ],
+      },
     ],
     outcome: { body: "" },
   },
