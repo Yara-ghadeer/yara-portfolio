@@ -36,7 +36,9 @@ export default function SolutionRows({ blocks }: { blocks: SolutionBlock[] }) {
               </span>
               <h3 className="mt-3 text-subtitle">{block.title}</h3>
               <p className="mt-4 text-bodysm">{block.body}</p>
-              {block.highlight ? <Highlight text={block.highlight} /> : null}
+              {block.highlight ? (
+                <Highlight text={block.highlight} fill={block.highlightFill} />
+              ) : null}
             </div>
 
             <div className={imageFirst ? "lg:order-1" : undefined}>

@@ -67,6 +67,8 @@ export type SolutionBlock = {
   body: string;
   /** One marker-pen line under the body, in the `rows` layout. */
   highlight?: string;
+  /** Chip fill for `highlight`. Without one the chip keeps Msool's purple. */
+  highlightFill?: string;
   /** One or more screens. Several render stacked, sharing the block's heading. */
   images: CaseImage[];
   /** Micro labels centred under each phone, 12px below the tile. With one
@@ -808,8 +810,8 @@ export const cases: CaseStudy[] = [
       statement:
         "First answer \u201Cwill this suit me?\u201D Then let people buy.",
       highlight: "Advice first. Basket second.",
-      // Aesthetic Me's own violet, not a token.
-      highlightFill: "#7C58E8",
+      // Aesthetic Me's own violet, shared with the solution chips.
+      highlightFill: "#6967E8",
       support: [
         "Shoppers weren't short of products. They were short of answers — and the people who could give them, doctors and clinics, usually sat outside the store.",
         "So we designed every part of the platform to answer before it sells — skin analysis, search in plain words, photo reviews, and doctors you can book next to the product.",
@@ -848,7 +850,28 @@ export const cases: CaseStudy[] = [
         },
       },
     ],
-    solution: [],
+    // Msool's rows layout: numbered text beside a 4:3 screen card, sides
+    // alternating from lg. Blocks 02-05 drop in as further entries — the
+    // numbering, the alternating side and the spacing all follow the array.
+    solutionLayout: "rows",
+    solution: [
+      {
+        title: "Know your skin first",
+        body: "Before a single product, a shopper can find out what their skin needs. A seven-question quiz or a guided selfie — lighting, angle and face position checked live — returns the concerns that matter, each rated on a scale from good to severe.",
+        highlight: "No guessing what your skin needs.",
+        highlightFill: "#6967E8",
+        images: [
+          {
+            src: "/cases/aesthetic-me/solution-01.png",
+            alt: "Aesthetic Me skin analysis: a seven-question skin quiz on web, a guided selfie with lighting, angle and position checks, and the results screen rating each skin concern from good to severe.",
+            // Transparent 4:3 export, sized like Msool's solution images so the
+            // grey panel reads as the space around the screens.
+            width: 2880,
+            height: 2048,
+          },
+        ],
+      },
+    ],
     outcome: { body: "" },
   },
   {
