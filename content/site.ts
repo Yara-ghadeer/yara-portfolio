@@ -12,7 +12,7 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/yara-ghadeer/",
   // ?v bumps when the file is replaced, so a browser holding the old copy
   // fetches the new one instead of serving it from cache.
-  resume: "/Yara-Ghadeer.pdf?v=3",
+  resume: "/Yara-Ghadeer.pdf?v=4",
 
   /**
    * Avatar, shown in the header and footer.
